@@ -1,0 +1,11 @@
+.SkillBatch {
+    margin: 0;
+    padding: .5rem;
+    
+    width: auto;
+
+    border: 1px solid;
+    border-color: red;
+    border-radius: .3rem;
+
+}
