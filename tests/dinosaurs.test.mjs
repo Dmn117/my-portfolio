@@ -283,6 +283,29 @@ test(`${key}: wireframe and vertex markers deform with their own instance skelet
   wire.dispose();
 });
 
+test(`${key}: anatomical parts map to real materials and teeth and claws stand out`, () => {
+  const names = new Set();
+  gltf.scene.traverse(mesh => { if (mesh.isSkinnedMesh) names.add(mesh.material.name); });
+  for (const name of Object.keys(definition.parts)) assert.ok(names.has(name), `${key} lacks material ${name}`);
+  const model = clone(gltf.scene);
+  const body = new Color('#f87171');
+  const wire = createDinosaurWireframe(model, body, new Color('#ededed'), definition.parts, new Color('#0a0a0a'));
+  const materials = new Map();
+  model.traverse(mesh => {
+    if (mesh.isSkinnedMesh && mesh.name.endsWith('_wire')) materials.set(mesh.name, mesh.material);
+  });
+  const hide = [...materials.values()].find(material => material.color.equals(body));
+  assert.ok(hide, 'the hide keeps the species colour');
+  const highlighted = [...materials.entries()].filter(([, material]) => material.opacity > hide.opacity + 0.3);
+  assert.ok(highlighted.length > 0, 'claws or teeth get their own brighter edges');
+  for (const [, material] of highlighted) {
+    assert.ok(material.color.getHSL({}).l > body.getHSL({}).l);
+    assert.ok(material.opacity < 1);
+  }
+  assert.ok(wire.points.geometry.getAttribute('position').count <= 150);
+  wire.dispose();
+});
+
 test(`${key}: the animation envelope includes the attack that extends beyond the idle pose`, () => {
   const model = clone(gltf.scene);
   const initial = new Map();

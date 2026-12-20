@@ -1,3 +1,4 @@
+import type { DinosaurPartRule } from "./wireframe";
 import type {
   DinosaurJoint,
   DinosaurModel,
@@ -16,6 +17,8 @@ interface DinosaurDefinition {
   tail: string[];
   /** Upper-body bone that banks into turns without lifting the feet. */
   torso: string;
+  /** GLB material name → anatomical region, for its wireframe tone. */
+  parts: Record<string, DinosaurPartRule>;
 }
 
 // The Quaternius pack shares one skeleton layout across species.
@@ -51,6 +54,7 @@ export const dinosaurModels = {
     feet: sharedFeet,
     tail: sharedTail,
     torso: "Torso",
+    parts: { LightYellow: "teeth", Red: "mouth", Black: "claws", LightGreen: "belly" },
   },
   velociraptor: {
     url: "/models/velociraptor.glb",
@@ -67,6 +71,7 @@ export const dinosaurModels = {
     feet: sharedFeet,
     tail: sharedTail,
     torso: "Torso",
+    parts: { Black: "claws", LightBrown: "belly" },
   },
   apatosaurus: {
     url: "/models/apatosaurus.glb",
@@ -85,5 +90,8 @@ export const dinosaurModels = {
     feet: sharedFeet,
     tail: sharedTail,
     torso: "Torso",
+    // The toenails share a material with the back stripe; they are the
+    // small detached islands of it.
+    parts: { Material: { small: "claws", large: "belly", maxVertices: 60 } },
   },
 } satisfies Record<DinosaurModel, DinosaurDefinition>;

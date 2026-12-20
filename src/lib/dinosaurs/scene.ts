@@ -122,7 +122,10 @@ export async function createDinosaurScene(
 
   const scene = new Scene();
   scene.add(actor);
-  const wireframe = createDinosaurWireframe(model, new Color(palette.body), new Color(palette.foreground));
+  const wireframe = createDinosaurWireframe(
+    model, new Color(palette.body), new Color(palette.foreground),
+    definition.parts, new Color(palette.background),
+  );
   scene.add(wireframe.points);
   // Orthographic keeps the silhouette as large as the canvas allows; depth
   // would only shrink the model under a perspective fit.
