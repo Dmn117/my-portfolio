@@ -5,11 +5,15 @@ import type {
   DinosaurPose,
 } from "@/content/types";
 
+/** Clips the renderer can play: the configurable poses plus an optional roar. */
+export type DinosaurAction = DinosaurPose | "roar";
+
 interface DinosaurDefinition {
   url: string;
   previewUrl: string;
   museumPreviewUrl: string;
-  clips: Record<DinosaurPose, string>;
+  /** Without `roar`, the roaring state reuses the attack clip. */
+  clips: Record<DinosaurPose, string> & { roar?: string };
   joints: Record<DinosaurJoint, string>;
   /** Planted feet used to sync walking speed with the clip. */
   feet: string[];
@@ -57,12 +61,13 @@ export const dinosaurModels = {
     parts: { LightYellow: "teeth", Red: "mouth", Black: "claws", LightGreen: "belly" },
   },
   velociraptor: {
-    url: "/models/velociraptor.glb",
+    url: "/models/velociraptor.glb?v=2",
     previewUrl: "/models/previews/velociraptor.svg",
     museumPreviewUrl: "/models/previews/velociraptor-museum.svg",
     clips: {
       idle: "Velociraptor_Idle",
       attack: "Velociraptor_Attack",
+      roar: "Velociraptor_Roar",
       walk: "Velociraptor_Walk",
       run: "Velociraptor_Run",
       jump: "Velociraptor_Jump",
@@ -71,7 +76,7 @@ export const dinosaurModels = {
     feet: sharedFeet,
     tail: sharedTail,
     torso: "Torso",
-    parts: { Black: "claws", LightBrown: "belly" },
+    parts: { Black: "claws", LightBrown: "belly", Gum: "mouth", Enamel: "teeth", Eye: "eye" },
   },
   apatosaurus: {
     url: "/models/apatosaurus.glb",

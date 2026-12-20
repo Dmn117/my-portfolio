@@ -31,7 +31,7 @@ export function createWireGeometry(source: BufferGeometry) {
 }
 
 /** Anatomical regions that the GLB materials already separate. */
-export type DinosaurPart = "body" | "belly" | "mouth" | "teeth" | "claws";
+export type DinosaurPart = "body" | "belly" | "mouth" | "teeth" | "claws" | "eye";
 
 /**
  * A material shared by small detached pieces (nails, claws) and a larger
@@ -65,6 +65,7 @@ const PART_STYLES: Record<DinosaurPart, PartStyle> = {
   mouth: { tone: 0.18, opacity: 0.78, width: 1.25, flare: 0.2, dots: 8 },
   teeth: { tone: 0.7, opacity: 0.95, width: 1.6, flare: 0.07, dots: 14 },
   claws: { tone: 0.62, opacity: 0.92, width: 1.5, flare: 0.08, dots: 14 },
+  eye: { tone: 0.9, opacity: 0.96, width: 1.7, flare: 0.02, dots: 4 },
 };
 
 const MAX_DOTS = 150;

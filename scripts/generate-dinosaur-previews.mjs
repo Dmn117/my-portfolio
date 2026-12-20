@@ -13,13 +13,14 @@ const PART_TONES = {
   mouth: { tone: 0.18, opacity: 0.85, width: 0.9 },
   teeth: { tone: 0.7, opacity: 0.95, width: 1 },
   claws: { tone: 0.62, opacity: 0.95, width: 1 },
+  eye: { tone: 0.9, opacity: 1, width: 1.4 },
 };
 const PARTS = {
   trex: { LightYellow: 'teeth', Red: 'mouth', Black: 'claws', LightGreen: 'belly' },
-  velociraptor: { Black: 'claws', LightBrown: 'belly' },
+  velociraptor: { Black: 'claws', LightBrown: 'belly', Gum: 'mouth', Enamel: 'teeth', Eye: 'eye' },
   apatosaurus: { Material: { small: 'claws', large: 'belly', maxVertices: 60 } },
 };
-const order = ['belly', 'body', 'mouth', 'claws', 'teeth'];
+const order = ['belly', 'body', 'mouth', 'claws', 'teeth', 'eye'];
 
 function islandParts(geometry, rule) {
   const position = geometry.attributes.position;

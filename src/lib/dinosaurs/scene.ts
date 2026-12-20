@@ -6,10 +6,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 import type { Object3D } from "three";
-import type { DinosaurConfig, DinosaurPose } from "@/content/types";
+import type { DinosaurConfig } from "@/content/types";
 import { createDinosaurBehavior } from "./behavior";
 import type { DinosaurBehavior, DinosaurBehaviorFrame } from "./behavior";
 import { dinosaurModels } from "./models";
+import type { DinosaurAction } from "./models";
 import { createFootLock, fitDinosaurCamera, measureAnimationBounds, measureGaitSpeed, trimFrozenTail } from "./framing";
 import { applyJointOffsets, createJointOffsets, removeJointOffsets } from "./rig";
 import { createDinosaurWireframe } from "./wireframe";
@@ -56,9 +57,10 @@ export async function createDinosaurScene(
   const source = await loadModel(definition.url);
   const model = clone(source.scene);
   const jointOffsets = createJointOffsets(model, definition.joints, config.joints);
+  const roarClip: string | undefined = "roar" in definition.clips ? definition.clips.roar : undefined;
   const framedClips = new Set([
     definition.clips[config.pose],
-    ...(config.behavior ? [definition.clips.idle, definition.clips.walk, definition.clips.attack] : []),
+    ...(config.behavior ? [definition.clips.idle, definition.clips.walk, definition.clips.attack, roarClip] : []),
   ]);
   const animationBounds = config.animate ? measureAnimationBounds(
     model,
@@ -68,11 +70,12 @@ export async function createDinosaurScene(
   const walkClip = source.animations.find((clip) => clip.name === definition.clips.walk);
   const gaitSpeed = config.behavior && walkClip ? measureGaitSpeed(model, walkClip, definition.feet) : 0;
   const mixer = new AnimationMixer(model);
-  const actions = new Map<DinosaurPose, AnimationAction>();
+  const actions = new Map<DinosaurAction, AnimationAction>();
+  const roarPose: DinosaurAction = roarClip ? "roar" : "attack";
   for (const [pose, name] of Object.entries(definition.clips)) {
     const clip = source.animations.find((animation) => animation.name === name);
     if (!clip) throw new Error(`Missing dinosaur pose: ${pose}`);
-    actions.set(pose as DinosaurPose, mixer.clipAction(clip));
+    actions.set(pose as DinosaurAction, mixer.clipAction(clip));
   }
   let currentAction = actions.get(config.pose)!;
   currentAction.play();
@@ -241,10 +244,10 @@ export async function createDinosaurScene(
     neckOffset.identity();
   }
 
-  function play(pose: DinosaurPose, restart = false) {
+  function play(pose: DinosaurAction, restart = false) {
     const action = actions.get(pose)!;
     if (action === currentAction && !restart) return;
-    const once = pose === "attack";
+    const once = pose === "attack" || pose === "roar";
     action.reset().setLoop(once ? LoopOnce : LoopRepeat, once ? 1 : Infinity);
     action.clampWhenFinished = once;
     action.timeScale = once
@@ -261,7 +264,8 @@ export async function createDinosaurScene(
     if (state === frame.state && !force) return;
     state = frame.state;
     onBehaviorChange?.(state);
-    if (state === "attacking" || state === "roaring") play("attack", true);
+    if (state === "attacking") play("attack", true);
+    if (state === "roaring") play(roarPose, true);
   }
 
   /** Locomotion clip for the moment: step while walking or turning on the spot. */
@@ -309,7 +313,8 @@ export async function createDinosaurScene(
     gazeX = MathUtils.lerp(gazeX, targetX, smoothing);
     gazeY = MathUtils.lerp(gazeY, targetY, smoothing);
     const emphasis = Math.sin(frame.progress * Math.PI);
-    const roar = state === "roaring" ? emphasis : 0;
+    // A dedicated roar clip already lifts the head; only add a touch on top.
+    const roar = state === "roaring" ? emphasis * (roarClip ? 0.25 : 1) : 0;
     const warning = state === "alert" ? Math.sin(frame.elapsed * 11) * 0.035 : 0;
     headOffset.setFromEuler(euler.set(-gazeY - roar * 0.12, gazeX + warning, state === "alert" ? -0.08 : 0));
     neckOffset.setFromEuler(euler.set(-roar * 0.14, gazeX * 0.3, 0));
