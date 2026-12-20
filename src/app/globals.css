@@ -22,7 +22,7 @@ section[id], article[id] { scroll-margin-top: 6rem; }
 .dinosaur-intro-still { max-width: 18rem; justify-self: end; }
 .hero-dot { text-shadow: 0 0 16px color-mix(in oklab, var(--accent) 25%, transparent); }
 .flow-node { border: 1px solid var(--border-strong); border-radius: .375rem; background: var(--background); padding: .875rem .5rem; text-align: center; font-family: var(--font-mono-family), monospace; font-size: .75rem; }
-.flow-node-core { border-color: color-mix(in oklab, var(--species) 40%, transparent); }
+.flow-node-core { border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
 .project-disclosure > summary::-webkit-details-marker, .mobile-menu > summary::-webkit-details-marker { display: none; }
 .project-disclosure > summary, .mobile-menu > summary { cursor: pointer; }
 .project-disclosure > summary:focus-visible { outline-offset: 4px; }

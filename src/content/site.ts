@@ -10,6 +10,7 @@ export const siteContent: SiteContent = {
   nav: [
     { label: "Proyectos", href: "#proyectos" },
     { label: "Enfoque", href: "#filosofia" },
+    { label: "Stack", href: "#skills" },
     { label: "Lab", href: "#lab" },
     { label: "Museo", href: "#museo" },
     { label: "Hablemos", href: "#contacto" },

@@ -21,6 +21,7 @@ Lee primero `AGENTS.md` y el apartado inicial de `docs/DESIGN.md`. Este document
 6. Proyecciones `*-museum.svg` con encuadre específico para móvil. Solo el modelo se extiende 16 px a cada lado del contenedor; los textos mantienen su alineación. En 375 px, las tres siluetas medidas ocupan unos 343 px. Las imágenes generales de las otras secciones conservan su encuadre.
 7. Lectura anatómica de los dinosaurios: dientes y garras en tono hueso, boca más viva, vientre atenuado y contorno reforzado (`wireframe.ts`, `parts` en `models.ts`, mismo criterio en `generate-dinosaur-previews.mjs`). Ver `docs/DESIGN.md` §6.2.
 8. Color en tres capas y paleta óptima (rojo `#f87171`, índigo `#8f7df3`, cian `#13dcf6`): marca fija, especie por sección (`--species`) y ambiente ligado al scroll (`--zone`, `ZoneFollower`), que sustituye a `AccentFollower` y a su fundido temporal. Categorías y estados pasan a neutros. Detalle y mediciones en `docs/DESIGN.md` §2.
+9. Stack pasa después de Enfoque y entra en el nav, que sigue el orden de la página. La sección activa del nav se marca solo en blanco, sin subrayado. El color de especie queda en el dinosaurio y la etiqueta de su sección; las secciones sin dinosaurio vuelven al rojo de ambiente.
 
 ## Archivos para orientarse
 

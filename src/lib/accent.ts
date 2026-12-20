@@ -65,7 +65,7 @@ export const dinosaurAccentClasses = {
   },
 } satisfies Record<DinosaurColor, DinosaurAccentClasses>;
 
-/** Sets `--species` on a section, read by its label, bullets and quote marks. */
+/** Sets `--species` on a section with a dinosaur, read only by its label. */
 export const speciesScope = {
   red: "[--species:var(--accent-red)]",
   indigo: "[--species:var(--accent-indigo)]",

@@ -16,7 +16,7 @@ export function SiteNav() {
           <ul className="flex items-center gap-6 text-sm text-muted">
             {nav.map((link, index) => (
               <li key={link.href}>
-                <a href={link.href} className={index === nav.length - 1 ? "flex min-h-11 items-center gap-1.5 rounded-sm text-accent" : "flex min-h-11 items-center rounded-sm border-b-2 border-transparent pt-0.5 transition-[color] hover:text-foreground aria-[current=location]:border-zone aria-[current=location]:text-foreground"}>
+                <a href={link.href} className={index === nav.length - 1 ? "flex min-h-11 items-center gap-1.5 rounded-sm text-accent" : "flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-foreground aria-[current=location]:text-foreground"}>
                   {link.label}{index === nav.length - 1 && <ArrowUpRight aria-hidden="true" className="size-3.5" />}
                 </a>
               </li>

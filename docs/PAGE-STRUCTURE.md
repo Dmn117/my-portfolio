@@ -13,11 +13,13 @@ Una sola página (`/`) con scroll y anclas. Idioma de la UI: **español**.
 | — | — | `<JR />` | (nav) | `SiteNav` | `01-hero` |
 | 1 | `#inicio` | `>_ ~/portfolio` | Nombre + subtítulo | `Hero` | `01-hero` |
 | 2 | `#proyectos` | `case_studies` | El trabajo, por dentro. | `ProjectsSection`, `ProjectCard`×N (desplegables) | `03`, `04`, `05`; dirección adoptada |
-| 3 | `#skills` | `system.modules` | Las piezas del sistema. | `SectionHeader`, `StackCard`×3, conector | `02-stack-tecnico` |
-| 4 | `#filosofia` | `philosophy.md` | Rigor para construir. Curiosidad para seguir. | `SectionHeader`, `QuoteBlock`×N, `TerminalBlock` | `06-filosofia-terminal` |
+| 3 | `#filosofia` | `philosophy.md` | Rigor para construir. Curiosidad para seguir. | `SectionHeader`, `QuoteBlock`×N, `TerminalBlock` | `06-filosofia-terminal` |
+| 4 | `#skills` | `system.modules` | Las piezas del sistema. | `SectionHeader`, `StackCard`×3, conector | `02-stack-tecnico` |
 | 5 | `#lab` | `R&D / Lab` | Desde el laboratorio. | `SectionHeader`, `LabCard`×N | `07-lab` |
 | 6 | `#contacto` | `>_ connect()` | ¿Qué estás construyendo? | `ContactSection` | `08-contacto-footer` |
 | 7 | `#museo` | `exhibits/` | Los otros habitantes. | `MuseumSection`, `MuseumExhibit`, `MuseumViewer`, `SiteFooter` | — (añadido por el autor) |
+
+Stack va después de Filosofía (decisión del autor, 2026-12-20) para que, tras las dos secciones con dinosaurio, la página vuelva al rojo por defecto. El nav es el mapa de la landing en ese mismo orden: Proyectos, Enfoque, Stack, Lab, Museo y, al final, Hablemos.
 
 Decoración global en `layout.tsx`: `NetworkBackground`. Los dinosaurios 3D (`DinosaurScene`) se integran por sección: T. rex rojo en Hero, Velociraptor índigo en Proyectos, Apatosaurus cian en Filosofía (los tres con recorrido libre) y los tres en pedestales del Museo; sus poses, colores y transformaciones se configuran en `siteContent.decor.dinosaurs` (ver `DESIGN.md` §6.2).
 

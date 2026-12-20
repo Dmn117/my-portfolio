@@ -25,24 +25,30 @@ function rectStop(element: HTMLElement, color: DinosaurColor): Stop {
   return { top: rect.top, bottom: rect.bottom, color };
 }
 
-/**
- * Where each species owns the screen, top to bottom: sections pinned with
- * `data-zone`, then every visible dinosaur outside them. Neighbours of the
- * same colour merge, so nothing blends between two halves of one species.
- */
-function collectStops() {
-  const zones: Stop[] = [];
-  for (const zone of document.querySelectorAll<HTMLElement>("[data-zone]")) {
-    if (isSpecies(zone.dataset.zone)) zones.push(rectStop(zone, zone.dataset.zone));
-  }
-  const stops = [...zones];
-  for (const host of document.querySelectorAll<HTMLElement>("[data-dinosaur-color]")) {
+function visibleSpecies(scope: ParentNode) {
+  for (const host of scope.querySelectorAll<HTMLElement>("[data-dinosaur-color]")) {
     // Follow the visible representation, including mobile stills.
     if (!host.offsetWidth || getComputedStyle(host).visibility !== "visible") continue;
-    if (!isSpecies(host.dataset.dinosaurColor)) continue;
-    const stop = rectStop(host, host.dataset.dinosaurColor);
-    if (zones.some((zone) => stop.top < zone.bottom && stop.bottom > zone.top)) continue;
-    stops.push(stop);
+    if (isSpecies(host.dataset.dinosaurColor)) return host.dataset.dinosaurColor;
+  }
+  return null;
+}
+
+/**
+ * Where each species owns the screen, top to bottom. A section takes the
+ * colour of its dinosaur over its whole height, or red, the default, when it
+ * has none; elements with `data-zone` (Contact, each museum exhibit) pin
+ * their own. Neighbours of the same colour merge, so nothing blends between
+ * two halves of one species.
+ */
+function collectStops() {
+  const stops: Stop[] = [];
+  for (const zone of document.querySelectorAll<HTMLElement>("[data-zone]")) {
+    if (isSpecies(zone.dataset.zone)) stops.push(rectStop(zone, zone.dataset.zone));
+  }
+  for (const section of document.querySelectorAll<HTMLElement>("main section[id]")) {
+    if (section.matches("[data-zone]") || section.querySelector("[data-zone]")) continue;
+    stops.push(rectStop(section, visibleSpecies(section) ?? "red"));
   }
   stops.sort((a, b) => a.top - b.top);
   const merged: Stop[] = [];

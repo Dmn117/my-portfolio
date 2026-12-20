@@ -12,7 +12,7 @@ export function QuoteBlock({ quote }: QuoteBlockProps) {
         aria-hidden="true"
         className="flex w-4 shrink-0 flex-col items-center gap-2"
       >
-        <Quote className="size-4 text-species" />
+        <Quote className="size-4 text-accent" />
         <span className="w-px flex-1 bg-border-strong" />
       </div>
       <div>

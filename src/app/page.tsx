@@ -25,7 +25,6 @@ export default function HomePage() {
       <main id="contenido" tabIndex={-1} className="layer-content outline-none">
         <Hero />
         <ProjectsSection />
-        <StackSection />
         <section id="filosofia" aria-labelledby="philosophy-title" className={cn("section-space relative overflow-x-clip", speciesScope[decor.dinosaurs.philosophy.color])}>
           <DinosaurSectionHeader id="philosophy-title" {...philosophy} dinosaur={decor.dinosaurs.philosophy} />
           <Container className="relative z-10">
@@ -35,6 +34,7 @@ export default function HomePage() {
             <div data-dinosaur-obstacle="box"><TerminalBlock /></div>
           </Container>
         </section>
+        <StackSection />
         <section id="lab" aria-labelledby="lab-title" className="section-space">
           <Container>
             <SectionHeader id="lab-title" {...lab} icon="flask" />
