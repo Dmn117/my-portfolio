@@ -119,7 +119,7 @@ export function NetworkBackground() {
       resize();
       window.addEventListener("resize", resize);
       // With reduced motion nothing animates, so repaint when the accent changes.
-      accentObserver.observe(document.body, { attributes: true, attributeFilter: ["data-accent"] });
+      accentObserver.observe(document.body, { attributes: true, attributeFilter: ["data-accent", "style"] });
       document.addEventListener("visibilitychange", syncAnimation);
       motion.addEventListener("change", syncAnimation);
       unsubscribeMotion = subscribeMotion(syncAnimation);

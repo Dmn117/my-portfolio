@@ -20,6 +20,7 @@ Lee primero `AGENTS.md` y el apartado inicial de `docs/DESIGN.md`. Este document
 5. Museo ampliado: escenarios de aproximadamente el 64 % del ancho disponible en escritorio, con proporción 3:2 y ficha más compacta. El orden de las columnas invierte también sus proporciones, para no reducir el Velociraptor al cambiar de lado. Cámara centrada, sin anclaje a un pedestal, y margen del 6 % sobre la envolvente completa de animaciones y giros.
 6. Proyecciones `*-museum.svg` con encuadre específico para móvil. Solo el modelo se extiende 16 px a cada lado del contenedor; los textos mantienen su alineación. En 375 px, las tres siluetas medidas ocupan unos 343 px. Las imágenes generales de las otras secciones conservan su encuadre.
 7. Lectura anatómica de los dinosaurios: dientes y garras en tono hueso, boca más viva, vientre atenuado y contorno reforzado (`wireframe.ts`, `parts` en `models.ts`, mismo criterio en `generate-dinosaur-previews.mjs`). Ver `docs/DESIGN.md` §6.2.
+8. Cambio de acento suave: fundido de 1,1 s en OKLCH desde `AccentFollower` (sustituye la transición CSS de 700 ms en sRGB). Durante el fundido, `data-accent-fading` desactiva las transiciones de color de enlaces y tarjetas para que todo cambie a la vez. La red quieta se repinta al terminar.
 
 ## Archivos para orientarse
 

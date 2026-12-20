@@ -59,7 +59,6 @@ section[id], article[id] { scroll-margin-top: 6rem; }
   .museum-still { left: -1rem; right: auto; width: calc(100% + 2rem); max-width: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  body { transition: --accent 700ms ease; }
   [data-dinosaur] canvas { transform: scale(.96); transition: opacity 700ms ease-out, transform 900ms cubic-bezier(.22, 1, .36, 1); }
   [data-dinosaur-state="ready"] canvas { transform: none; }
   [data-reveal] { transition: opacity 600ms ease-out, transform 700ms cubic-bezier(.22, 1, .36, 1), border-color 200ms ease; }
@@ -68,6 +67,9 @@ section[id], article[id] { scroll-margin-top: 6rem; }
   [data-reveal-state="pending"] { opacity: 0; transform: translateY(14px); }
   .availability-pulse { animation: availability-pulse 2.5s ease-out infinite; }
 }
+/* During an accent fade every colour follows AccentFollower's single clock;
+   only entrance movement keeps its own transition. */
+body[data-accent-fading] *, body[data-accent-fading] *::before, body[data-accent-fading] *::after { transition-property: opacity, transform !important; }
 body[data-motion="paused"], body[data-motion="paused"] *, body[data-motion="paused"] *::before, body[data-motion="paused"] *::after { animation: none !important; transition-duration: 0s !important; }
 body[data-motion="paused"] [data-reveal-state="pending"] { opacity: 1; transform: none; }
 @keyframes availability-pulse { 0%, 100% { transform: scale(1); opacity: .5; } 60% { transform: scale(2); opacity: 0; } }
