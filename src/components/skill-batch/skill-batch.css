@@ -1,11 +1,24 @@
 .SkillBatch {
-    margin: 0;
-    padding: .5rem;
-    
-    width: auto;
+  --skill-padding: 0.375rem 0.75rem;
+  --skill-color: var(--muted);
+  --skill-bg: var(--surface-2);
+  --skill-border-color: var(--border-strong);
+  --skill-radius: 0.375rem;
 
-    border: 1px solid;
-    border-color: red;
-    border-radius: .3rem;
+  display: inline-block;
 
+  margin: 0;
+  padding: var(--skill-padding);
+
+  max-width: 100%;
+
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+
+  color: var(--skill-color);
+  background: var(--skill-bg);
+  border: 1px solid var(--skill-border-color);
+  border-radius: var(--skill-radius);
+  overflow-wrap: anywhere;
 }
