@@ -73,6 +73,12 @@ export interface StackGroup {
   items: string[];
 }
 
+/** An external page for a project or a tool: its repository, its package. */
+export interface ItemLink {
+  label: string;
+  href: string;
+}
+
 export interface ProjectItem {
   title: string;
   status: Status;
@@ -81,6 +87,7 @@ export interface ProjectItem {
   tech: string[];
   decisions: string[];
   isMock?: boolean;
+  links?: ItemLink[];
   featured?: boolean;
   headline?: string;
   flow?: {
@@ -103,6 +110,7 @@ export interface LabItem {
   status: Status;
   tags: string[];
   isMock?: boolean;
+  links?: ItemLink[];
 }
 
 export interface ContactLink {

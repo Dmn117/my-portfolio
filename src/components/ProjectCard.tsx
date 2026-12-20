@@ -1,4 +1,5 @@
 import { ArrowDown, ChevronDown, GitBranch, Layers } from "lucide-react";
+import { ItemLinks } from "@/components/ItemLinks";
 import SkillBatch from "@/components/skill-batch/skill-batch";
 import { siteContent } from "@/content/site";
 import type { ProjectItem } from "@/content/types";
@@ -38,6 +39,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
             {project.decisions.map((decision) => <li key={decision} className="flex gap-2"><span aria-hidden="true" className="text-accent">↗</span>{decision}</li>)}
           </ul>
+          <ItemLinks links={project.links} owner={project.title} className="mt-6" />
         </div>
         <div className="flex flex-col justify-center">
           <p className="mb-3 flex items-center gap-2 font-mono text-xs text-muted"><Layers aria-hidden="true" className="size-3.5" />{ui.architecture}</p>

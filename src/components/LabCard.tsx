@@ -1,3 +1,4 @@
+import { ItemLinks } from "@/components/ItemLinks";
 import { siteContent } from "@/content/site";
 import type { LabItem } from "@/content/types";
 import { statusClasses } from "@/lib/accent";
@@ -45,6 +46,7 @@ export function LabCard({ item }: LabCardProps) {
           </li>
         ))}
       </ul>
+      <ItemLinks links={item.links} owner={item.title} className="mt-auto pt-5" />
     </article>
   );
 }

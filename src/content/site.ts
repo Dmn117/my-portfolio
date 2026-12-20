@@ -4,7 +4,7 @@ export const siteContent: SiteContent = {
   metadata: {
     title: "Juan Manuel Romero Proa | Desarrollador backend",
     description:
-      "Portafolio de Juan Manuel Romero Proa. Desarrollo de APIs, arquitectura de software y sistemas backend.",
+      "Portafolio de Juan Manuel Romero Proa, desarrollador backend: APIs seguras, integraciones con sistemas legados y librerías open source en TypeScript, Python y Go.",
   },
   brand: { logo: "JR", open: "<", close: "/>" },
   nav: [
@@ -25,9 +25,9 @@ export const siteContent: SiteContent = {
       { text: "Sistemas que evolucionan.", highlight: true },
     ],
     chips: [
-      "Node.js + TypeScript",
-      "APIs e integraciones",
-      "Arquitectura backend",
+      "TypeScript · Python · Go",
+      "APIs seguras e integraciones",
+      "Librerías open source",
     ],
     availability: "Disponible para proyectos",
     role: "Desarrollador backend",
@@ -53,8 +53,9 @@ export const siteContent: SiteContent = {
         accent: "primary",
         items: [
           "Node.js / TypeScript",
+          "Python / FastAPI",
+          "Go",
           "Arquitectura MVC + Vertical Slicing",
-          "Diseño de APIs REST & GraphQL",
         ],
       },
       {
@@ -62,9 +63,10 @@ export const siteContent: SiteContent = {
         icon: "layers",
         accent: "neutral",
         items: [
-          "Event Sourcing",
-          "Integración con APIs externas",
-          "Diseño de frameworks propios",
+          "Diseño de APIs REST & GraphQL",
+          "Autenticación: JWT EdDSA, JWKS y rotación de tokens",
+          "Integración con APIs externas y sistemas legados",
+          "Librerías propias publicadas en npm",
         ],
       },
       {
@@ -72,9 +74,10 @@ export const siteContent: SiteContent = {
         icon: "server",
         accent: "neutral",
         items: [
-          "MongoDB / SQL",
-          "Optimización y performance",
-          "Manejo de concurrencia y escalabilidad",
+          "PostgreSQL / MongoDB / Redis / SQLite",
+          "Colas y trabajos asíncronos con BullMQ",
+          "Docker / nginx / Cloudflare",
+          "Rate limiting y degradación controlada",
         ],
       },
     ],
@@ -86,53 +89,59 @@ export const siteContent: SiteContent = {
       "Una mirada al contexto, la arquitectura y las decisiones detrás de cada sistema.",
     items: [
       {
-        title: "API Gateway Enterprise",
-        isMock: true,
-        status: "production",
-        description:
-          "Sistema de enrutamiento y balanceo de carga para microservicios con alta demanda de tráfico",
-        architecture: "Event-Driven Architecture con CQRS",
-        tech: ["Node.js", "TypeScript", "Redis", "PostgreSQL", "Docker"],
-        decisions: [
-          "Event sourcing para auditoría completa",
-          "Circuit breaker para resiliencia",
-          "Rate limiting distribuido",
-        ],
-      },
-      {
-        title: "Logistics Framework",
-        isMock: true,
+        title: "Sepomex API",
         featured: true,
-        headline: "Varios carriers. Una sola integración.",
-        status: "production",
+        headline: "Códigos postales de México, sin contraseñas.",
+        status: "active",
         description:
-          "Integración unificada con múltiples carriers de mensajería (Fedex, DHL, UPS, locales)",
-        architecture: "Plugin-based Architecture con Strategy Pattern",
-        tech: ["TypeScript", "MongoDB", "Bull MQ", "REST/SOAP"],
+          "API del Catálogo Nacional de Códigos Postales: estados, municipios, códigos postales y colonias. El catálogo se descarga y actualiza solo desde Correos de México, y cada cuenta consulta con su propio plan y límite de uso.",
+        architecture: "FastAPI + PostgreSQL con sincronización programada",
+        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker"],
         decisions: [
-          "Abstracción de carriers mediante interfaces",
-          "Cola de procesamiento para tracking asíncrono",
-          "Webhook normalizado para actualizaciones",
+          "Acceso con código de 6 dígitos por correo: no hay contraseñas que guardar",
+          "JWT firmados con Ed25519 y llave pública en JWKS",
+          "Refresh tokens rotados: reutilizar uno viejo cierra todas las sesiones",
+          "API keys guardadas como SHA-256; una key filtrada no administra la cuenta",
+          "Si Redis cae, las consultas siguen y el login se cierra",
         ],
         flow: {
-          entry: "Aplicación",
-          core: "Contrato común",
-          outputs: ["FedEx", "DHL", "UPS"],
-          caption: "El proveedor cambia. La interfaz permanece.",
+          entry: "Correos de México",
+          core: "Sync + PostgreSQL",
+          outputs: ["Panel · sesión", "Integraciones · API key"],
+          caption: "Un solo contador por cuenta, compartido por la sesión y sus keys.",
         },
       },
       {
-        title: "Real-time Analytics Engine",
-        isMock: true,
-        status: "active",
+        title: "ftp2sftp",
+        status: "beta",
         description:
-          "Procesamiento de eventos en tiempo real para dashboards de métricas de negocio",
-        architecture: "Stream Processing con Pub/Sub",
-        tech: ["Node.js", "ClickHouse", "WebSockets", "Redis Streams"],
+          "Gateway que expone un servidor FTP compatible con Microsoft Dynamics AX 2012 y traduce sus operaciones a SFTP sobre SSH hacia un servidor remoto. Un ERP que solo habla FTP en texto plano entrega sus archivos cifrados sin cambiar una línea.",
+        architecture: "Monolito modular en Go",
+        tech: ["Go", "FTP", "SFTP / SSH", "Docker"],
         decisions: [
-          "Agregaciones pre-computadas para latencia mínima",
-          "Particionamiento por tenant",
-          "Replay de eventos para recálculo histórico",
+          "Traduce operaciones, no bytes: no es un proxy TCP",
+          "Un paquete por responsabilidad bajo internal/",
+          "Pruebas unitarias, de integración y de protocolo extremo a extremo",
+        ],
+        flow: {
+          entry: "AX 2012 · FTP",
+          core: "ftp2sftp",
+          outputs: ["Servidor remoto · SFTP"],
+          caption: "Texto plano de un lado, canal cifrado del otro.",
+        },
+        links: [{ label: "GitHub", href: "https://github.com/Dmn117/ftp2sftp" }],
+      },
+      {
+        title: "Agent Orchestrator",
+        status: "development",
+        description:
+          "CLI para coordinar agentes de programación en implementación, checks, revisión y correcciones, con decisiones humanas en cada punto que lo requiere.",
+        architecture: "CLI con supervisor persistente sobre SQLite",
+        tech: ["TypeScript", "Node.js", "SQLite", "Zod"],
+        decisions: [
+          "Flujo como DAG con estado persistido",
+          "Aprobaciones humanas desde otra terminal",
+          "Snapshots, cancelación y recuperación conservadora",
         ],
       },
     ],
@@ -164,34 +173,39 @@ export const siteContent: SiteContent = {
     label: "R&D / Lab",
     title: "Desde el laboratorio.",
     intro:
-      "Un espacio para probar ideas y construir herramientas. Las piezas de esta versión son ejemplos de presentación.",
+      "Herramientas que nacieron de un problema propio y ahora cualquiera puede instalar, y los experimentos en curso.",
     items: [
       {
-        title: "Backend Framework",
-        isMock: true,
+        title: "@manrp/http-problem",
         icon: "package",
         description:
-          "Framework propio para desarrollo rápido de APIs con arquitectura modular y plugin system",
-        status: "development",
-        tags: ["Vertical Slicing", "Auto-routing", "Plugin Architecture"],
-      },
-      {
-        title: "Logistics Guide Generator",
-        isMock: true,
-        icon: "wrench",
-        description:
-          "Sistema de generación de guías de envío compatible con múltiples proveedores de mensajería",
-        status: "beta",
-        tags: ["Multi-carrier", "Batch processing", "PDF Generation"],
-      },
-      {
-        title: "Multi-provider Tracking",
-        isMock: true,
-        icon: "rocket",
-        description:
-          "Agregador de tracking que unifica estados de múltiples carriers en un solo formato",
+          "Errores HTTP y de dominio tipados con salida RFC 7807. Sin dependencias, funciona en Node.js, Bun, Deno y el navegador.",
         status: "production",
-        tags: ["Real-time updates", "Webhook normalization", "Status mapping"],
+        tags: ["RFC 7807", "Adaptadores Fetch y GraphQL", "Errores de dominio"],
+        links: [
+          { label: "npm", href: "https://www.npmjs.com/package/@manrp/http-problem" },
+          { label: "GitHub", href: "https://github.com/Dmn117/http-problem" },
+        ],
+      },
+      {
+        title: "@manrp/deterministic-json",
+        icon: "box",
+        description:
+          "Serialización JSON canónica con hash estable: el mismo objeto produce la misma salida sin importar el orden de sus claves.",
+        status: "production",
+        tags: ["Canonical JSON", "Hash determinista", "Caché y firmas"],
+        links: [
+          { label: "npm", href: "https://www.npmjs.com/package/@manrp/deterministic-json" },
+          { label: "GitHub", href: "https://github.com/Dmn117/deterministic-json" },
+        ],
+      },
+      {
+        title: "Roomies",
+        icon: "layers",
+        description:
+          "Plataforma en cuatro repositorios independientes: API, web, worker y servidor MCP, coordinados por contratos OpenAPI y ADRs.",
+        status: "development",
+        tags: ["NestJS + Fastify", "BullMQ", "MCP"],
       },
     ],
   },
@@ -201,9 +215,9 @@ export const siteContent: SiteContent = {
     accent: "red",
     text: "Cuéntame el problema. Podemos empezar por ahí. Siempre hay espacio para una buena conversación, de arquitectura o de la próxima idea.",
     links: [
-      { kind: "github", href: null, label: "GitHub" },
-      { kind: "linkedin", href: null, label: "LinkedIn" },
-      { kind: "mail", href: null, label: "Email" },
+      { kind: "github", href: "https://github.com/Dmn117", label: "GitHub" },
+      { kind: "linkedin", href: "https://www.linkedin.com/in/juan-manuel-romero-proa-354b13199/", label: "LinkedIn" },
+      { kind: "mail", href: "mailto:juanromerojohn.117@gmail.com", label: "Email" },
     ],
   },
   museum: {
