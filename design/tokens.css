@@ -1,0 +1,119 @@
+/*
+ * design/tokens.css — Tokens del portafolio (Tailwind CSS v4).
+ *
+ * Uso: importar este archivo desde src/app/globals.css DESPUÉS de `@import "tailwindcss";`
+ *   @import "tailwindcss";
+ *   @import "../../design/tokens.css";
+ *
+ * Fuente de verdad visual: docs/DESIGN.md
+ * Los grises y el azul/naranja son estimados de las capturas. El acento principal pasó del verde
+ * del boceto (#4ade80, ahora --accent-green) al rojo por decisión del autor (2026-12-20).
+ */
+
+:root {
+  /* Superficies */
+  --background: #0a0a0a;
+  --surface: #101010;
+  --surface-2: #161616;
+
+  /* Bordes */
+  --border: #222222;
+  --border-strong: #2e2e2e;
+
+  /* Texto */
+  --foreground: #ededed;
+  --muted: #8a8a8a;
+  --muted-2: #5c5c5c;
+
+  /* Acentos */
+  --accent: #f87171; /* red-400 — acento principal y color del T. rex */
+  --accent-green: #4ade80; /* green-400 — antiguo acento; color del Apatosaurus */
+  --accent-blue: #60a5fa; /* blue-400 — categoría Advanced / estado Beta, active; color del Velociraptor */
+  --accent-orange: #fb923c; /* orange-400 — categoría Infrastructure / estado En desarrollo */
+
+  /* Terminal */
+  --dot-red: #ef4444;
+  --dot-yellow: #eab308;
+  --dot-green: #22c55e;
+
+  /* Forma */
+  --radius: 0.5rem; /* rounded-lg */
+}
+
+/* Expone los tokens como utilidades de Tailwind: bg-background, text-muted, border-border, text-accent, … */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-accent: var(--accent);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-green: var(--accent-green);
+
+  /* next/font define --font-inter y --font-mono en <html>; aquí se mapean a las utilidades font-sans / font-mono */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Contenido por encima de la red de nodos fija (NetworkBackground). */
+.layer-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* Utilidad para capas decorativas: fijas, sin interacción */
+.layer-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Reduce todo el movimiento decorativo cuando el usuario lo pide */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
