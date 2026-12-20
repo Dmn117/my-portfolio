@@ -2,6 +2,7 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
+  DoubleSide,
   Float32BufferAttribute,
   MeshBasicMaterial,
   Points,
@@ -55,6 +56,11 @@ interface PartStyle {
   flare: number;
   /** Vertex markers reserved for the part, so small pieces stay visible. */
   dots: number;
+  /**
+   * Solid fill for an enclosed zone (the eye socket). Every other part stays
+   * hollow, so the page shows through the body.
+   */
+  fill?: { tone: number; opacity: number };
 }
 
 // Teeth and claws read as bone: lighter, denser and wider than the hide,
@@ -65,7 +71,8 @@ const PART_STYLES: Record<DinosaurPart, PartStyle> = {
   mouth: { tone: 0.18, opacity: 0.78, width: 1.25, flare: 0.2, dots: 8 },
   teeth: { tone: 0.7, opacity: 0.95, width: 1.6, flare: 0.07, dots: 14 },
   claws: { tone: 0.62, opacity: 0.92, width: 1.5, flare: 0.08, dots: 14 },
-  eye: { tone: 0.9, opacity: 0.96, width: 1.7, flare: 0.02, dots: 4 },
+  // The socket is filled in the species colour, a step brighter than the hide.
+  eye: { tone: 0.5, opacity: 0.96, width: 1.4, flare: 0.02, dots: 4, fill: { tone: 0.3, opacity: 0.95 } },
 };
 
 const MAX_DOTS = 150;
@@ -211,6 +218,27 @@ export function createDinosaurWireframe(
     return wire;
   };
 
+  const fills = new Map<DinosaurPart, MeshBasicMaterial>();
+  const fillFor = (part: DinosaurPart, style: NonNullable<PartStyle["fill"]>) => {
+    let fill = fills.get(part);
+    if (!fill) {
+      fill = new MeshBasicMaterial({
+        color: toneOf(color, foreground, background, style.tone),
+        transparent: true,
+        opacity: style.opacity,
+        // The T. rex sockets face inwards in the source mesh: fill both sides.
+        side: DoubleSide,
+        // Pushed back like the depth pass, so its own edges stay on top.
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1,
+        toneMapped: false,
+      });
+      fills.set(part, fill);
+    }
+    return fill;
+  };
+
   const unique = new Map<string, VertexSample & { part: DinosaurPart }>();
   for (const { mesh, rule } of meshes) {
     const positions = mesh.geometry.getAttribute("position");
@@ -225,7 +253,10 @@ export function createDinosaurWireframe(
         const split = splitIslands(mesh.geometry, rule.maxVertices);
         return [[split.large, rule.large, ""], [split.small, rule.small, `_${rule.small}`]];
       })();
+    let fill: MeshBasicMaterial | undefined;
     for (const [geometry, part, suffix] of pieces) {
+      const style = PART_STYLES[part].fill;
+      if (style && typeof rule === "string") fill = fillFor(part, style);
       if (geometry.index && !geometry.index.count) continue;
       const outline = mesh.clone(false);
       outline.name = `${mesh.name}${suffix}_wire`;
@@ -235,7 +266,7 @@ export function createDinosaurWireframe(
       outline.frustumCulled = false;
       mesh.parent?.add(outline);
     }
-    mesh.material = depth;
+    mesh.material = fill ?? depth;
     mesh.renderOrder = 0;
     mesh.frustumCulled = false;
   }
@@ -307,6 +338,7 @@ export function createDinosaurWireframe(
     dispose() {
       depth.dispose();
       for (const wire of wires.values()) wire.dispose();
+      for (const fill of fills.values()) fill.dispose();
       dots.dispose();
       geometry.dispose();
     },

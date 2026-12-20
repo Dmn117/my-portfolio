@@ -44,7 +44,7 @@ const sharedTail = ["Tail1", "Tail2", "Tail3", "Tail4"];
 
 export const dinosaurModels = {
   trex: {
-    url: "/models/trex.glb",
+    url: "/models/trex.glb?v=2",
     previewUrl: "/models/previews/trex.svg",
     museumPreviewUrl: "/models/previews/trex-museum.svg",
     clips: {
@@ -58,10 +58,10 @@ export const dinosaurModels = {
     feet: sharedFeet,
     tail: sharedTail,
     torso: "Torso",
-    parts: { LightYellow: "teeth", Red: "mouth", Black: "claws", LightGreen: "belly" },
+    parts: { LightYellow: "teeth", Red: "mouth", Black: "claws", LightGreen: "belly", Eye: "eye" },
   },
   velociraptor: {
-    url: "/models/velociraptor.glb?v=2",
+    url: "/models/velociraptor.glb?v=3",
     previewUrl: "/models/previews/velociraptor.svg",
     museumPreviewUrl: "/models/previews/velociraptor-museum.svg",
     clips: {

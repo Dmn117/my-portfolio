@@ -249,12 +249,12 @@ export const siteContent: SiteContent = {
         trivia:
           "Su mordida se estima en más de 35 000 newtons, una de las más potentes de cualquier animal terrestre conocido.",
         model: {
-          file: "/models/trex.glb",
+          file: "/models/trex.glb?v=2",
           downloadName: "trex-wireframe.glb",
           triangles: 1820,
           bones: 29,
           animations: 6,
-          sizeKb: 319,
+          sizeKb: 326,
           license: "CC0 · Quaternius",
         },
         dinosaur: {
@@ -286,12 +286,12 @@ export const siteContent: SiteContent = {
         trivia:
           "Los raptores del cine tomaron el tamaño de Deinonychus: el Velociraptor real medía como un pavo y estaba cubierto de plumas.",
         model: {
-          file: "/models/velociraptor.glb?v=2",
+          file: "/models/velociraptor.glb?v=3",
           downloadName: "velociraptor-wireframe.glb",
-          triangles: 1518,
+          triangles: 1498,
           bones: 30,
           animations: 7,
-          sizeKb: 390,
+          sizeKb: 389,
           license: "CC0 · Quaternius",
         },
         dinosaur: {

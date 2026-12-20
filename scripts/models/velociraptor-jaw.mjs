@@ -1,59 +1,22 @@
 // Opens the mouth of the Quaternius Velociraptor (CC0) without remeshing it.
 // The lower jaw is already its own material (LightBrown) along the lip line,
 // so moving those vertices to a new Jaw bone parts the lips. The script then
-// adds a palate, a mouth floor, teeth, eye slits, a jaw track for every clip
+// adds a palate, a mouth floor, teeth, solid eyes, a jaw track for every clip
 // and a Roar clip built on top of Idle. Everything else stays byte-identical.
 //
 // Run once on the pristine file:
 //   git checkout 119350b -- public/models/velociraptor.glb
 //   node scripts/models/velociraptor-jaw.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
 import {
   AnimationMixer, Matrix4, PropertyBinding, Quaternion, Vector3,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { openGlb } from './glb-edit.mjs';
 
-const file = new URL('../../public/models/velociraptor.glb', import.meta.url);
-const source = readFileSync(file);
-const jsonLength = source.readUInt32LE(12);
-const gltf = JSON.parse(source.toString('utf8', 20, 20 + jsonLength));
+const { gltf, source, read, write, add, save } = openGlb(new URL('../../public/models/velociraptor.glb', import.meta.url));
 if (gltf.nodes.some((node) => node.name === 'Jaw')) {
   console.error('The jaw already exists. Restore the original GLB first.');
   process.exit(1);
-}
-const original = source.subarray(20 + jsonLength + 8);
-const chunks = [Buffer.from(original)];
-let byteLength = original.length;
-
-const TYPES = { 5126: Float32Array, 5121: Uint8Array, 5123: Uint16Array };
-const SIZES = { SCALAR: 1, VEC3: 3, VEC4: 4, MAT4: 16 };
-function read(index) {
-  const accessor = gltf.accessors[index];
-  const view = gltf.bufferViews[accessor.bufferView];
-  const Type = TYPES[accessor.componentType];
-  const start = original.byteOffset + view.byteOffset + (accessor.byteOffset ?? 0);
-  const length = accessor.count * SIZES[accessor.type];
-  return { accessor, view, data: new Type(original.buffer.slice(start, start + length * Type.BYTES_PER_ELEMENT)) };
-}
-function write(index, data) {
-  const { view, accessor } = read(index);
-  Buffer.from(data.buffer, data.byteOffset, data.byteLength)
-    .copy(chunks[0], view.byteOffset + (accessor.byteOffset ?? 0));
-}
-function add(data, type, target, bounds = false) {
-  const padding = (4 - (byteLength % 4)) % 4;
-  if (padding) { chunks.push(Buffer.alloc(padding)); byteLength += padding; }
-  const view = gltf.bufferViews.push({ buffer: 0, byteOffset: byteLength, byteLength: data.byteLength, ...(target ? { target } : {}) }) - 1;
-  chunks.push(Buffer.from(data.buffer, data.byteOffset, data.byteLength));
-  byteLength += data.byteLength;
-  const componentType = Number(Object.entries(TYPES).find(([, Type]) => data instanceof Type)[0]);
-  const accessor = { bufferView: view, componentType, count: data.length / SIZES[type], type };
-  if (bounds) {
-    const size = SIZES[type];
-    accessor.min = Array.from({ length: size }, (_, c) => Math.min(...data.filter((_, i) => i % size === c)));
-    accessor.max = Array.from({ length: size }, (_, c) => Math.max(...data.filter((_, i) => i % size === c)));
-  }
-  return gltf.accessors.push(accessor) - 1;
 }
 
 const skin = gltf.skins[0];
@@ -75,13 +38,13 @@ function reshape(x, y, z) {
 const surfaces = ['Brown', 'LightBrown', 'Black'].map((name) => {
   const primitive = material(name);
   const position = read(primitive.attributes.POSITION);
-  const joints = read(primitive.attributes.JOINTS_0).data;
-  const weights = read(primitive.attributes.WEIGHTS_0).data;
-  for (let i = 0; i < position.data.length; i += 3) {
-    const [x, y, z] = reshape(position.data[i], position.data[i + 1], position.data[i + 2]);
-    position.data.set([x, y, z], i);
+  const joints = read(primitive.attributes.JOINTS_0);
+  const weights = read(primitive.attributes.WEIGHTS_0);
+  for (let i = 0; i < position.length; i += 3) {
+    const [x, y, z] = reshape(position[i], position[i + 1], position[i + 2]);
+    position.set([x, y, z], i);
   }
-  return { name, primitive, position: position.data, joints, weights };
+  return { name, primitive, position, joints, weights };
 });
 const [brown, lower] = surfaces;
 const headWeight = (surface, v) => {
@@ -205,23 +168,16 @@ for (const sign of [1, -1]) {
 }
 
 // Eye: large, round and lateral, as in the skull of Velociraptor, set in the
-// existing socket. A rim, an iris ring and a small pupil; no brow ridge.
+// existing socket. A slightly domed disc that the renderer fills with colour.
 for (const sign of [1, -1]) {
   const center = [0.405 * sign, 5.19, 4.37];
   const binding = bindTo(HEAD);
-  const outline = Array.from({ length: 8 }, (_, i) => [0.056 * Math.cos(Math.PI * i / 4), 0.056 * Math.sin(Math.PI * i / 4)]);
-  const ring = (scale, out) => outline.map(([dy, dz]) => vertex('Eye',
-    [center[0] + out * sign, center[1] + dy * scale, center[2] + dz * scale], binding));
-  const outer = ring(1, 0.012), inner = ring(0.58, 0.016);
-  for (let i = 0; i < outline.length; i++) {
-    const j = (i + 1) % outline.length;
-    triangle('Eye', outer[i], outer[j], inner[j], [-sign * 5, center[1], center[2]]);
-    triangle('Eye', outer[i], inner[j], inner[i], [-sign * 5, center[1], center[2]]);
-  }
-  const pupil = [[0.016, 0], [0, 0.016], [-0.016, 0], [0, -0.016]].map(([dy, dz]) =>
-    vertex('Eye', [center[0] + 0.02 * sign, center[1] + dy, center[2] + dz], binding));
-  triangle('Eye', pupil[0], pupil[1], pupil[2], [-sign * 5, center[1], center[2]]);
-  triangle('Eye', pupil[0], pupil[2], pupil[3], [-sign * 5, center[1], center[2]]);
+  const outside = [sign * 5, center[1], center[2]];
+  const rim = Array.from({ length: 8 }, (_, i) => vertex('Eye', [center[0] + 0.012 * sign,
+    center[1] + 0.056 * Math.cos(Math.PI * i / 4), center[2] + 0.056 * Math.sin(Math.PI * i / 4)], binding));
+  const middle = vertex('Eye', [center[0] + 0.022 * sign, center[1], center[2]], binding);
+  // Winding faces outwards: away from a point deep inside the head.
+  rim.forEach((a, i) => triangle('Eye', a, rim[(i + 1) % rim.length], middle, [-outside[0], outside[1], outside[2]]));
 }
 
 // ------------------------------------------------------- write geometry ----
@@ -265,7 +221,7 @@ for (const [name, part] of parts) {
 }
 
 // ------------------------------------------------------------- the bone ----
-const inverseBinds = read(skin.inverseBindMatrices).data;
+const inverseBinds = read(skin.inverseBindMatrices);
 const headWorld = new Matrix4().fromArray(inverseBinds, HEAD * 16).invert();
 const local = hinge.clone().applyMatrix4(headWorld.clone().invert());
 const headNode = gltf.nodes.findIndex((node) => node.name === 'Head');
@@ -301,7 +257,7 @@ for (const animation of gltf.animations) {
   // that tail, so the jaw moves only within the active part of the clip.
   let duration = 0;
   for (const s of animation.samplers) {
-    const times = read(s.input).data, values = read(s.output).data;
+    const times = read(s.input), values = read(s.output);
     const size = values.length / times.length, last = times.length - 1;
     let index = last;
     const differs = (a, b) => Array.from({ length: size }, (_, k) => k).some((k) => Math.abs(values[a * size + k] - values[b * size + k]) > 1e-4);
@@ -387,18 +343,7 @@ channel(jawNode, 'rotation', jawTrack);
 gltf.animations.push(roar);
 
 // ---------------------------------------------------------------- write ----
-gltf.asset.generator = `${gltf.asset.generator} + scripts/models/velociraptor-jaw.mjs`;
-const binary = Buffer.concat(chunks);
-const binaryPadded = Buffer.concat([binary, Buffer.alloc((4 - (binary.length % 4)) % 4)]);
-gltf.buffers = [{ byteLength: binaryPadded.length }];
-const json = Buffer.from(JSON.stringify(gltf));
-const jsonPadded = Buffer.concat([json, Buffer.alloc((4 - (json.length % 4)) % 4, 0x20)]);
-const header = Buffer.alloc(12);
-header.write('glTF', 0); header.writeUInt32LE(2, 4);
-header.writeUInt32LE(12 + 8 + jsonPadded.length + 8 + binaryPadded.length, 8);
-const chunk = (data, type) => { const head = Buffer.alloc(8); head.writeUInt32LE(data.length, 0); head.write(type, 4); return Buffer.concat([head, data]); };
-const output = Buffer.concat([header, chunk(jsonPadded, 'JSON'), chunk(binaryPadded, 'BIN\0')]);
-writeFileSync(file, output);
+const output = save('scripts/models/velociraptor-jaw.mjs');
 const triangles = mesh.primitives.reduce((sum, p) => sum + gltf.accessors[p.indices].count / 3, 0);
 console.log({ bytes: output.length, triangles, bones: skin.joints.length, animations: gltf.animations.length,
   seam: seam.length, parts: Object.fromEntries([...parts].map(([name, part]) => [name, part.indices.length / 3])) });

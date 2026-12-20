@@ -464,3 +464,21 @@ test("velociraptor: the jaw opens to roar and bite while the feet stay planted",
   }
   assert.ok(sample("roar", 1).gape < 0.1);
 });
+
+test("eyes are filled zones in the T. rex and the Velociraptor", async () => {
+  const source = await readFile(new URL("../src/lib/dinosaurs/wireframe.ts", import.meta.url), "utf8");
+  assert.match(source, /eye: \{[^}]*fill: \{ tone: [\d.]+, opacity: [\d.]+ \}/);
+  for (const key of ["trex", "velociraptor"]) {
+    const { gltf, definition } = species.find((item) => item.key === key);
+    const eyes = [];
+    gltf.scene.traverse((node) => { if (node.isSkinnedMesh && node.material.name === "Eye") eyes.push(node); });
+    assert.equal(eyes.length, 1, key);
+    assert.equal(definition.parts.Eye, "eye", key);
+    // Two sockets: one on each side of the head.
+    const position = eyes[0].geometry.getAttribute("position");
+    const index = eyes[0].geometry.index;
+    const sides = new Set();
+    for (let i = 0; i < index.count; i++) sides.add(Math.sign(position.getX(index.getX(i))));
+    assert.deepEqual([...sides].sort(), [-1, 1], key);
+  }
+});
