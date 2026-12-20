@@ -57,11 +57,12 @@ interface PartStyle {
   /** Vertex markers reserved for the part, so small pieces stay visible. */
   dots: number;
   /**
-   * Solid fill for an enclosed zone (the eye socket). Every other part stays
-   * hollow, so the page shows through the body. `alert` is the tone reached
-   * at full activity: the socket burns hotter when the animal reacts.
+   * Solid fill for an enclosed zone (the eye socket), in the species hue at
+   * full saturation: a neon glow. Every other part stays hollow, so the page
+   * shows through the body. `lightness` is the HSL lightness at rest and
+   * `alert` the one reached at full activity, when the socket burns hotter.
    */
-  fill?: { tone: number; alert: number; opacity: number };
+  fill?: { lightness: number; alert: number; opacity: number };
 }
 
 // Teeth and claws read as bone: lighter, denser and wider than the hide,
@@ -74,7 +75,7 @@ const PART_STYLES: Record<DinosaurPart, PartStyle> = {
   claws: { tone: 0.62, opacity: 0.92, width: 1.5, flare: 0.08, dots: 14 },
   // The hollow socket glows in the species colour, well above the hide: a
   // possessed stare rather than a drawn eye.
-  eye: { tone: 0.55, opacity: 0.98, width: 1.5, flare: 0, dots: 4, fill: { tone: 0.38, alert: 0.62, opacity: 1 } },
+  eye: { tone: 0, opacity: 0.98, width: 1.5, flare: 0, dots: 4, fill: { lightness: 0.52, alert: 0.62, opacity: 1 } },
 };
 
 const MAX_DOTS = 150;
@@ -154,6 +155,13 @@ function toneOf(color: Color, foreground: Color, background: Color, tone: number
   return color.clone().lerp(tone >= 0 ? foreground : background, Math.abs(tone));
 }
 
+const hsl = { h: 0, s: 0, l: 0 };
+/** The same hue at full saturation: the neon version of a species colour. */
+function neonOf(color: Color, lightness: number) {
+  color.getHSL(hsl);
+  return new Color().setHSL(hsl.h, 1, lightness);
+}
+
 function createWireMaterial(part: DinosaurPart, color: Color) {
   const style = PART_STYLES[part];
   const wire = new MeshBasicMaterial({
@@ -214,7 +222,11 @@ export function createDinosaurWireframe(
   const wireFor = (part: DinosaurPart) => {
     let wire = wires.get(part);
     if (!wire) {
-      wire = createWireMaterial(part, toneOf(color, foreground, background, PART_STYLES[part].tone));
+      const glow = PART_STYLES[part].fill;
+      // A filled zone is outlined in its own neon, so the glow has no seam.
+      wire = createWireMaterial(part, glow
+        ? neonOf(color, glow.alert)
+        : toneOf(color, foreground, background, PART_STYLES[part].tone));
       wires.set(part, wire);
     }
     return wire;
@@ -225,7 +237,7 @@ export function createDinosaurWireframe(
     let fill = fills.get(part);
     if (!fill) {
       fill = new MeshBasicMaterial({
-        color: toneOf(color, foreground, background, style.tone),
+        color: neonOf(color, style.lightness),
         transparent: style.opacity < 1,
         opacity: style.opacity,
         // The T. rex sockets face inwards in the source mesh: fill both sides.
@@ -336,7 +348,7 @@ export function createDinosaurWireframe(
       }
       for (const [part, fill] of fills) {
         const style = PART_STYLES[part].fill;
-        if (style) fill.color.copy(toneOf(color, foreground, background, style.tone + value * (style.alert - style.tone)));
+        if (style) fill.color.copy(neonOf(color, style.lightness + value * (style.alert - style.lightness)));
       }
       dots.opacity = 0.72 + value * 0.2;
       dots.size = 1.9 + value * 0.5;

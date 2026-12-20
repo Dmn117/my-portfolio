@@ -13,7 +13,7 @@ const PART_TONES = {
   mouth: { tone: 0.18, opacity: 0.85, width: 0.9 },
   teeth: { tone: 0.7, opacity: 0.95, width: 1 },
   claws: { tone: 0.62, opacity: 0.95, width: 1 },
-  eye: { tone: 0.55, opacity: 1, width: 1, fill: { tone: 0.38, opacity: 1 } },
+  eye: { tone: 0, opacity: 1, width: 1, fill: { lightness: 0.52, opacity: 1 } },
 };
 const PARTS = {
   trex: { LightYellow: 'teeth', Red: 'mouth', Black: 'claws', LightGreen: 'belly', Eye: 'eye' },
@@ -42,13 +42,15 @@ function islandParts(geometry, rule) {
 function strokes(species, edges, dots, fills) {
   const base = new Color(token(`accent-${{ trex: 'red', velociraptor: 'indigo', apatosaurus: 'cyan' }[species]}`));
   const toned = tone => `#${base.clone().lerp(new Color(token(tone >= 0 ? 'foreground' : 'background')), Math.abs(tone)).getHexString()}`;
+  // Same hue at full saturation, like the neon socket on screen.
+  const neon = lightness => { const { h } = base.getHSL({}); return `#${new Color().setHSL(h, 1, lightness).getHexString()}`; };
   const groups = order.filter(part => edges[part]?.size).map(part => {
     const style = PART_TONES[part];
     const lines = [...edges[part]].map(edge => { const [a, b] = edge.split(' '); return `M${a}L${b}`; }).join('');
     const solid = style.fill && fills[part]?.length
-      ? `<path fill="${toned(style.fill.tone)}" fill-opacity="${style.fill.opacity}" d="${fills[part].join('')}"/>`
+      ? `<path fill="${neon(style.fill.lightness)}" fill-opacity="${style.fill.opacity}" d="${fills[part].join('')}"/>`
       : '';
-    return `${solid}<g stroke="${toned(style.tone)}" stroke-width="${style.width}" stroke-opacity="${style.opacity}"><path d="${lines}"/></g>`;
+    return `${solid}<g stroke="${style.fill ? neon(style.fill.lightness) : toned(style.tone)}" stroke-width="${style.width}" stroke-opacity="${style.opacity}"><path d="${lines}"/></g>`;
   }).join('');
   const nodes = order.flatMap(part => [...(dots[part] ?? [])].filter((_, i) => i % (part === 'body' || part === 'belly' ? 9 : 4) === 0)
     .map(p => { const [x, y] = p.split(','); return `<circle cx="${x}" cy="${y}" r="1.3" fill="${toned(Math.max(0.1, PART_TONES[part].tone))}"/>`; })).join('');

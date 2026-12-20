@@ -467,7 +467,7 @@ test("velociraptor: the jaw opens to roar and bite while the feet stay planted",
 
 test("eyes are filled zones in the T. rex and the Velociraptor", async () => {
   const source = await readFile(new URL("../src/lib/dinosaurs/wireframe.ts", import.meta.url), "utf8");
-  assert.match(source, /eye: \{[^}]*fill: \{ tone: [\d.]+, alert: [\d.]+, opacity: [\d.]+ \}/);
+  assert.match(source, /eye: \{[^}]*fill: \{ lightness: [\d.]+, alert: [\d.]+, opacity: [\d.]+ \}/);
   for (const key of ["trex", "velociraptor"]) {
     const { gltf, definition } = species.find((item) => item.key === key);
     const eyes = [];
