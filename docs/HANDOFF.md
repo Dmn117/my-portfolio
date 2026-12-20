@@ -1,0 +1,88 @@
+# Continuidad del portafolio — 2026-12-20
+
+Lee primero `AGENTS.md` y el apartado inicial de `docs/DESIGN.md`. Este documento resume la implementación elegida y permite continuar con Claude Code u otro agente sin reconstruir la conversación.
+
+## Decisiones vigentes del autor
+
+- Dirección elegida: **Ingeniería con carácter**, la primera propuesta de `docs/review-2026-12-20/bocetos.html`. Profesional, cercana y con personalidad; conservar dinosaurios, animaciones, red e interactividad.
+- Todo el contenido de proyectos y herramientas es **mock**, señalado como «Ejemplo». No representa experiencia real del autor. Se edita en `src/content/site.ts`.
+- Conservar los tres modelos GLB wireframe articulados: T. rex rojo, Velociraptor azul y Apatosaurus verde. Se mantienen recorridos, giros, mirada, rugido visual, alerta, acometida y recuperación.
+- Hero con T. rex a un costado. Velociraptor y Apatosaurus junto a los encabezados de Proyectos y Enfoque, con espacio propio para caminar; tarjetas y citas a ancho completo.
+- Museo completo, modelos y fichas en lados alternos, sin pedestales ni títulos duplicados. Arrastre, giro por botones, restauración de vista, datos técnicos y descargas.
+- Lectura continua con scroll nativo y proyectos desplegables HTML. Se retiraron `SegmentScroller` y `ProjectCarousel`; no restaurar la paginación histórica por accidente.
+
+## Últimos cambios
+
+1. Menú móvil y pausa global persistente. La red y los dinosaurios se pausan también con la pestaña oculta; se respeta movimiento reducido. El giro explícito del museo sigue funcionando al pausar.
+2. Móvil usa SVG exportados de los GLB sin descargar Three.js ni modelos. Las vistas estáticas tienen `data-dinosaur-color`, de modo que también activan el acento de página.
+3. `AccentFollower` ignora representaciones ocultas. Al pausar se desactiva también la transición del `body`, para que la red quieta actualice su color.
+4. Las fichas usan colores propios de especie: `--accent-red` es fijo; `--accent` cambia con la página. Cada artículo del museo marca `data-accent-zone` e incluye modelo y ficha completa. El T. rex conserva el rojo al acercarse al Velociraptor.
+5. Museo ampliado: escenarios de aproximadamente el 64 % del ancho disponible en escritorio, con proporción 3:2 y ficha más compacta. El orden de las columnas invierte también sus proporciones, para no reducir el Velociraptor al cambiar de lado. Cámara centrada, sin anclaje a un pedestal, y margen del 6 % sobre la envolvente completa de animaciones y giros.
+6. Proyecciones `*-museum.svg` con encuadre específico para móvil. Solo el modelo se extiende 16 px a cada lado del contenedor; los textos mantienen su alineación. En 375 px, las tres siluetas medidas ocupan unos 343 px. Las imágenes generales de las otras secciones conservan su encuadre.
+
+## Archivos para orientarse
+
+| Qué cambiar | Dónde |
+|---|---|
+| Contenido, mocks, etiquetas y configuración de escenas | `src/content/site.ts`, `src/content/types.ts` |
+| Colores y fuentes | `design/tokens.css` |
+| Maquetación y movimiento CSS | `src/app/globals.css` |
+| Entradas laterales de Proyectos y Enfoque | `src/components/DinosaurSectionHeader.tsx` |
+| Museo, fichas y controles | `MuseumSection.tsx`, `MuseumExhibit.tsx`, `MuseumViewer.tsx` |
+| Seguimiento del acento | `src/components/AccentFollower.tsx`, `src/lib/accent.ts` |
+| Pausa persistente | `src/components/MotionToggle.tsx`, `src/lib/motion.ts` |
+| Registro de modelos y previews | `src/lib/dinosaurs/models.ts` |
+| Cámara, poses y comportamiento | `src/lib/dinosaurs/scene.ts`, `framing.ts`, `behavior.ts` |
+| Recorridos y colisiones | `src/lib/dinosaurs/roaming.ts`, `roaming-client.ts` |
+| Exportar SVG desde los GLB | `scripts/generate-dinosaur-previews.mjs` |
+
+Three.js sigue cargándose de forma diferida desde `lg`. Las instancias comparten worker, descargas y contexto WebGL, con alternativa de render en el hilo principal cuando no hay OffscreenCanvas. No se añadieron dependencias.
+
+## Validación y evidencia
+
+```bash
+pnpm generate:previews
+pnpm lint && pnpm typecheck && pnpm test && pnpm build
+```
+
+Última ejecución: todos los comandos correctos; **51 pruebas aprobadas**. Las pruebas de cámara incluyen ahora giro completo, proporción 3:2 y el margen menor del museo, manteniendo todas las poses dentro del encuadre.
+
+- Tamaño y siluetas: 375, 768, 1024 y 1440 px, sin desbordamientos ni errores de JavaScript. Giro por botones disponible con movimiento reducido. La medición de píxeles utiliza la alternativa del render en el hilo principal; las verificaciones de acento usan el worker normal.
+- Acento del museo: 168 posiciones de scroll en ambos sentidos, a 375, 393, 768, 1024 y 1440 px, incluyendo pausa y movimiento reducido en 393 px. Las fichas mantienen sus colores incluso al forzar otro acento global.
+- Móvil: cero solicitudes GLB en los perfiles comprobados. Las descargas del museo siguen disponibles a petición del visitante.
+- Capturas y resultados: [índice de previews](previews/ingenieria-con-caracter/README.md), [tamaños](previews/ingenieria-con-caracter/museum-size-verification.json), [acentos](previews/ingenieria-con-caracter/museum-accent-verification.json).
+- Axe y Lighthouse documentados en el índice corresponden a la base anterior a las últimas recolocaciones; no se presentan como nuevas mediciones. No se ha realizado una comprobación física en iPhone: el fallo comunicado con capturas se reprodujo y comprobó con Chromium.
+
+Los scripts auxiliares de navegador de esta sesión están en `/tmp/portfolio-review-tools/`; son temporales. Las pruebas del repositorio se ejecutan con `pnpm test`; los resultados y capturas relevantes sí quedan versionados.
+
+## Vista local y remota
+
+La sesión de entrega sirve el build de producción en `0.0.0.0:3000`. El túnel público apunta a ese puerto:
+
+[Abrir vista remota](https://landscapes-task-substantially-exchange.trycloudflare.com)
+
+Es un túnel temporal: la URL y los procesos no persisten al reiniciar el equipo. No es un despliegue de producción. El servidor activo no refleja cambios de código hasta compilar y reiniciarlo.
+
+```bash
+ss -ltnp '( sport = :3000 )'
+pnpm build
+pnpm start --hostname 0.0.0.0 --port 3000
+```
+
+Antes de iniciar otro servidor en ese puerto, identifica el proceso existente. El log del servidor de esta sesión está en `/tmp/portfolio-preview-3000.log`. Cloudflared está en `/tmp/portfolio-tunnel/cloudflared`, con log en `/tmp/portfolio-tunnel/tunnel.log` y URL en `/tmp/portfolio-tunnel/url.txt`. Se inició con `tunnel --no-autoupdate --protocol http2 --url http://127.0.0.1:3000`.
+
+## Pendientes reales
+
+- Incorporar los proyectos, herramientas y textos definitivos del autor; mantener los mocks identificados hasta recibirlos.
+- Configurar enlaces reales de contacto; actualmente `href: null` evita inventar perfiles.
+- Elegir hosting y dominio, definir `SITE_URL` antes de publicar y repetir las mediciones de rendimiento en ese destino.
+- Conservar las pruebas de límites, siluetas y acento al modificar el museo. La cámara reserva espacio para ataques y giros, por lo que una pose frontal puede verse más estrecha que una de perfil.
+
+No hay autorización para añadir blog/CMS, backend, analítica, formulario de contacto, modo claro o i18n. Los commits de esta entrega son locales; no se ha hecho push.
+
+## Historial local de esta entrega
+
+- `e61da25` — revisión de la implementación y propuestas visuales.
+- `224b516` — dirección elegida, interactividad, correcciones del acento y museo ampliado.
+- `d83271b` — capturas, video y resultados de verificación.
+- El commit siguiente reúne la documentación final y esta nota de continuidad. Consulta `git log -4 --oneline` en la rama `feat/next-portfolio` para ver la serie completa.

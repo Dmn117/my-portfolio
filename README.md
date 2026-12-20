@@ -1,8 +1,10 @@
 # Portafolio backend
 
-Portafolio personal en español con Next.js (App Router), React, TypeScript estricto y Tailwind CSS v4.
+Portafolio personal en español con Next.js App Router, TypeScript estricto, Tailwind CSS v4 y dinosaurios 3D wireframe articulados. La dirección visual actual es **Ingeniería con carácter**: fondo técnico oscuro, rojo principal, lectura continua y museo interactivo.
 
-## Desarrollo
+Para continuar con otro agente, lee [docs/HANDOFF.md](docs/HANDOFF.md) junto con `AGENTS.md`. Incluye decisiones vigentes, validación, vista remota y pendientes reales.
+
+## Desarrollo y vista por red
 
 Requiere Node.js 20.9 o superior y pnpm 12.3.4.
 
@@ -11,78 +13,71 @@ pnpm install
 pnpm dev
 ```
 
-Abre http://localhost:3000. Inter y JetBrains Mono se descargan durante la compilación mediante `next/font/google` y se sirven desde la aplicación; la primera compilación necesita acceso a Google Fonts.
+Inter y JetBrains Mono se sirven desde la aplicación mediante `next/font/google`; la primera compilación necesita acceso a Google Fonts. El build usa Webpack para ser compatible con el entorno de agentes.
+
+Para servir el build en el puerto 3000 y permitir acceso desde otros dispositivos de la red:
+
+```bash
+pnpm build
+pnpm start --hostname 0.0.0.0 --port 3000
+```
+
+Abre `http://localhost:3000` en este equipo o `http://<IP-del-equipo>:3000` desde la misma red. El comando no crea un túnel público de Internet.
 
 ## Verificación
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm build
 pnpm test
-pnpm start
 ```
 
-`pnpm start` sirve el build de producción en http://localhost:3000.
+Las pruebas del motor verifican los GLB reales, rigs, poses, deformación del wireframe, encuadres, zancadas, colisiones, selección de carriles y reacciones al cursor. Las capturas y comprobaciones de navegador de la dirección actual están en `docs/previews/ingenieria-con-caracter/`.
 
-El build usa Webpack, incluido en Next.js, porque el entorno de agentes restringe los puertos internos que Turbopack necesita para procesar PostCSS. El desarrollo conserva el compilador predeterminado de Next.js.
+## Contenido editable
 
-## Estructura
+Todo el texto visible, metadata, etiquetas accesibles y configuración de dinosaurios vive en `src/content/site.ts`; los tipos están en `src/content/types.ts`.
 
-- `src/app/`: layout, página completa, estilos globales, icono e imagen Open Graph.
-- `src/components/Container.tsx`: contenedor compartido `max-w-4xl px-6`.
-- `src/components/skill-batch/`: chip existente adaptado a los tokens y a la fuente mono.
-- `src/components/`: navegación, hero, stack, proyectos, filosofía, laboratorio y contacto.
-- `src/components/decor/`: red de nodos móvil y dinosaurios 3D wireframe por sección.
-- `src/content/site.ts`: todo el contenido editable, metadata, etiquetas accesibles y estados.
-- `src/content/types.ts`: modelo completo y tipado del contenido.
-- `src/lib/accent.ts`: clases completas de Tailwind para acentos y estados.
-- `src/lib/dinosaurs/`: registro de especies, poses y articulaciones, carga GLB y render 3D con Three.js.
-- `public/models/`: modelos GLB locales y sus licencias/procedencia.
-- `src/lib/design-tokens.ts`: lectura de los mismos tokens para generar las imágenes sociales.
-- `design/tokens.css`: fuente de verdad de los tokens visuales.
-- `docs/`: diseño, referencias y roadmap.
+**Los proyectos y herramientas actuales son mocks de presentación, no trabajos reales del autor.** Cada objeto tiene `isMock: true`: se muestra «Ejemplo» en lugar de atribuirle un estado de producción real. Al incorporar contenido real, actualiza ese objeto y cambia o elimina `isMock`. No se inventaron clientes, métricas ni resultados.
 
-## Contenido y salida
+Los proyectos son desplegables nativos y funcionan sin JavaScript. `featured` abre un caso inicialmente; `headline` y `flow` permiten añadir un titular y un diagrama opcionales. Agregar o quitar proyectos, herramientas o grupos del stack no requiere modificar JSX.
 
-Los proyectos, grupos de stack y tarjetas de laboratorio se renderizan desde listas en `src/content/site.ts`. Añadir o quitar objetos no requiere modificar componentes. El contenido del boceto sigue siendo provisional; se conservaron el nombre y las tecnologías que ya tenía el autor.
+Los contactos siguen con `href: null` hasta configurar URLs o `mailto:` reales. El componente muestra sus etiquetas y estado pendiente. Antes de publicar, configura `SITE_URL` para que Open Graph utilice el dominio definitivo.
 
-Los enlaces de contacto tienen `href: null` y se muestran desactivados. Al asignar una URL real de GitHub, LinkedIn o `mailto:`, el componente genera el enlace accesible automáticamente.
+## Dinosaurios y museo
 
-Al elegir dominio y hosting, configura `SITE_URL` antes del build (ver `.env.example`) para que las URLs de Open Graph usen el dominio público. El valor de desarrollo es `http://localhost:3000`.
+- T. rex rojo en la presentación, Velociraptor azul junto al encabezado de Proyectos y Apatosaurus verde junto al de Enfoque. Los tres tienen espacio lateral para pasear sin invadir el texto.
+- Recorridos horizontales con aceleración, giros 3D, bloqueo de pies, mirada, rugido visual y reacción a pasadas repetidas del cursor. La decoración evita los elementos con `data-dinosaur-obstacle` y permite pulsar los enlaces.
+- Museo completo con tres modelos, fichas técnicas, procedencia y descarga de cada GLB. Cada modelo se gira por arrastre o con botones accesibles; el giro explícito funciona también con el movimiento automático pausado.
+- Los modelos del museo tienen prioridad de espacio: escenario lateral de aproximadamente el 64 % del ancho en escritorio, cámara centrada y vistas estáticas con encuadre específico en móvil. Se conservan completos los giros y las animaciones.
+- El acento sigue al dinosaurio visible más cercano, tanto en escenas 3D como en las vistas estáticas de móvil. La red de nodos permanece detrás del contenido.
+- En el museo, cada ficha conserva el color de su especie y fija el acento global mientras ocupa el centro de la pantalla. El rojo del T. rex usa `--accent-red`, independiente del acento variable de página.
+- Three.js se carga de forma diferida desde `lg`. Un worker y un contexto WebGL compartidos mantienen las escenas independientes. Se pausa fuera de pantalla y con pestaña oculta; se respeta `prefers-reduced-motion`.
+- El botón de pausa del nav detiene red, recorridos y animaciones. La elección se conserva localmente cuando el almacenamiento está disponible.
+- En móvil aparecen proyecciones SVG estáticas exportadas de los mismos GLB, sin descargar el motor ni los modelos 3D. El museo conserva todas sus fichas y descargas.
 
-El contenido se renderiza en el servidor y permanece visible sin JavaScript. Los componentes de cliente gestionan la red, las escenas 3D y las apariciones al scroll. Respetan movimiento reducido y pausan las animaciones con la pestaña oculta. Los iconos de interfaz usan Lucide y los de GitHub y LinkedIn son SVG ligeros, ya que esta versión de Lucide no incluye marcas.
+Los modelos y sus licencias están en [public/models/README.md](public/models/README.md). Son recursos CC0 de Quaternius; el motor no los presenta como modelado propio.
 
-## Dinosaurios 3D
+## Configurar una escena
 
-El T. rex es un modelo GLB real de Quaternius (CC0), con esqueleto de 29 articulaciones y seis animaciones. Tiene 1820 triángulos, pesa 327 KB y no necesita texturas. Se dibuja hueco, con aristas y vértices que se deforman con el esqueleto, coherentes con la red del fondo. La procedencia está en [public/models/README.md](public/models/README.md).
+`siteContent.decor.dinosaurs` y cada entrada de `siteContent.museum.exhibits` definen:
 
-Se coloca una instancia verde en el hero y otra azul en contacto. Se configuran en `siteContent.decor.dinosaurs` de `src/content/site.ts`:
-
-| Campo | Efecto |
+| Campo | Uso |
 |---|---|
-| `model` | Especie registrada; inicialmente `trex`. |
-| `pose` | `idle`, `attack`, `walk`, `run` o `jump`. |
-| `rotation` | Giro `[x, y, z]` en grados. |
-| `position` | Desplazamiento `[x, y, z]` dentro de la escena 3D. |
-| `scale` | Escala respecto al tamaño base; `1` conserva el encuadre inicial. |
-| `color` | `green`, `blue` u `orange`, derivados de los tokens CSS. |
-| `phase` | Instante inicial del clip, como fracción de su duración. |
-| `animate` | Reproducir el clip o mantener la pose estática. |
-| `behavior` | Comportamientos autónomos y reacción al cursor; omitir para reproducir solo `pose`. |
-| `roaming` | Recorridos por toda la sección; tamaño de referencia `width`/`height`, `speed` en px/s y `padding` en px. |
-| `joints` | Giros adicionales en grados para cabeza, cuello, cola, caderas, brazos, muslos o rodillas. |
+| `model`, `color` | Especie registrada y token rojo, azul, verde o naranja. |
+| `pose`, `phase`, `animate` | Clip inicial, fase y reproducción automática. |
+| `rotation`, `position`, `scale`, `joints` | Transformaciones y ajustes de articulaciones. Rotaciones en grados. |
+| `behavior` | Intervalos, sensibilidad al cursor y recuperación. |
+| `roaming` | Tamaño, tempo, padding y posición inicial preferida; la velocidad se deriva de la zancada. |
+| `roaming.widthRatio`, `heightRatio` | Fracción máxima del escenario ocupada por el canvas. |
+| `roaming.groundPreference` | Preferencia por el carril cercano al punto inicial. El hero la usa para situar al residente junto a la presentación. |
+| `interactive` | Giro por arrastre y controles del museo. |
 
-Por ejemplo, `joints: { head: [0, 0, -8] }` modifica la inclinación de la cabeza sobre la pose elegida. El componente `DinosaurScene` también admite `config` y `className` para situar una instancia en otra sección. Los anclajes de las dos instancias actuales están en `globals.css`; no hay controles de edición en la interfaz pública.
+El registro de especies está en `src/lib/dinosaurs/models.ts`. Al cambiar modelos o colores, regenera las vistas estáticas:
 
-`behavior` configura `idleInterval` (segundos entre actividades), `walkSeconds` (duración de las caminatas), `agitationThreshold` (sensibilidad a las pasadas), `recoverySeconds` (pausa tras la acometida) y `cursorRadius` (radio de atención en píxeles). En reposo mira alrededor, ruge visualmente y camina. Observa el cursor cerca de la cabeza; moverlo repetidamente provoca alerta y una acometida, seguida de recuperación. Dejarlo quieto no provoca ataques. Los eventos son pasivos y los clics atraviesan la decoración. No se reproduce audio.
+```bash
+pnpm generate:previews
+```
 
-En el hero, `roaming` permite recorrer toda la sección por rutas que esquivan texto, chips y flecha. Esos elementos se marcan con `data-dinosaur-obstacle`; sus posiciones se vuelven a medir al cambiar el tamaño o cargar las fuentes. El tamaño del actor se adapta al espacio disponible y el desplazamiento usa Web Animations, sin un bucle adicional en el hilo de la interfaz. Se pausa con movimiento reducido, pestaña oculta o sección fuera de pantalla. El render sigue siendo compacto y el modelo gira en 3D para mirar hacia donde camina. Contacto conserva su escena local.
+El generador utiliza los GLB locales y los colores de `design/tokens.css`. Al añadir una especie, incorpora su GLB, licencia, rig y registro; amplía también la lista de exportación del generador.
 
-La cámara reserva espacio para los clips completos, los giros y los movimientos adicionales de cabeza y acometida. Así el hocico y la cola no se recortan al cambiar de pose.
-
-Para añadir otra especie, coloca su GLB en `public/models/`, documenta su licencia, amplía el tipo `DinosaurModel` y registra sus clips y huesos en `src/lib/dinosaurs/models.ts`. Cada instancia mantiene su propio esqueleto y materiales; la descarga se comparte.
-
-El motor y el GLB solo se cargan cerca de escenas visibles en escritorio (`lg+`). En móvil no se descargan. Cuando hay `OffscreenCanvas`, un único worker compartido renderiza todas las instancias para mantener libre el hilo de la interfaz; en navegadores sin esa API se usa el mismo motor en el hilo principal. La descarga del modelo se comparte en ambos casos.
-
-Sin WebGL 2 se omite la decoración; con movimiento reducido se conserva una pose estática y se desactiva la reacción al cursor. Los recursos GPU se liberan al desmontar. `pnpm test` verifica el archivo, las poses, las articulaciones, la deformación de líneas y puntos, la estabilidad de los ajustes de huesos y las transiciones de comportamiento.
-
-El estado de cada fase y la verificación están en [docs/ROADMAP.md](docs/ROADMAP.md).
+La estructura y el historial de decisiones están en `docs/PAGE-STRUCTURE.md`, `docs/DESIGN.md` y `docs/ROADMAP.md`.

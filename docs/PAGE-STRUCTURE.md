@@ -12,16 +12,18 @@ Una sola página (`/`) con scroll y anclas. Idioma de la UI: **español**.
 |---|---|---|---|---|---|
 | — | — | `<JR />` | (nav) | `SiteNav` | `01-hero` |
 | 1 | `#inicio` | `>_ ~/portfolio` | Nombre + subtítulo | `Hero` | `01-hero` |
-| 2 | `#skills` | `system.modules` | Stack Técnico | `SectionHeader`, `StackCard`×3, conector | `02-stack-tecnico` |
-| 3 | `#proyectos` | `case_studies` | Proyectos | `SectionHeader`, `ProjectCard`×N | `03`, `04`, `05` |
-| 4 | `#filosofia` | `philosophy.md` | Forma de Trabajar | `SectionHeader`, `QuoteBlock`×N, `TerminalBlock` | `06-filosofia-terminal` |
-| 5 | `#lab` | `R&D / Lab` | Herramientas Propias | `SectionHeader`, `LabCard`×N | `07-lab` |
-| 6 | `#contacto` | `>_ connect()` | ¿Trabajamos juntos? | `ContactSection` | `08-contacto-footer` |
-| 7 | `#museo` | `exhibits/` | Museo Wireframe | `MuseumSection`, `MuseumExhibit`, `SiteFooter` | — (añadido por el autor) |
+| 2 | `#proyectos` | `case_studies` | El trabajo, por dentro. | `ProjectsSection`, `ProjectCard`×N (desplegables) | `03`, `04`, `05`; dirección adoptada |
+| 3 | `#skills` | `system.modules` | Las piezas del sistema. | `SectionHeader`, `StackCard`×3, conector | `02-stack-tecnico` |
+| 4 | `#filosofia` | `philosophy.md` | Rigor para construir. Curiosidad para seguir. | `SectionHeader`, `QuoteBlock`×N, `TerminalBlock` | `06-filosofia-terminal` |
+| 5 | `#lab` | `R&D / Lab` | Desde el laboratorio. | `SectionHeader`, `LabCard`×N | `07-lab` |
+| 6 | `#contacto` | `>_ connect()` | ¿Qué estás construyendo? | `ContactSection` | `08-contacto-footer` |
+| 7 | `#museo` | `exhibits/` | Los otros habitantes. | `MuseumSection`, `MuseumExhibit`, `MuseumViewer`, `SiteFooter` | — (añadido por el autor) |
 
 Decoración global en `layout.tsx`: `NetworkBackground`. Los dinosaurios 3D (`DinosaurScene`) se integran por sección: T. rex rojo en Hero, Velociraptor azul en Proyectos, Apatosaurus verde en Filosofía (los tres con recorrido libre) y los tres en pedestales del Museo; sus poses, colores y transformaciones se configuran en `siteContent.decor.dinosaurs` (ver `DESIGN.md` §6.2).
 
 ## Modelo de contenido (TypeScript)
+
+El tipo de implementación actual en `src/content/types.ts` amplía el ejemplo de abajo: `hero.nameLines`, descripción, acciones y residente; proyectos con `isMock`, `featured`, `headline` y `flow` opcionales; herramientas con `isMock`; etiquetas para pausa y giro del museo. Los mocks se muestran como ejemplos y el contenido real se incorpora objeto por objeto. El museo conserva interactividad, fichas, métricas y descargas. La dirección adoptada usa scroll nativo y vistas estáticas exportadas de los GLB en móvil; ver el apartado inicial de `DESIGN.md`.
 
 Crear en `src/content/types.ts` y poblar con los datos de ejemplo en `src/content/site.ts`.
 

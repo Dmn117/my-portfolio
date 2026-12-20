@@ -117,3 +117,29 @@ Pendiente de los datos definitivos del autor. Los botones de contacto permanecen
 - [x] Caminata horizontal de perfil, giros con postura (cabeza, torso, cola), bloqueo de pies contra la caminata lunar, Apatosaurus con su nombre real y museo arrastrable a ancho completo (2026-12-20).
 - [x] Más especies 3D wireframe en otras secciones (Velociraptor y Apatosaurus, 2026-12-20).
 - Plesiosaurio para Docker u otras especies, registradas con sus propios rigs, poses y colores.
+
+## Dirección adoptada — Ingeniería con carácter (2026-12-20)
+
+El autor eligió la primera propuesta de la revisión y pidió conservar todos los dinosaurios, animaciones, museo e interactividad. Indicó además que los proyectos y herramientas siguen siendo mocks, y retiró los pedestales del museo para evitar repetir su título.
+
+- [x] Hero con nombre en dos líneas, acceso a Proyectos/Contacto y T. rex junto a la presentación. Un carril preferido configurable le permite caminar y girar sin cruzar los obstáculos.
+- [x] Scroll nativo y proyectos desplegables HTML, con un caso destacado y diagrama opcional desde datos. Funcionan sin JavaScript. Los mocks se identifican como ejemplos.
+- [x] Se conservan Velociraptor y Apatosaurus con recorridos, mirada, alerta, acometida y recuperación, red móvil y acento según la especie cercana.
+- [x] Museo completo, tres escenarios alternos sin pedestales, fichas técnicas y descargas. Giro por arrastre y botones de giro/restauración accesibles; el giro explícito sigue disponible al pausar el movimiento.
+- [x] Pausa global de red y dinosaurios, persistencia local y respeto de movimiento reducido. Vistas SVG exportadas de los mismos GLB en móvil, sin descargar modelos ni Three.js.
+- [x] `pnpm lint && pnpm typecheck && pnpm build` correctos. `pnpm test`: 50 pruebas aprobadas.
+- [x] Chromium a 375, 768, 1024 y 1440 px: sin desbordamientos ni errores de JavaScript; Axe A/AA, 2.1 AA y 2.2 AA sin infracciones detectadas. Comprobados menú móvil, proyectos sin JS, pausa y persistencia, movimiento reducido, recorrido del hero y giro/arrastre del museo. El T. rex recorrió 140 px durante la muestra de comprobación; en la grabación se observaron alerta → acometida → recuperación.
+- [x] Lighthouse local: Performance **100 escritorio / 98 móvil**, Accessibility **100 en ambos**. Escritorio: LCP 0,3 s, TBT 0 ms, CLS 0. Móvil: LCP 2,0 s, TBT 130 ms, CLS 0. Una ejecución por perfil con Chromium headless y SwiftShader, sin otra auditoría o grabación concurrente; no son métricas de campo.
+- [x] Capturas, video y resultados en `docs/previews/ingenieria-con-caracter/`. Vista por red local en el puerto 3000 (`0.0.0.0`).
+
+La fase de contenido real y dominio continúa pendiente: no se inventaron proyectos, herramientas, perfiles de contacto ni resultados del autor.
+
+**Reubicación lateral solicitada por el autor:** Velociraptor y Apatosaurus acompañan los encabezados de sus secciones, con entradas de dos columnas y sin carril inferior. Las tarjetas y citas conservan su ancho. La selección de tamaño exige al menos 48 px de recorrido libre, para no aceptar una pose que cabe pero no puede caminar; nueva prueba de ese caso, 51 pruebas del motor aprobadas. Se mantienen los modelos 3D, reacciones, pausa y museo sin pedestales.
+
+**Corrección del acento en móvil:** Las vistas SVG comparten el marcador de color con las escenas 3D, de modo que el acento sigue a la representación visible también por debajo de `lg`. Se excluyen las alternativas del museo ocultas tras cargar el modelo. La pausa desactiva la transición de color del `body` para que la red quieta adopte el nuevo acento. Verificados tokens, navegación y píxeles de la red mediante el túnel público: móvil de 375 px con movimiento normal, pausado y reducido, tablet de 768 px y escritorio de 1440 px. Sin descargas GLB ni errores de JavaScript en los perfiles móviles. `pnpm lint && pnpm typecheck && pnpm build` correctos; 51 pruebas aprobadas. Capturas y resultados en `docs/previews/ingenieria-con-caracter/`.
+
+**Acento propio de las fichas del museo:** Se reproduce y corrige el cambio al azul de los detalles del T. rex al acercarse al Velociraptor. El token fijo `--accent-red` se usa en la ficha, el render 3D y las imágenes generadas; `--accent` conserva su función de acento variable de página. Cada artículo fija además su color mientras ocupa el centro de la vista. Verificadas 168 posiciones de scroll en ambos sentidos, a 375, 393, 768, 1024 y 1440 px, con pausa y movimiento reducido en 393 px; también la independencia de las fichas al forzar el acento global. Sin errores de JavaScript ni desbordamientos, sin GLB en móvil. Regeneración de previews, lint, tipos, 51 pruebas y build correctos. Evidencia en `docs/previews/ingenieria-con-caracter/museum-accent-verification.json`.
+
+**Ampliación del museo:** Escenarios laterales de aproximadamente el 64 % del espacio disponible en escritorio, invirtiendo también las proporciones al alternar de lado. Cámara centrada sin anclaje inferior, proporción 3:2 y margen del 6 % sobre la envolvente completa. Fichas más compactas y SVG `*-museum.svg` ajustados a la silueta, con extensión visual hacia los márgenes en móvil. Medidos escenarios de unos 524×350 px en escritorio y siluetas de unos 343 px de ancho en móvil de 375 px; sin desbordamientos ni errores de JavaScript en 375, 768, 1024 y 1440 px, giro explícito disponible con movimiento reducido. Pruebas de encuadre ampliadas a 360°, proporción 3:2 y margen del museo: 51 pruebas aprobadas; regeneración de SVG, lint, tipos y build correctos. Las capturas actuales usan el prefijo `museum-large-`.
+
+**Continuidad:** Estado actual, decisiones del autor, límites de la validación, vista remota y pendientes reunidos en `docs/HANDOFF.md`, enlazado desde `AGENTS.md` y `README.md`. Revisión, implementación y evidencia registradas en commits locales; no se publica ni se hace push.

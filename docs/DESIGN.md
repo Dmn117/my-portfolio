@@ -1,5 +1,13 @@
 # DESIGN.md — Sistema visual del portafolio
 
+> **Dirección adoptada — Ingeniería con carácter (2026-12-20).** El autor eligió la primera propuesta de `docs/review-2026-12-20/`, conservando expresamente dinosaurios, animaciones, interactividad y museo completo. Este apartado prevalece sobre las descripciones históricas de paginación y carrusel que siguen.
+>
+> Se conserva la paleta, el contenedor `max-w-4xl px-6`, las fuentes, la red y los tres modelos GLB articulados. El hero presenta el nombre en dos líneas deliberadas, acciones a Proyectos/Contacto y el T. rex paseando por una zona libre junto al texto. Las secciones siguen lectura continua con scroll nativo; los proyectos pasan a desplegables HTML, con un caso inicialmente abierto y diagramas opcionales desde contenido. Los proyectos y herramientas actuales se identifican como ejemplos (`isMock`), sin atribuirlos a la experiencia real del autor. Por ajuste posterior del autor, Velociraptor y Apatosaurus también acompañan lateralmente los encabezados de Proyectos y Enfoque: comparten una entrada de dos columnas con espacio de recorrido propio, sin carril inferior ni estrechar las tarjetas o las citas.
+>
+> El museo sigue siendo una sección completa, con acceso desde el nav y el hero, tres escenarios alternos, fichas y descargas; por indicación posterior del autor se retiran los pedestales y el nombre queda solo en la ficha. El encabezado es compacto; las fichas crecen con su contenido en lugar de forzar una pantalla exacta. El giro por arrastre se complementa con botones de izquierda, derecha y restaurar vista. El nav incorpora pausa global persistente de red y dinosaurios. Movimiento reducido mantiene la pose estática, con giro explícito disponible en el museo. Bajo `lg`, se muestran exportaciones SVG de los GLB y se conservan las fichas, sin descargar Three.js ni los GLB. Las vistas estáticas comparten el indicador de color de la escena para que `AccentFollower` siga al dinosaurio visible también en móvil; las representaciones ocultas no participan.
+>
+> **Ampliación del museo solicitada por el autor:** En escritorio, el escenario ocupa aproximadamente el 64 % del ancho disponible y la ficha el resto; la proporción se invierte junto con los lados para mantener iguales los tres escenarios. El visor usa proporción 3:2, centrado vertical del encuadre completo y margen de cámara del 6 %, conservando la envolvente de animaciones y giros. Las métricas de la ficha usan dos columnas en escritorio. En móvil, las proyecciones específicas `*-museum.svg` encuadran la silueta completa con menos espacio vacío; el modelo se extiende 16 px hacia cada margen del contenedor, conservando 8 px hasta el borde en 375 px. Las vistas de las otras secciones no cambian.
+
 Extraído del boceto de V0 ("Backend portfolio"). **Este documento describe la esencia visual, no el contenido.**
 Textos, proyectos, tecnologías y nombres del boceto son *placeholders editables*; el estilo es lo que debe respetarse.
 Las capturas de referencia están en `docs/reference/` (se citan abajo). Ante cualquier duda, la captura manda.
@@ -36,7 +44,8 @@ Fuente de verdad en código: `design/tokens.css`.
 | `--foreground` | `#ededed` | Títulos y texto principal |
 | `--muted` | `#8a8a8a` | Párrafos, descripciones, links de nav |
 | `--muted-2` | `#5c5c5c` | Metadatos mínimos, números de índice, anotaciones |
-| `--accent` | `#f87171` | **Acento principal** (Tailwind `red-400`) y color del T. rex. Cambio del autor (2026-12-20) |
+| `--accent` | `var(--accent-red)` | **Acento principal** de página, rojo por defecto; cambia con el dinosaurio cercano |
+| `--accent-red` | `#f87171` | Rojo fijo del T. rex y sus fichas; valor inicial de `--accent` |
 | `--accent-green` | `#4ade80` | Antiguo acento del boceto (`green-400`); color del Apatosaurus |
 | `--accent-blue` | `#60a5fa` | Acento secundario (categoría "Advanced", estado Beta/active) |
 | `--accent-orange` | `#fb923c` | Acento terciario (categoría "Infrastructure", estado "En desarrollo") |
@@ -45,6 +54,7 @@ Fuente de verdad en código: `design/tokens.css`.
 Los valores neutros (`#0a0a0a`, `#101010`, etc.) y azul/naranja son **estimados visualmente** de las capturas; el verde `#4ade80` del boceto está confirmado y se conserva como `--accent-green`. Ajustar con cuentagotas si se quiere exactitud.
 
 Reglas de uso:
+- `--accent-red` conserva el rojo propio del T. rex; `--accent` parte de ese token y cambia con el dinosaurio cercano. Las fichas del museo usan colores propios de especie, por lo que sus detalles no cambian al entrar otra ficha en pantalla. Cada ejemplar fija además el acento global con `data-accent-zone` mientras ocupa el centro de la vista.
 - El acento (rojo) aparece en: logo, etiquetas de sección, puntos de estado, viñetas, iconos de cita, materiales del dinosaurio, nodos, borde hover. **Nunca** como fondo sólido grande.
 - Tintes de tarjeta: `color/5` de fondo + `color/30` de borde (ej. `bg-green-400/5 border-green-400/30`).
 - Azul y naranja diferencian categorías/estados. Por indicación del autor, los modelos 3D también pueden variar de color utilizando estos tokens; la interfaz usa el rojo como acento principal y lo tiñe con el color del dinosaurio más cercano.
@@ -174,7 +184,7 @@ La red de nodos es una capa fija detrás del contenido (`position: fixed; inset:
 - El T. rex debe ser reconocible: cabeza grande, brazos cortos, patas traseras robustas y cola larga. El encuadre muestra el cuerpo completo.
 - Las instancias se colocan por sección: T. rex rojo en el hero, Velociraptor azul (sin plumas, al estilo del cine) en Proyectos, Apatosaurus verde en Filosofía y las tres especies en los pedestales del Museo. No se mantiene una figura fija durante todo el scroll.
 - Hero, Proyectos y Filosofía usan recorrido libre. En `lg+`, Proyectos y Filosofía reservan un carril inferior (`.dinosaur-lane`) para que el actor camine sin tapar contenido; en pantallas anchas también usa los márgenes laterales. `data-dinosaur-obstacle="box"` bloquea la caja completa de una tarjeta; sin valor bloquea solo las líneas de texto.
-- Colores: T. rex `--accent` (rojo), Velociraptor `--accent-blue`, Apatosaurus `--accent-green`.
+- Colores: T. rex `--accent-red`, Velociraptor `--accent-blue`, Apatosaurus `--accent-green`.
 - El área de recorrido del hero ocupa toda la sección. Su actor recorre rutas por las zonas libres, esquivando textos, chips y flecha marcados con `data-dinosaur-obstacle`. Se desplaza mediante Web Animations y gira su modelo 3D al cambiar de dirección. Mantiene un canvas compacto para no renderizar WebGL a pantalla completa.
 - Aparición y vuelta: cada dinosaurio de recorrido aparece en el centro horizontal de su sección, sobre la línea de suelo más baja. Su paseo es una vuelta completa: va a un borde elegido al azar (50/50), cruza hasta el borde opuesto y regresa al centro; en cada borde hace una pausa breve para dar la vuelta y, al cerrar la vuelta, mira alrededor y ruge antes de repetirla. Una alerta o una pausa (sección oculta) no recortan la vuelta: se retoma el tramo pendiente. Los modelos se materializan con un fundido y un leve escalado al estar listos. El hero reserva un carril bajo el texto, por encima de la flecha de explorar, para que el T. rex recorra todo el ancho.
 - Movimiento natural del recorrido: los dinosaurios caminan solo en horizontal, sobre "líneas de suelo" libres, de perfil (80°). Arrancan acelerando, frenan al detenerse y, antes de cambiar de sentido, giran dando pasos. El giro es un muelle amortiguado con una capa de postura: la cabeza y el cuello se adelantan, el torso se inclina y la cola sigue con retraso. La velocidad en pantalla se deriva de la zancada del clip (`roaming.tempo` solo marca el ritmo), y un bloqueo de pies adelanta o retrasa el cuerpo dentro del lienzo para que la pata apoyada no patine. En los pedestales, "caminar" es pasear girando ±28° sobre sí mismo.

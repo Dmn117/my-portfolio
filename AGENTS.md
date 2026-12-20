@@ -86,6 +86,10 @@ Antes de dar una tarea por terminada: `pnpm lint && pnpm typecheck && pnpm build
 
 Modo claro, i18n, blog/CMS, backend, analítica, formulario de contacto. Si hace falta alguno, preguntar antes.
 
+## Continuidad entre agentes
+
+Lee `docs/HANDOFF.md` para el estado de la implementación elegida, las últimas correcciones, la validación y los pendientes. El apartado inicial de `docs/DESIGN.md` prevalece sobre las descripciones históricas de paginación, carrusel y pedestales. El contenido de proyectos y herramientas sigue siendo mock hasta que el autor proporcione sus datos reales.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
