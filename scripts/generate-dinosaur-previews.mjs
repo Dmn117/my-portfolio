@@ -13,10 +13,10 @@ const PART_TONES = {
   mouth: { tone: 0.18, opacity: 0.85, width: 0.9 },
   teeth: { tone: 0.7, opacity: 0.95, width: 1 },
   claws: { tone: 0.62, opacity: 0.95, width: 1 },
-  eye: { tone: 0.9, opacity: 1, width: 1.4 },
+  eye: { tone: 0.5, opacity: 1, width: 1, fill: { tone: 0.3, opacity: 0.95 } },
 };
 const PARTS = {
-  trex: { LightYellow: 'teeth', Red: 'mouth', Black: 'claws', LightGreen: 'belly' },
+  trex: { LightYellow: 'teeth', Red: 'mouth', Black: 'claws', LightGreen: 'belly', Eye: 'eye' },
   velociraptor: { Black: 'claws', LightBrown: 'belly', Gum: 'mouth', Enamel: 'teeth', Eye: 'eye' },
   apatosaurus: { Material: { small: 'claws', large: 'belly', maxVertices: 60 } },
 };
@@ -39,13 +39,16 @@ function islandParts(geometry, rule) {
   return Array.from({ length: position.count }, (_, i) => sizes.get(find(key(i))) <= rule.maxVertices ? rule.small : rule.large);
 }
 
-function strokes(species, edges, dots) {
+function strokes(species, edges, dots, fills) {
   const base = new Color(token(`accent-${{ trex: 'red', velociraptor: 'indigo', apatosaurus: 'cyan' }[species]}`));
   const toned = tone => `#${base.clone().lerp(new Color(token(tone >= 0 ? 'foreground' : 'background')), Math.abs(tone)).getHexString()}`;
   const groups = order.filter(part => edges[part]?.size).map(part => {
     const style = PART_TONES[part];
     const lines = [...edges[part]].map(edge => { const [a, b] = edge.split(' '); return `M${a}L${b}`; }).join('');
-    return `<g stroke="${toned(style.tone)}" stroke-width="${style.width}" stroke-opacity="${style.opacity}"><path d="${lines}"/></g>`;
+    const solid = style.fill && fills[part]?.length
+      ? `<path fill="${toned(style.fill.tone)}" fill-opacity="${style.fill.opacity}" d="${fills[part].join('')}"/>`
+      : '';
+    return `${solid}<g stroke="${toned(style.tone)}" stroke-width="${style.width}" stroke-opacity="${style.opacity}"><path d="${lines}"/></g>`;
   }).join('');
   const nodes = order.flatMap(part => [...(dots[part] ?? [])].filter((_, i) => i % (part === 'body' || part === 'belly' ? 9 : 4) === 0)
     .map(p => { const [x, y] = p.split(','); return `<circle cx="${x}" cy="${y}" r="1.3" fill="${toned(Math.max(0.1, PART_TONES[part].tone))}"/>`; })).join('');
@@ -76,8 +79,10 @@ for (const [species, heading] of [
   camera.position.copy(centre).add(new Vector3(0, size.y * 0.12, size.length() * 2));
   camera.lookAt(centre);
   camera.updateMatrixWorld(true);
+  const headCentre = model.getObjectByName('Head').getWorldPosition(new Vector3());
   const edges = {};
   const dots = {};
+  const fills = {};
   const seen = new Set();
   actor.traverse(mesh => {
     if (!mesh.isSkinnedMesh) return;
@@ -90,8 +95,15 @@ for (const [species, heading] of [
     for (let i = 0; i < count; i += 3) {
       const ids = [0, 1, 2].map(k => index ? index.getX(i + k) : i + k);
       const [a, b, c] = ids.map(id => world[id]);
-      if (b.clone().sub(a).cross(c.clone().sub(a)).dot(camera.position.clone().sub(a)) < 0) continue;
       const part = partOf[ids[0]];
+      // Filled zones show from either side, like the double-sided fill on
+      // screen, but only on the half of the head that faces the camera.
+      const facing = b.clone().sub(a).cross(c.clone().sub(a)).dot(camera.position.clone().sub(a)) >= 0;
+      const nearSide = a.distanceTo(camera.position) < headCentre.distanceTo(camera.position);
+      if (PART_TONES[part].fill ? !nearSide : !facing) continue;
+      if (PART_TONES[part].fill) {
+        (fills[part] ??= []).push(`M${ids.map(id => points[id].map(x => x.toFixed(1)).join(',')).join('L')}Z`);
+      }
       edges[part] ??= new Set();
       dots[part] ??= new Set();
       for (const [j, k] of [[0, 1], [1, 2], [2, 0]]) {
@@ -104,7 +116,7 @@ for (const [species, heading] of [
       }
     }
   });
-  const art = strokes(species, edges, dots);
+  const art = strokes(species, edges, dots, fills);
   await writeFile(new URL(`public/models/previews/${species}.svg`, root), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 400" fill="none">${art}</svg>`);
   // Fit the museum still to the projected silhouette, keeping the complete
   // head and tail while avoiding the space reserved for animated scenes.
