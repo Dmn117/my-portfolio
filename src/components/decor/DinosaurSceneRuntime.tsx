@@ -1,18 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { DinosaurConfig } from "@/content/types";
 import type { DinosaurSceneController } from "@/lib/dinosaurs/types";
 import type { DinosaurRoamingStage } from "@/lib/dinosaurs/roaming-client";
 import { dinosaurSceneClassName, type DinosaurSceneProps } from "./dinosaur-scene-shared";
 import { isMotionPaused, subscribeMotion } from "@/lib/motion";
+import { speciesTokens } from "@/lib/accent";
 
-const colorTokens = {
-  red: "--accent-red",
-  green: "--accent-green",
-  blue: "--accent-blue",
-  orange: "--accent-orange",
-} satisfies Record<DinosaurConfig["color"], string>;
+const colorTokens = speciesTokens;
 
 export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);

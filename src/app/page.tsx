@@ -1,4 +1,3 @@
-import { AccentFollower } from "@/components/AccentFollower";
 import { Container } from "@/components/Container";
 import { ContactSection } from "@/components/ContactSection";
 import { DinosaurSectionHeader } from "@/components/DinosaurSectionHeader";
@@ -12,7 +11,10 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { StackSection } from "@/components/StackSection";
 import { TerminalBlock } from "@/components/TerminalBlock";
+import { ZoneFollower } from "@/components/ZoneFollower";
 import { siteContent } from "@/content/site";
+import { speciesScope } from "@/lib/accent";
+import { cn } from "@/lib/utils";
 
 export default function HomePage() {
   const { philosophy, lab, ui, decor } = siteContent;
@@ -24,7 +26,7 @@ export default function HomePage() {
         <Hero />
         <ProjectsSection />
         <StackSection />
-        <section id="filosofia" aria-labelledby="philosophy-title" className="section-space relative overflow-x-clip">
+        <section id="filosofia" aria-labelledby="philosophy-title" className={cn("section-space relative overflow-x-clip", speciesScope[decor.dinosaurs.philosophy.color])}>
           <DinosaurSectionHeader id="philosophy-title" {...philosophy} dinosaur={decor.dinosaurs.philosophy} />
           <Container className="relative z-10">
             <div data-dinosaur-obstacle="box" className="grid gap-8 lg:grid-cols-3 lg:gap-6">
@@ -43,7 +45,7 @@ export default function HomePage() {
         <MuseumSection />
       </main>
       <SiteFooter />
-      <AccentFollower />
+      <ZoneFollower />
     </>
   );
 }

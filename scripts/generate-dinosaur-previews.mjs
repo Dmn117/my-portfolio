@@ -39,7 +39,7 @@ function islandParts(geometry, rule) {
 }
 
 function strokes(species, edges, dots) {
-  const base = new Color(token(`accent-${{ trex: 'red', velociraptor: 'blue', apatosaurus: 'green' }[species]}`));
+  const base = new Color(token(`accent-${{ trex: 'red', velociraptor: 'indigo', apatosaurus: 'cyan' }[species]}`));
   const toned = tone => `#${base.clone().lerp(new Color(token(tone >= 0 ? 'foreground' : 'background')), Math.abs(tone)).getHexString()}`;
   const groups = order.filter(part => edges[part]?.size).map(part => {
     const style = PART_TONES[part];

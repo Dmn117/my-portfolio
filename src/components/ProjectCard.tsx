@@ -36,7 +36,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </ul>
           <p className="mt-6 flex items-center gap-2 font-mono text-xs text-muted"><GitBranch aria-hidden="true" className="size-3.5" />{ui.decisions}</p>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
-            {project.decisions.map((decision) => <li key={decision} className="flex gap-2"><span aria-hidden="true" className="text-accent">↗</span>{decision}</li>)}
+            {project.decisions.map((decision) => <li key={decision} className="flex gap-2"><span aria-hidden="true" className="text-species">↗</span>{decision}</li>)}
           </ul>
         </div>
         <div className="flex flex-col justify-center">
@@ -45,7 +45,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <figure className="architecture-flow">
               <div className="flow-node">{project.flow.entry}</div>
               <ArrowDown aria-hidden="true" className="mx-auto my-3 size-4 text-muted" />
-              <div className="flow-node flow-node-core text-accent">{project.flow.core}</div>
+              <div className="flow-node flow-node-core text-species">{project.flow.core}</div>
               <ArrowDown aria-hidden="true" className="mx-auto my-3 size-4 text-muted" />
               <ul className="flex flex-wrap gap-2">{project.flow.outputs.map((output) => <li key={output} className="flow-node min-w-0 flex-1">{output}</li>)}</ul>
               <figcaption className="mt-4 font-mono text-[11px] leading-relaxed text-muted">{project.flow.caption}</figcaption>

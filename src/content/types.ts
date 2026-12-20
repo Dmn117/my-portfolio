@@ -1,11 +1,11 @@
-/** `primary` is the page accent (red); blue and orange mark categories and states. */
-export type Accent = "primary" | "blue" | "orange";
+/** `primary` is the brand red; other categories stay neutral so no hue competes with a species. */
+export type Accent = "primary" | "neutral";
 
 export type Status = "production" | "active" | "beta" | "development";
 
 export type DinosaurModel = "trex" | "velociraptor" | "apatosaurus";
 /** Each maps to its fixed species token, e.g. `--accent-red` for the T. rex. */
-export type DinosaurColor = "red" | "green" | "blue" | "orange";
+export type DinosaurColor = "red" | "indigo" | "cyan";
 export type DinosaurPose = "idle" | "attack" | "walk" | "run" | "jump";
 export type DinosaurJoint =
   | "head"
@@ -163,7 +163,7 @@ export interface SiteContent {
     terminal: { command: string; output: string };
   };
   lab: SectionContent & { items: LabItem[] };
-  /** `accent` pins the page accent while Contact is on screen, whatever dinosaur is nearest. */
+  /** `accent` pins the ambient colour while Contact is on screen, whatever dinosaur is nearest. */
   contact: SectionContent & { text: string; links: ContactLink[]; accent?: DinosaurColor };
   museum: SectionContent & {
     exhibits: MuseumExhibit[];

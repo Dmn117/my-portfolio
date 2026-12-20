@@ -10,7 +10,7 @@ const linkClass = "inline-flex min-h-11 items-center gap-2 rounded-md border bor
 export function ContactSection() {
   const { contact, ui } = siteContent;
   return (
-    <section id="contacto" data-accent-zone={contact.accent} aria-labelledby="contact-title" className="section-space">
+    <section id="contacto" data-zone={contact.accent} aria-labelledby="contact-title" className="section-space">
       <Container>
         <div data-reveal className="grid gap-8 border-y border-border py-12 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12 md:py-16">
           <div><SectionHeader id="contact-title" {...contact} icon="terminal" /><p className="-mt-4 max-w-md text-sm leading-relaxed text-muted">{contact.text}</p></div>

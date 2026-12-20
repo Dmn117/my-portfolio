@@ -59,7 +59,7 @@ export const siteContent: SiteContent = {
       {
         title: "Advanced",
         icon: "layers",
-        accent: "blue",
+        accent: "neutral",
         items: [
           "Event Sourcing",
           "Integración con APIs externas",
@@ -69,7 +69,7 @@ export const siteContent: SiteContent = {
       {
         title: "Infrastructure",
         icon: "server",
-        accent: "orange",
+        accent: "neutral",
         items: [
           "MongoDB / SQL",
           "Optimización y performance",
@@ -295,7 +295,7 @@ export const siteContent: SiteContent = {
         },
         dinosaur: {
           model: "velociraptor",
-          color: "blue",
+          color: "indigo",
           pose: "idle",
           rotation: [0, 65, 0],
           position: [0, 0, 0],
@@ -332,7 +332,7 @@ export const siteContent: SiteContent = {
         },
         dinosaur: {
           model: "apatosaurus",
-          color: "green",
+          color: "cyan",
           pose: "idle",
           rotation: [0, -65, 0],
           position: [0, 0, 0],
@@ -392,7 +392,7 @@ export const siteContent: SiteContent = {
       },
       projects: {
         model: "velociraptor",
-        color: "blue",
+        color: "indigo",
         pose: "idle",
         rotation: [0, 58, 0],
         position: [0, 0, 0],
@@ -404,7 +404,7 @@ export const siteContent: SiteContent = {
       },
       philosophy: {
         model: "apatosaurus",
-        color: "green",
+        color: "cyan",
         pose: "idle",
         rotation: [0, -58, 0],
         position: [0, 0, 0],

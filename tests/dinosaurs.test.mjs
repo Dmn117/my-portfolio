@@ -392,7 +392,7 @@ test("museum technical sheets match the downloadable models", () => {
 
 test("every section dinosaur uses a registered model and a color token", async () => {
   const css = await readFile(new URL("../design/tokens.css", import.meta.url), "utf8");
-  const tokens = { red: "--accent-red", green: "--accent-green", blue: "--accent-blue", orange: "--accent-orange" };
+  const tokens = { red: "--accent-red", indigo: "--accent-indigo", cyan: "--accent-cyan" };
   for (const config of [...Object.values(siteContent.decor.dinosaurs), ...siteContent.museum.exhibits.map((exhibit) => exhibit.dinosaur)]) {
     assert.ok(dinosaurModels[config.model], config.model);
     assert.match(css, new RegExp(`${tokens[config.color]}:\\s*#`));

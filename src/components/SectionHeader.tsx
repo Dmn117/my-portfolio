@@ -22,14 +22,14 @@ export function SectionHeader({
     <div data-reveal data-dinosaur-obstacle="box" className={cn("mb-9", centered && "text-center")}>
       <p
         className={cn(
-          "mb-3 flex items-center gap-3 font-mono text-xs text-accent",
+          "mb-3 flex items-center gap-3 font-mono text-xs text-species",
           centered && "justify-center",
         )}
       >
         {icon ? (
           <Icon aria-hidden="true" className="size-4" />
         ) : (
-          <span aria-hidden="true" className="h-px w-8 bg-accent/40" />
+          <span aria-hidden="true" className="h-px w-8 bg-species/40" />
         )}
         {label}
       </p>

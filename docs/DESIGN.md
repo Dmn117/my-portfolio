@@ -4,7 +4,7 @@
 >
 > Se conserva la paleta, el contenedor `max-w-4xl px-6`, las fuentes, la red y los tres modelos GLB articulados. El hero presenta el nombre en dos líneas deliberadas, acciones a Proyectos/Contacto y el T. rex paseando por una zona libre junto al texto. Las secciones siguen lectura continua con scroll nativo; los proyectos pasan a desplegables HTML, con un caso inicialmente abierto y diagramas opcionales desde contenido. Los proyectos y herramientas actuales se identifican como ejemplos (`isMock`), sin atribuirlos a la experiencia real del autor. Por ajuste posterior del autor, Velociraptor y Apatosaurus también acompañan lateralmente los encabezados de Proyectos y Enfoque: comparten una entrada de dos columnas con espacio de recorrido propio, sin carril inferior ni estrechar las tarjetas o las citas.
 >
-> El museo sigue siendo una sección completa, con acceso desde el nav y el hero, tres escenarios alternos, fichas y descargas; por indicación posterior del autor se retiran los pedestales y el nombre queda solo en la ficha. El encabezado es compacto; las fichas crecen con su contenido en lugar de forzar una pantalla exacta. El giro por arrastre se complementa con botones de izquierda, derecha y restaurar vista. El nav incorpora pausa global persistente de red y dinosaurios. Movimiento reducido mantiene la pose estática, con giro explícito disponible en el museo. Bajo `lg`, se muestran exportaciones SVG de los GLB y se conservan las fichas, sin descargar Three.js ni los GLB. Las vistas estáticas comparten el indicador de color de la escena para que `AccentFollower` siga al dinosaurio visible también en móvil; las representaciones ocultas no participan.
+> El museo sigue siendo una sección completa, con acceso desde el nav y el hero, tres escenarios alternos, fichas y descargas; por indicación posterior del autor se retiran los pedestales y el nombre queda solo en la ficha. El encabezado es compacto; las fichas crecen con su contenido en lugar de forzar una pantalla exacta. El giro por arrastre se complementa con botones de izquierda, derecha y restaurar vista. El nav incorpora pausa global persistente de red y dinosaurios. Movimiento reducido mantiene la pose estática, con giro explícito disponible en el museo. Bajo `lg`, se muestran exportaciones SVG de los GLB y se conservan las fichas, sin descargar Three.js ni los GLB. Las vistas estáticas comparten el indicador de color de la escena para que `ZoneFollower` siga al dinosaurio visible también en móvil; las representaciones ocultas no participan.
 >
 > **Ampliación del museo solicitada por el autor:** En escritorio, el escenario ocupa aproximadamente el 64 % del ancho disponible y la ficha el resto; la proporción se invierte junto con los lados para mantener iguales los tres escenarios. El visor usa proporción 3:2, centrado vertical del encuadre completo y margen de cámara del 6 %, conservando la envolvente de animaciones y giros. Las métricas de la ficha usan dos columnas en escritorio. En móvil, las proyecciones específicas `*-museum.svg` encuadran la silueta completa con menos espacio vacío; el modelo se extiende 16 px hacia cada margen del contenedor, conservando 8 px hasta el borde en 375 px. Las vistas de las otras secciones no cambian.
 
@@ -44,21 +44,22 @@ Fuente de verdad en código: `design/tokens.css`.
 | `--foreground` | `#ededed` | Títulos y texto principal |
 | `--muted` | `#8a8a8a` | Párrafos, descripciones, links de nav |
 | `--muted-2` | `#5c5c5c` | Metadatos mínimos, números de índice, anotaciones |
-| `--accent` | `var(--accent-red)` | **Acento principal** de página, rojo por defecto; cambia con el dinosaurio cercano |
-| `--accent-red` | `#f87171` | Rojo fijo del T. rex y sus fichas; valor inicial de `--accent` |
-| `--accent-green` | `#4ade80` | Antiguo acento del boceto (`green-400`); color del Apatosaurus |
-| `--accent-blue` | `#60a5fa` | Acento secundario (categoría "Advanced", estado Beta/active) |
-| `--accent-orange` | `#fb923c` | Acento terciario (categoría "Infrastructure", estado "En desarrollo") |
+| `--accent` | `var(--accent-red)` | **Marca**: logo, botones, enlaces, foco y selección. Nunca cambia |
+| `--accent-red` | `#f87171` · `oklch(0.71 0.166 22)` | T. rex y marca |
+| `--accent-indigo` | `#8f7df3` · `oklch(0.66 0.17 288)` | Velociraptor |
+| `--accent-cyan` | `#13dcf6` · `oklch(0.82 0.17 210)` | Apatosaurus |
+| `--species` | `var(--accent-red)` | **Especie** de la sección; la redefine cada sección con dinosaurio |
+| `--zone` | lo escribe `ZoneFollower` | **Ambiente**: red del fondo e indicador de sección del nav |
 | Terminal dots | `#ef4444` `#eab308` `#22c55e` | Solo en el bloque de terminal |
 
-Los valores neutros (`#0a0a0a`, `#101010`, etc.) y azul/naranja son **estimados visualmente** de las capturas; el verde `#4ade80` del boceto está confirmado y se conserva como `--accent-green`. Ajustar con cuentagotas si se quiere exactitud.
+Los valores neutros (`#0a0a0a`, `#101010`, etc.) son **estimados visualmente** de las capturas. La paleta de especies (2026-12-20) se eligió midiendo la distancia mínima en OKLab entre los tres colores con simulación de daltonismo (Machado 2009): 0,179 en el peor caso, frente a 0,079 de la anterior (rojo, azul, verde) y 0,025 de un esquema análogo. Mantiene el rojo y varía la luminosidad (índigo más oscuro, cian más claro). Los tres superan 6:1 de contraste sobre el fondo.
 
-Reglas de uso:
-- `--accent-red` conserva el rojo propio del T. rex; `--accent` parte de ese token y cambia con el dinosaurio cercano. Las fichas del museo usan colores propios de especie, por lo que sus detalles no cambian al entrar otra ficha en pantalla. Cada ejemplar fija además el acento global con `data-accent-zone` mientras ocupa el centro de la vista.
-- El acento (rojo) aparece en: logo, etiquetas de sección, puntos de estado, viñetas, iconos de cita, materiales del dinosaurio, nodos, borde hover. **Nunca** como fondo sólido grande.
-- Tintes de tarjeta: `color/5` de fondo + `color/30` de borde (ej. `bg-green-400/5 border-green-400/30`).
-- Azul y naranja diferencian categorías/estados. Por indicación del autor, los modelos 3D también pueden variar de color utilizando estos tokens; la interfaz usa el rojo como acento principal y lo tiñe con el color del dinosaurio más cercano.
-
+Reglas de uso (tres capas):
+- **Marca (`--accent`, rojo fijo):** todo lo interactivo (botones, enlaces, borde hover de tarjetas, descargas del museo), foco, selección, logo, punto del nombre, Contacto y las secciones sin dinosaurio. **Nunca** como fondo sólido grande.
+- **Especie (`--species`, fijo por sección):** el dinosaurio, la etiqueta de la sección, las viñetas y los iconos decorativos de su sección (`text-species`), y la ficha del museo de cada ejemplar. Proyectos usa índigo y Filosofía cian; sin dinosaurio, `--species` vale rojo.
+- **Ambiente (`--zone`, sigue al scroll):** solo la red de nodos del fondo y el subrayado de la sección activa del nav (`aria-current="location"`). Ningún elemento que lea `--zone` lleva `transition` en ese color.
+- Categorías del stack y estados de proyectos y lab: sin tono propio (borde `border-strong`, texto y punto neutros). El texto del estado lleva el significado.
+- Tintes de tarjeta de marca: `accent/5` de fondo + `accent/30` de borde.
 ---
 
 ## 3. Tipografía
@@ -123,7 +124,7 @@ Reutilizable. Dos variantes de etiqueta:
 Luego H2 y, opcional, párrafo muted `max-w-2xl`.
 
 ### 5.4 `StackCard` (×3 coloreadas) — `02`
-- Tres tarjetas lado a lado; cada una con **su color** (verde/azul/naranja): borde `color/30`, fondo `color/5`, `rounded-lg`, padding ~24px.
+- Tres tarjetas lado a lado: Core con tinte de marca (borde `accent/30`, fondo `accent/5`); Advanced e Infrastructure neutras (borde `border-strong`). `rounded-lg`, padding ~24px.
 - Encabezado: icono en cuadrito `rounded-md bg-color/10` + título en **mono** semibold (`Core`, `Advanced`, `Infrastructure`).
 - Lista con viñeta circular de color (6px) + texto muted `text-sm`/`base`.
 - **Nodo conector:** punto de 8px del color de la tarjeta centrado sobre el borde inferior (`absolute -bottom-1`).
@@ -132,10 +133,10 @@ Luego H2 y, opcional, párrafo muted `max-w-2xl`.
 ### 5.5 `ProjectCard` — `04`, `05`
 Ancho completo, apiladas con `gap-6`.
 - Contenedor: borde `border`, fondo `surface`/transparente, `rounded-lg`, padding ~32px. Hover: borde `accent/40`.
-- Fila superior: icono (`Server`) en cuadro `surface-2 rounded-lg` de 44px · **título** + **badge de estado** (`production` verde, `active` azul) · descripción muted debajo · **índice** `01/02/03` en mono muted-2, alineado arriba a la derecha.
+- Fila superior: icono (`Server`) en cuadro `surface-2 rounded-lg` de 44px · **título** + **badge de estado** (neutro: borde `border-strong` y texto) · descripción muted debajo · **índice** `01/02/03` en mono muted-2, alineado arriba a la derecha.
 - Bloque "Arquitectura": caja interna `surface` con borde, etiqueta mono muted con icono `Layers` y debajo el patrón en **semibold foreground**.
 - Fila de tags tecnológicos (mismo chip del hero, `text-xs` mono).
-- "Decisiones clave": etiqueta mono muted con icono `GitBranch` + lista con flecha `ArrowUpRight` verde (`size-3`) y texto muted.
+- "Decisiones clave": etiqueta mono muted con icono `GitBranch` + lista con flecha en color de especie (`text-species`) y texto muted.
 
 ### 5.6 `QuoteBlock` — `06`
 - Icono de comillas (`Quote`) en acento, y una **línea vertical fina** (`border-l`, muted-2/40) que cuelga debajo del icono.
@@ -153,7 +154,7 @@ Ancho completo, apiladas con `gap-6`.
 - Igual a StackCard pero **borde punteado** (`border-dashed`) en `accent/30`, fondo `accent/5`.
 - **Etiqueta "LAB"** pequeña (mono, `text-[10px]`, uppercase, acento) pegada al borde superior-izquierdo, con fondo `background` para "cortar" el borde punteado.
 - Icono en cuadrito, título 20px semibold, descripción muted.
-- Estado: punto de color + texto mono (`En desarrollo` naranja, `Beta` azul, `Production` verde).
+- Estado: punto neutro + texto mono (`En desarrollo`, `Beta`, `Production`).
 - Tags mono apilados verticalmente al final.
 
 ### 5.9 `ContactSection` + `SiteFooter` — `08`
@@ -183,9 +184,9 @@ La red de nodos es una capa fija detrás del contenido (`position: fixed; inset:
 - Aristas finas con antialiasing y puntos discretos en los vértices. Se conserva la triangulación del modelo para mantener el rig, los dientes y la silueta. Un pase de profundidad invisible oculta las aristas traseras, sin pintar las caras; el fondo de la página se ve a través del cuerpo. Sin superficie sólida, luces ni sombra de suelo.
 - **Lectura anatómica (2026-12-20, a petición del autor):** cada zona del modelo tiene su propio tono derivado del color de la especie. Dientes y garras se dibujan en tono hueso (mezcla hacia `--foreground`), más opacos y con aristas más gruesas; la boca queda algo más viva y el vientre retrocede hacia `--background`. Las caras de perfil trazan el contorno con más intensidad que las vistas de frente, así se leen patas, cuello y cola. Al rugir o atacar se aviva sobre todo el cuerpo, y los dientes ya destacan. Las zonas se asignan por material del GLB en `parts` de `models.ts`; si un material mezcla piezas pequeñas sueltas (uñas del Apatosaurus) con una franja del cuerpo, se separan por islas de geometría. El Velociraptor del pack no tiene dientes modelados: solo destaca sus garras. Las siluetas SVG de móvil usan los mismos tonos.
 - El T. rex debe ser reconocible: cabeza grande, brazos cortos, patas traseras robustas y cola larga. El encuadre muestra el cuerpo completo.
-- Las instancias se colocan por sección: T. rex rojo en el hero, Velociraptor azul (sin plumas, al estilo del cine) en Proyectos, Apatosaurus verde en Filosofía y las tres especies en los pedestales del Museo. No se mantiene una figura fija durante todo el scroll.
+- Las instancias se colocan por sección: T. rex rojo en el hero, Velociraptor índigo (sin plumas, al estilo del cine) en Proyectos, Apatosaurus cian en Filosofía y las tres especies en los pedestales del Museo. No se mantiene una figura fija durante todo el scroll.
 - Hero, Proyectos y Filosofía usan recorrido libre. En `lg+`, Proyectos y Filosofía reservan un carril inferior (`.dinosaur-lane`) para que el actor camine sin tapar contenido; en pantallas anchas también usa los márgenes laterales. `data-dinosaur-obstacle="box"` bloquea la caja completa de una tarjeta; sin valor bloquea solo las líneas de texto.
-- Colores: T. rex `--accent-red`, Velociraptor `--accent-blue`, Apatosaurus `--accent-green`.
+- Colores: T. rex `--accent-red`, Velociraptor `--accent-indigo`, Apatosaurus `--accent-cyan`.
 - El área de recorrido del hero ocupa toda la sección. Su actor recorre rutas por las zonas libres, esquivando textos, chips y flecha marcados con `data-dinosaur-obstacle`. Se desplaza mediante Web Animations y gira su modelo 3D al cambiar de dirección. Mantiene un canvas compacto para no renderizar WebGL a pantalla completa.
 - Aparición y vuelta: cada dinosaurio de recorrido aparece en el centro horizontal de su sección, sobre la línea de suelo más baja. Su paseo es una vuelta completa: va a un borde elegido al azar (50/50), cruza hasta el borde opuesto y regresa al centro; en cada borde hace una pausa breve para dar la vuelta y, al cerrar la vuelta, mira alrededor y ruge antes de repetirla. Una alerta o una pausa (sección oculta) no recortan la vuelta: se retoma el tramo pendiente. Los modelos se materializan con un fundido y un leve escalado al estar listos. El hero reserva un carril bajo el texto, por encima de la flecha de explorar, para que el T. rex recorra todo el ancho.
 - Movimiento natural del recorrido: los dinosaurios caminan solo en horizontal, sobre "líneas de suelo" libres, de perfil (80°). Arrancan acelerando, frenan al detenerse y, antes de cambiar de sentido, giran dando pasos. El giro es un muelle amortiguado con una capa de postura: la cabeza y el cuello se adelantan, el torso se inclina y la cola sigue con retraso. La velocidad en pantalla se deriva de la zancada del clip (`roaming.tempo` solo marca el ritmo), y un bloqueo de pies adelanta o retrasa el cuerpo dentro del lienzo para que la pata apoyada no patine. En los pedestales, "caminar" es pasear girando ±28° sobre sí mismo.
@@ -252,17 +253,17 @@ Sutil y funcional. Nada llamativo.
 ## 11. Qué NO hacer
 
 - ❌ Gradientes llamativos, glassmorphism pesado, sombras grandes, neón saturado a pantalla completa.
-- ❌ Más de un acento principal (el azul y naranja son solo semánticos).
+- ❌ Más de un color para lo interactivo: botones, enlaces y foco son siempre del rojo de marca.
 - ❌ Fondos blancos/claros (no hay modo claro en el boceto; si se agrega después será decisión explícita del autor).
 - ❌ Fuentes decorativas. Solo sans + mono.
 - ❌ Hacer que la decoración capture clics o tape texto.
 - ❌ Mezclar el contenido del boceto con el diseño: los textos viven en `src/content/`.
 
-## Landing por segmentos y acento dinámico
+## Landing por segmentos y color de ambiente
 
 - Cada sección (`data-segment`) ocupa al menos una pantalla bajo el nav, con el contenido centrado (`.segment`). `SegmentScroller` convierte cada tick de rueda, `PageDown`/`PageUp` o espacio en un desplazamiento suave al segmento siguiente o anterior; una sección más alta que la pantalla se recorre antes por páginas (85 % de la vista), de modo que nada queda cortado. La inercia del touchpad se absorbe hasta `scrollend`. Con movimiento reducido el salto es instantáneo.
 - Apariciones: los elementos `data-reveal` (incluidos los encabezados de sección) entran con fundido y desplazamiento de 20 px, escalonados entre hermanos; el contenido del hero entra al cargar.
-- Acento: `AccentFollower` tiñe el acento de la página con el color del dinosaurio más cercano al centro de la pantalla: el que está en ella o, en secciones sin dinosaurio, el más próximo arriba o abajo (rojo con el T. rex y por defecto, azul con el Velociraptor, verde con el Apatosaurus). Así Lab, bajo Filosofía, queda en verde. Una sección puede fijar su propio color con `data-accent-zone` (desde `site.ts`): Contacto se queda en rojo. Afecta a foco, selección, resaltados, insignias basadas en el acento y a la red del fondo. El cambio se aplica en `<body>` con `--accent` registrado como `@property <color>`; `:root` conserva el rojo base, que es el que lee el T. rex. El paso de un color a otro es un fundido de 1,1 s (`ease-in-out`) que `AccentFollower` mezcla en OKLCH (`color-mix`), no una transición CSS: el navegador interpolaría en sRGB y el rojo pasaría al azul por un rosa grisáceo. Si el destino cambia a medio fundido, parte del color visible. Mientras dura, `body[data-accent-fading]` limita las transiciones a opacidad y transformación: los `transition-colors` de enlaces y tarjetas se reiniciarían en cada fotograma y quedarían rezagados respecto al resto. Con movimiento reducido o pausa, el cambio es inmediato.
+- Ambiente: `ZoneFollower` calcula `--zone` a partir de la posición de scroll, sin temporizadores: si el visitante se detiene a mitad, el color se detiene; si vuelve, retrocede. Cada especie ocupa un tramo de la página (secciones con `data-zone` desde `site.ts`, como Contacto en rojo y cada ejemplar del museo, y después los dinosaurios visibles fuera de ellas, incluidas las siluetas móviles); tramos vecinos del mismo color se unen. Entre dos tramos, la mezcla ocupa una banda del 40 % de la altura de pantalla centrada en la frontera; fuera de ella el color es puro. Se mezcla en OKLCH (`color-mix`) por el camino corto de tono, que entre estas tres especies siempre pasa por magenta, violeta o azul (de cian a rojo: azul, violeta, magenta), nunca por el verde amarillento. `--zone` está registrado como `@property <color>` para que la red lea un color resuelto. Con movimiento reducido o pausa no hay mezcla: el color cambia en la frontera. El mismo cálculo marca con `aria-current="location"` el enlace del nav de la sección bajo el centro de la pantalla.
 - Secciones con dinosaurio (`.dinosaur-lane`): en `lg+` ocupan exactamente una pantalla; el contenido va arriba y el espacio sobrante (mínimo 14rem) es el carril del dinosaurio, que se reduce si el carril queda justo. Para que quepan, Proyectos es un carrusel (`ProjectCarousel`: un proyecto a la vista, flechas, puntos, contador, scroll-snap horizontal con gesto táctil; las diapositivas ocultas son `inert`) con tarjetas a dos columnas, y las citas de Filosofía van en tres columnas. Los encabezados de sección usan `mb-8` en `lg`.
 - Render: todos los dinosaurios comparten un único contexto WebGL (`shared-renderer.ts`). Cada escena dibuja en una esquina del lienzo compartido y copia el resultado a su propio canvas 2D. Así no se supera el límite de contextos del navegador, que descartaba los más antiguos y dejaba a los primeros dinosaurios congelados mientras la página los seguía desplazando. Si el contexto se pierde y no se restaura en 1,5 s, se crea uno nuevo.
 

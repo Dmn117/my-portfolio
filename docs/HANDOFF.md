@@ -6,7 +6,7 @@ Lee primero `AGENTS.md` y el apartado inicial de `docs/DESIGN.md`. Este document
 
 - Dirección elegida: **Ingeniería con carácter**, la primera propuesta de `docs/review-2026-12-20/bocetos.html`. Profesional, cercana y con personalidad; conservar dinosaurios, animaciones, red e interactividad.
 - Todo el contenido de proyectos y herramientas es **mock**, señalado como «Ejemplo». No representa experiencia real del autor. Se edita en `src/content/site.ts`.
-- Conservar los tres modelos GLB wireframe articulados: T. rex rojo, Velociraptor azul y Apatosaurus verde. Se mantienen recorridos, giros, mirada, rugido visual, alerta, acometida y recuperación.
+- Conservar los tres modelos GLB wireframe articulados: T. rex rojo, Velociraptor índigo y Apatosaurus cian. Se mantienen recorridos, giros, mirada, rugido visual, alerta, acometida y recuperación.
 - Hero con T. rex a un costado. Velociraptor y Apatosaurus junto a los encabezados de Proyectos y Enfoque, con espacio propio para caminar; tarjetas y citas a ancho completo.
 - Museo completo, modelos y fichas en lados alternos, sin pedestales ni títulos duplicados. Arrastre, giro por botones, restauración de vista, datos técnicos y descargas.
 - Lectura continua con scroll nativo y proyectos desplegables HTML. Se retiraron `SegmentScroller` y `ProjectCarousel`; no restaurar la paginación histórica por accidente.
@@ -14,13 +14,13 @@ Lee primero `AGENTS.md` y el apartado inicial de `docs/DESIGN.md`. Este document
 ## Últimos cambios
 
 1. Menú móvil y pausa global persistente. La red y los dinosaurios se pausan también con la pestaña oculta; se respeta movimiento reducido. El giro explícito del museo sigue funcionando al pausar.
-2. Móvil usa SVG exportados de los GLB sin descargar Three.js ni modelos. Las vistas estáticas tienen `data-dinosaur-color`, de modo que también activan el acento de página.
-3. `AccentFollower` ignora representaciones ocultas. Al pausar se desactiva también la transición del `body`, para que la red quieta actualice su color.
-4. Las fichas usan colores propios de especie: `--accent-red` es fijo; `--accent` cambia con la página. Cada artículo del museo marca `data-accent-zone` e incluye modelo y ficha completa. El T. rex conserva el rojo al acercarse al Velociraptor.
+2. Móvil usa SVG exportados de los GLB sin descargar Three.js ni modelos. Las vistas estáticas tienen `data-dinosaur-color`, de modo que también cuentan para el color de ambiente.
+3. `ZoneFollower` ignora representaciones ocultas. Con la pausa, la red quieta se repinta cuando cambia `--zone`.
+4. Las fichas usan colores propios de especie (`dinosaurAccentClasses`). Cada artículo del museo marca `data-zone` e incluye modelo y ficha completa.
 5. Museo ampliado: escenarios de aproximadamente el 64 % del ancho disponible en escritorio, con proporción 3:2 y ficha más compacta. El orden de las columnas invierte también sus proporciones, para no reducir el Velociraptor al cambiar de lado. Cámara centrada, sin anclaje a un pedestal, y margen del 6 % sobre la envolvente completa de animaciones y giros.
 6. Proyecciones `*-museum.svg` con encuadre específico para móvil. Solo el modelo se extiende 16 px a cada lado del contenedor; los textos mantienen su alineación. En 375 px, las tres siluetas medidas ocupan unos 343 px. Las imágenes generales de las otras secciones conservan su encuadre.
 7. Lectura anatómica de los dinosaurios: dientes y garras en tono hueso, boca más viva, vientre atenuado y contorno reforzado (`wireframe.ts`, `parts` en `models.ts`, mismo criterio en `generate-dinosaur-previews.mjs`). Ver `docs/DESIGN.md` §6.2.
-8. Cambio de acento suave: fundido de 1,1 s en OKLCH desde `AccentFollower` (sustituye la transición CSS de 700 ms en sRGB). Durante el fundido, `data-accent-fading` desactiva las transiciones de color de enlaces y tarjetas para que todo cambie a la vez. La red quieta se repinta al terminar.
+8. Color en tres capas y paleta óptima (rojo `#f87171`, índigo `#8f7df3`, cian `#13dcf6`): marca fija, especie por sección (`--species`) y ambiente ligado al scroll (`--zone`, `ZoneFollower`), que sustituye a `AccentFollower` y a su fundido temporal. Categorías y estados pasan a neutros. Detalle y mediciones en `docs/DESIGN.md` §2.
 
 ## Archivos para orientarse
 
@@ -31,7 +31,7 @@ Lee primero `AGENTS.md` y el apartado inicial de `docs/DESIGN.md`. Este document
 | Maquetación y movimiento CSS | `src/app/globals.css` |
 | Entradas laterales de Proyectos y Enfoque | `src/components/DinosaurSectionHeader.tsx` |
 | Museo, fichas y controles | `MuseumSection.tsx`, `MuseumExhibit.tsx`, `MuseumViewer.tsx` |
-| Seguimiento del acento | `src/components/AccentFollower.tsx`, `src/lib/accent.ts` |
+| Capas de color y ambiente | `src/components/ZoneFollower.tsx`, `src/lib/accent.ts`, `design/tokens.css` |
 | Pausa persistente | `src/components/MotionToggle.tsx`, `src/lib/motion.ts` |
 | Registro de modelos y previews | `src/lib/dinosaurs/models.ts` |
 | Cámara, poses y comportamiento | `src/lib/dinosaurs/scene.ts`, `framing.ts`, `behavior.ts` |

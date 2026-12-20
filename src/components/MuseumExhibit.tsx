@@ -20,7 +20,7 @@ export function MuseumExhibit({ exhibit, index, labels }: MuseumExhibitProps) {
     { label: labels.size, value: `${exhibit.model.sizeKb} ${labels.sizeUnit}` },
   ];
   return (
-    <article id={`museum-${exhibit.id}`} aria-labelledby={titleId} data-accent-zone={exhibit.dinosaur.color} className={cn("museum-exhibit grid items-center gap-8 border-t border-border pt-8 lg:gap-6", index % 2 === 0 ? "lg:grid-cols-[minmax(0,1.75fr)_minmax(16rem,1fr)]" : "lg:grid-cols-[minmax(16rem,1fr)_minmax(0,1.75fr)]")}>
+    <article id={`museum-${exhibit.id}`} aria-labelledby={titleId} data-zone={exhibit.dinosaur.color} className={cn("museum-exhibit grid items-center gap-8 border-t border-border pt-8 lg:gap-6", index % 2 === 0 ? "lg:grid-cols-[minmax(0,1.75fr)_minmax(16rem,1fr)]" : "lg:grid-cols-[minmax(16rem,1fr)_minmax(0,1.75fr)]")}>
       <div className={cn("min-w-0", index % 2 !== 0 && "lg:order-2")}>
         <MuseumViewer id={`museum-${exhibit.id}-viewer`} name={exhibit.name} config={exhibit.dinosaur} labels={labels} />
       </div>
@@ -39,7 +39,7 @@ export function MuseumExhibit({ exhibit, index, labels }: MuseumExhibitProps) {
           {specs.map((spec) => <div key={spec.label}><dt className="text-[10px] text-muted">{spec.label}</dt><dd className="mt-1 text-sm">{spec.value}</dd></div>)}
         </dl>
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <a href={exhibit.model.file} download={exhibit.model.downloadName} aria-label={`${labels.downloadAria} ${exhibit.name}`} className={cn("inline-flex min-h-11 items-center gap-2 rounded-md border px-3 py-2 font-mono text-xs transition-colors", accent.button)}><Download aria-hidden="true" className="size-3.5" />{labels.download}</a>
+          <a href={exhibit.model.file} download={exhibit.model.downloadName} aria-label={`${labels.downloadAria} ${exhibit.name}`} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-accent/40 px-3 py-2 font-mono text-xs text-accent transition-colors hover:bg-accent/10"><Download aria-hidden="true" className="size-3.5" />{labels.download}</a>
           <p className="font-mono text-[10px] text-muted"><span className="sr-only">{labels.license}: </span>{exhibit.model.license}</p>
         </div>
       </div>

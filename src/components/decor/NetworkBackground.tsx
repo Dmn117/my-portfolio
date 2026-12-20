@@ -20,10 +20,10 @@ export function NetworkBackground() {
     if (!canvas || !context) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Read from the canvas, not :root: the page accent follows the nearest
-    // dinosaur and fades between colours (see AccentFollower).
+    // The ambient --zone follows the scroll between species (see ZoneFollower);
+    // read it from the canvas, where the body's value is inherited.
     const style = getComputedStyle(canvas);
-    let color = style.getPropertyValue("--accent").trim();
+    let color = style.getPropertyValue("--zone").trim();
     let nodes: NetworkNode[] = [];
     let width = 0;
     let height = 0;
@@ -32,7 +32,7 @@ export function NetworkBackground() {
 
     function draw(step = 0) {
       if (!context) return;
-      color = style.getPropertyValue("--accent").trim() || color;
+      color = style.getPropertyValue("--zone").trim() || color;
       context.clearRect(0, 0, width, height);
       context.fillStyle = color;
       context.strokeStyle = color;
@@ -119,7 +119,7 @@ export function NetworkBackground() {
       resize();
       window.addEventListener("resize", resize);
       // With reduced motion nothing animates, so repaint when the accent changes.
-      accentObserver.observe(document.body, { attributes: true, attributeFilter: ["data-accent", "style"] });
+      accentObserver.observe(document.body, { attributes: true, attributeFilter: ["style"] });
       document.addEventListener("visibilitychange", syncAnimation);
       motion.addEventListener("change", syncAnimation);
       unsubscribeMotion = subscribeMotion(syncAnimation);

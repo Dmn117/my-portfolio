@@ -15,7 +15,7 @@ export function TerminalBlock() {
         <span className="terminal-dot terminal-dot-green" />
       </div>
       <p className="flex gap-2 text-muted">
-        <span className="text-accent">{ui.terminalPrompt}</span>
+        <span className="text-species">{ui.terminalPrompt}</span>
         {philosophy.terminal.command}
       </p>
       <p className="mt-2 break-words font-semibold leading-relaxed">

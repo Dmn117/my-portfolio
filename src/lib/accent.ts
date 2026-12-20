@@ -9,6 +9,12 @@ interface AccentClasses {
   badge: string;
 }
 
+/**
+ * Colour comes in three layers (docs/DESIGN.md §2): the brand red for anything
+ * interactive, the species colour of a section, and the ambient `--zone` that
+ * follows the scroll. Categories and states take no hue of their own, so none
+ * competes with a dinosaur or reads as a link.
+ */
 export const accentClasses = {
   primary: {
     text: "text-accent",
@@ -18,36 +24,27 @@ export const accentClasses = {
     dot: "bg-accent",
     badge: "bg-accent/10 text-accent",
   },
-  blue: {
-    text: "text-accent-blue",
-    background: "bg-accent-blue/5",
-    border: "border-accent-blue/30",
-    icon: "bg-accent-blue/10 text-accent-blue",
-    dot: "bg-accent-blue",
-    badge: "bg-accent-blue/10 text-accent-blue",
-  },
-  orange: {
-    text: "text-accent-orange",
-    background: "bg-accent-orange/5",
-    border: "border-accent-orange/30",
-    icon: "bg-accent-orange/10 text-accent-orange",
-    dot: "bg-accent-orange",
-    badge: "bg-accent-orange/10 text-accent-orange",
+  neutral: {
+    text: "text-foreground",
+    background: "bg-surface/60",
+    border: "border-border-strong",
+    icon: "bg-surface-2 text-foreground",
+    dot: "bg-muted",
+    badge: "border border-border-strong text-foreground",
   },
 } satisfies Record<Accent, AccentClasses>;
 
 export const statusClasses = {
-  production: accentClasses.primary,
-  active: accentClasses.blue,
-  beta: accentClasses.blue,
-  development: accentClasses.orange,
+  production: accentClasses.neutral,
+  active: accentClasses.neutral,
+  beta: accentClasses.neutral,
+  development: accentClasses.neutral,
 } satisfies Record<Status, AccentClasses>;
 
 interface DinosaurAccentClasses {
   text: string;
   border: string;
   glow: string;
-  button: string;
 }
 
 export const dinosaurAccentClasses = {
@@ -55,24 +52,29 @@ export const dinosaurAccentClasses = {
     text: "text-accent-red",
     border: "border-accent-red/30",
     glow: "bg-accent-red/40",
-    button: "border-accent-red/40 text-accent-red hover:bg-accent-red/10",
   },
-  green: {
-    text: "text-accent-green",
-    border: "border-accent-green/30",
-    glow: "bg-accent-green/40",
-    button: "border-accent-green/40 text-accent-green hover:bg-accent-green/10",
+  indigo: {
+    text: "text-accent-indigo",
+    border: "border-accent-indigo/30",
+    glow: "bg-accent-indigo/40",
   },
-  blue: {
-    text: "text-accent-blue",
-    border: "border-accent-blue/30",
-    glow: "bg-accent-blue/40",
-    button: "border-accent-blue/40 text-accent-blue hover:bg-accent-blue/10",
-  },
-  orange: {
-    text: "text-accent-orange",
-    border: "border-accent-orange/30",
-    glow: "bg-accent-orange/40",
-    button: "border-accent-orange/40 text-accent-orange hover:bg-accent-orange/10",
+  cyan: {
+    text: "text-accent-cyan",
+    border: "border-accent-cyan/30",
+    glow: "bg-accent-cyan/40",
   },
 } satisfies Record<DinosaurColor, DinosaurAccentClasses>;
+
+/** Sets `--species` on a section, read by its label, bullets and quote marks. */
+export const speciesScope = {
+  red: "[--species:var(--accent-red)]",
+  indigo: "[--species:var(--accent-indigo)]",
+  cyan: "[--species:var(--accent-cyan)]",
+} satisfies Record<DinosaurColor, string>;
+
+/** CSS custom property holding each species colour. */
+export const speciesTokens = {
+  red: "--accent-red",
+  indigo: "--accent-indigo",
+  cyan: "--accent-cyan",
+} satisfies Record<DinosaurColor, string>;

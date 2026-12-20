@@ -19,7 +19,7 @@ Una sola página (`/`) con scroll y anclas. Idioma de la UI: **español**.
 | 6 | `#contacto` | `>_ connect()` | ¿Qué estás construyendo? | `ContactSection` | `08-contacto-footer` |
 | 7 | `#museo` | `exhibits/` | Los otros habitantes. | `MuseumSection`, `MuseumExhibit`, `MuseumViewer`, `SiteFooter` | — (añadido por el autor) |
 
-Decoración global en `layout.tsx`: `NetworkBackground`. Los dinosaurios 3D (`DinosaurScene`) se integran por sección: T. rex rojo en Hero, Velociraptor azul en Proyectos, Apatosaurus verde en Filosofía (los tres con recorrido libre) y los tres en pedestales del Museo; sus poses, colores y transformaciones se configuran en `siteContent.decor.dinosaurs` (ver `DESIGN.md` §6.2).
+Decoración global en `layout.tsx`: `NetworkBackground`. Los dinosaurios 3D (`DinosaurScene`) se integran por sección: T. rex rojo en Hero, Velociraptor índigo en Proyectos, Apatosaurus cian en Filosofía (los tres con recorrido libre) y los tres en pedestales del Museo; sus poses, colores y transformaciones se configuran en `siteContent.decor.dinosaurs` (ver `DESIGN.md` §6.2).
 
 ## Modelo de contenido (TypeScript)
 
@@ -28,7 +28,7 @@ El tipo de implementación actual en `src/content/types.ts` amplía el ejemplo d
 Crear en `src/content/types.ts` y poblar con los datos de ejemplo en `src/content/site.ts`.
 
 ```ts
-export type Accent = "primary" | "blue" | "orange"; // primary = acento (rojo)
+export type Accent = "primary" | "neutral"; // primary = marca (rojo)
 export type Status = "production" | "active" | "beta" | "development";
 
 export interface SiteContent {
@@ -75,8 +75,8 @@ export interface SiteContent {
 
 **Stack Técnico** (`system.modules`)
 - *Core* (acento, rojo): Node.js / TypeScript · Arquitectura MVC + Vertical Slicing · Diseño de APIs REST & GraphQL
-- *Advanced* (azul): Event Sourcing · Integración con APIs externas · Diseño de frameworks propios
-- *Infrastructure* (naranja): MongoDB / SQL · Optimización y performance · Manejo de concurrencia y escalabilidad
+- *Advanced* (neutro): Event Sourcing · Integración con APIs externas · Diseño de frameworks propios
+- *Infrastructure* (neutro): MongoDB / SQL · Optimización y performance · Manejo de concurrencia y escalabilidad
 
 **Proyectos** (`case_studies`) — intro: "Sistemas diseñados para resolver problemas reales, con foco en escalabilidad y mantenibilidad."
 1. *API Gateway Enterprise* — `production` — "Sistema de enrutamiento y balanceo de carga para microservicios con alta demanda de tráfico" — Arquitectura: Event-Driven Architecture con CQRS — Tech: Node.js, TypeScript, Redis, PostgreSQL, Docker — Decisiones: Event sourcing para auditoría completa · Circuit breaker para resiliencia · Rate limiting distribuido
@@ -90,9 +90,9 @@ export interface SiteContent {
 - Terminal: `$ echo $APPROACH` → `pragmatic && iterative && clean`
 
 **Lab** (`R&D / Lab`) — título "Herramientas Propias" — intro: "Proyectos internos y herramientas que construyo para resolver problemas recurrentes."
-- *Backend Framework* (En desarrollo, naranja) — "Framework propio para desarrollo rápido de APIs con arquitectura modular y plugin system" — Vertical Slicing, Auto-routing, Plugin Architecture
-- *Logistics Guide Generator* (Beta, azul) — "Sistema de generación de guías de envío compatible con múltiples proveedores de mensajería" — Multi-carrier, Batch processing, PDF Generation
-- *Multi-provider Tracking* (Production, acento) — "Agregador de tracking que unifica estados de múltiples carriers en un solo formato" — Real-time updates, Webhook normalization, Status mapping
+- *Backend Framework* (En desarrollo) — "Framework propio para desarrollo rápido de APIs con arquitectura modular y plugin system" — Vertical Slicing, Auto-routing, Plugin Architecture
+- *Logistics Guide Generator* (Beta) — "Sistema de generación de guías de envío compatible con múltiples proveedores de mensajería" — Multi-carrier, Batch processing, PDF Generation
+- *Multi-provider Tracking* (Production) — "Agregador de tracking que unifica estados de múltiples carriers en un solo formato" — Real-time updates, Webhook normalization, Status mapping
 
 **Contacto** — "¿Trabajamos juntos?" — "Siempre abierto a discutir proyectos interesantes, colaboraciones técnicas o simplemente hablar sobre arquitectura de software." — GitHub, LinkedIn, Email (URLs pendientes: el autor las proporcionará).
 **Footer** — "Built with precision • 2026"
@@ -101,6 +101,6 @@ export interface SiteContent {
 
 - Los items de `projects`, `lab` y `stack.groups` son listas: agregar o quitar entradas **no** debe requerir tocar componentes.
 - Número de índice `01/02/03` de `ProjectCard` se genera por posición, con ceros a la izquierda.
-- El acento de `StackCard` (`primary|blue|orange`) mapea a clases fijas (no interpolar nombres de clase de Tailwind dinámicamente: usar un `Record` con clases completas para que el compilador las detecte).
-- Status → color: `production` acento (rojo) · `active` azul · `beta` azul · `development` naranja.
+- El acento de `StackCard` (`primary|neutral`) mapea a clases fijas (no interpolar nombres de clase de Tailwind dinámicamente: usar un `Record` con clases completas para que el compilador las detecte).
+- Status → color: todos neutros (borde `border-strong` y texto); el texto del estado lleva el significado.
 - Enlaces de contacto con `rel="noopener noreferrer"` y `aria-label`.

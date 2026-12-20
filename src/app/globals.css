@@ -1,15 +1,13 @@
 @import "tailwindcss";
 @import "../../design/tokens.css";
 
-@property --accent {
+/* Registered so that a color-mix() written by ZoneFollower resolves to a plain
+   colour, which the network canvas can read. */
+@property --zone {
   syntax: "<color>";
   inherits: true;
-  initial-value: transparent;
+  initial-value: #f87171;
 }
-body { --color-accent: var(--accent); }
-body[data-accent="green"] { --accent: var(--accent-green); }
-body[data-accent="blue"] { --accent: var(--accent-blue); }
-body[data-accent="orange"] { --accent: var(--accent-orange); }
 section[id], article[id] { scroll-margin-top: 6rem; }
 .section-space { padding-block: 3.5rem; }
 .hero-section { padding-top: 3.5rem; padding-bottom: 2rem; }
@@ -24,7 +22,7 @@ section[id], article[id] { scroll-margin-top: 6rem; }
 .dinosaur-intro-still { max-width: 18rem; justify-self: end; }
 .hero-dot { text-shadow: 0 0 16px color-mix(in oklab, var(--accent) 25%, transparent); }
 .flow-node { border: 1px solid var(--border-strong); border-radius: .375rem; background: var(--background); padding: .875rem .5rem; text-align: center; font-family: var(--font-mono-family), monospace; font-size: .75rem; }
-.flow-node-core { border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
+.flow-node-core { border-color: color-mix(in oklab, var(--species) 40%, transparent); }
 .project-disclosure > summary::-webkit-details-marker, .mobile-menu > summary::-webkit-details-marker { display: none; }
 .project-disclosure > summary, .mobile-menu > summary { cursor: pointer; }
 .project-disclosure > summary:focus-visible { outline-offset: 4px; }
@@ -67,9 +65,6 @@ section[id], article[id] { scroll-margin-top: 6rem; }
   [data-reveal-state="pending"] { opacity: 0; transform: translateY(14px); }
   .availability-pulse { animation: availability-pulse 2.5s ease-out infinite; }
 }
-/* During an accent fade every colour follows AccentFollower's single clock;
-   only entrance movement keeps its own transition. */
-body[data-accent-fading] *, body[data-accent-fading] *::before, body[data-accent-fading] *::after { transition-property: opacity, transform !important; }
 body[data-motion="paused"], body[data-motion="paused"] *, body[data-motion="paused"] *::before, body[data-motion="paused"] *::after { animation: none !important; transition-duration: 0s !important; }
 body[data-motion="paused"] [data-reveal-state="pending"] { opacity: 1; transform: none; }
 @keyframes availability-pulse { 0%, 100% { transform: scale(1); opacity: .5; } 60% { transform: scale(2); opacity: 0; } }

@@ -25,7 +25,7 @@ export function MobileNav({ links, label, navigationLabel }: MobileNavProps) {
         <ul className="mx-auto max-w-4xl">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={() => { if (details.current) details.current.open = false; }} className="flex min-h-12 items-center justify-between border-b border-border px-2 text-sm text-muted hover:text-accent">
+              <a href={link.href} onClick={() => { if (details.current) details.current.open = false; }} className="flex min-h-12 items-center justify-between border-b border-border px-2 text-sm text-muted hover:text-accent aria-[current=location]:text-foreground">
                 {link.label}<ArrowUpRight aria-hidden="true" className="size-4" />
               </a>
             </li>
