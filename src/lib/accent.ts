@@ -45,6 +45,8 @@ interface DinosaurAccentClasses {
   text: string;
   border: string;
   glow: string;
+  /** Museum download link: the one interactive element in a species colour. */
+  button: string;
 }
 
 export const dinosaurAccentClasses = {
@@ -52,16 +54,19 @@ export const dinosaurAccentClasses = {
     text: "text-accent-red",
     border: "border-accent-red/30",
     glow: "bg-accent-red/40",
+    button: "border-accent-red/40 text-accent-red hover:bg-accent-red/10",
   },
   indigo: {
     text: "text-accent-indigo",
     border: "border-accent-indigo/30",
     glow: "bg-accent-indigo/40",
+    button: "border-accent-indigo/40 text-accent-indigo hover:bg-accent-indigo/10",
   },
   cyan: {
     text: "text-accent-cyan",
     border: "border-accent-cyan/30",
     glow: "bg-accent-cyan/40",
+    button: "border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10",
   },
 } satisfies Record<DinosaurColor, DinosaurAccentClasses>;
 
