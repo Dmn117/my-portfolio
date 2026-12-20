@@ -5,7 +5,13 @@ Lee primero `AGENTS.md` y el apartado inicial de `docs/DESIGN.md`. Este document
 ## Decisiones vigentes del autor
 
 - Dirección elegida: **Ingeniería con carácter**, la primera propuesta de `docs/review-2026-12-20/bocetos.html`. Profesional, cercana y con personalidad; conservar dinosaurios, animaciones, red e interactividad.
-- Todo el contenido de proyectos y herramientas es **mock**, señalado como «Ejemplo». No representa experiencia real del autor. Se edita en `src/content/site.ts`.
+- Desde el 2026-12-20 el contenido es **real**:
+  - Proyectos: Sepomex API (destacado), ftp2sftp y Agent Orchestrator.
+  - Lab: `@manrp/http-problem`, `@manrp/deterministic-json` y Roomies.
+  - Stack y contacto: GitHub, LinkedIn y correo.
+  - Proyectos y Lab admiten `links` opcionales (repositorio, npm). Sepomex API y Agent Orchestrator no llevan enlace porque sus repositorios son privados.
+  - No se menciona Grupo Veloci. El autor añadirá más proyectos.
+  - Se edita en `src/content/site.ts`.
 - Conservar los tres modelos GLB wireframe articulados: T. rex rojo, Velociraptor índigo y Apatosaurus cian. Se mantienen recorridos, giros, mirada, rugido visual, alerta, acometida y recuperación.
 - Hero con T. rex a un costado. Velociraptor y Apatosaurus junto a los encabezados de Proyectos y Enfoque, con espacio propio para caminar; tarjetas y citas a ancho completo.
 - Museo completo, modelos y fichas en lados alternos, sin pedestales ni títulos duplicados. Arrastre, giro por botones, restauración de vista, datos técnicos y descargas.
@@ -76,7 +82,7 @@ Antes de iniciar otro servidor en ese puerto, identifica el proceso existente. E
 
 ## Pendientes reales
 
-- Incorporar los proyectos, herramientas y textos definitivos del autor; mantener los mocks identificados hasta recibirlos.
+- Añadir los proyectos que el autor publique; confirmar el estado de Sepomex API (marcado `active`).
 - Configurar enlaces reales de contacto; actualmente `href: null` evita inventar perfiles.
 - Elegir hosting y dominio, definir `SITE_URL` antes de publicar y repetir las mediciones de rendimiento en ese destino.
 - Conservar las pruebas de límites, siluetas y acento al modificar el museo. La cámara reserva espacio para ataques y giros, por lo que una pose frontal puede verse más estrecha que una de perfil.

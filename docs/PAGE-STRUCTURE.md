@@ -25,7 +25,7 @@ Decoración global en `layout.tsx`: `NetworkBackground`. Los dinosaurios 3D (`Di
 
 ## Modelo de contenido (TypeScript)
 
-El tipo de implementación actual en `src/content/types.ts` amplía el ejemplo de abajo: `hero.nameLines`, descripción, acciones y residente; proyectos con `isMock`, `featured`, `headline` y `flow` opcionales; herramientas con `isMock`; etiquetas para pausa y giro del museo. Los mocks se muestran como ejemplos y el contenido real se incorpora objeto por objeto. El museo conserva interactividad, fichas, métricas y descargas. La dirección adoptada usa scroll nativo y vistas estáticas exportadas de los GLB en móvil; ver el apartado inicial de `DESIGN.md`.
+El tipo de implementación actual en `src/content/types.ts` amplía el ejemplo de abajo: `hero.nameLines`, descripción, acciones y residente; proyectos con `isMock`, `featured`, `headline`, `flow` y `links` opcionales; herramientas con `isMock` y `links`; etiquetas para pausa y giro del museo. Los mocks se muestran como ejemplos y el contenido real se incorpora objeto por objeto. El museo conserva interactividad, fichas, métricas y descargas. La dirección adoptada usa scroll nativo y vistas estáticas exportadas de los GLB en móvil; ver el apartado inicial de `DESIGN.md`.
 
 Crear en `src/content/types.ts` y poblar con los datos de ejemplo en `src/content/site.ts`.
 

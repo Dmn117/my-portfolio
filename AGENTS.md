@@ -88,7 +88,7 @@ Modo claro, i18n, blog/CMS, backend, analítica, formulario de contacto. Si hace
 
 ## Continuidad entre agentes
 
-Lee `docs/HANDOFF.md` para el estado de la implementación elegida, las últimas correcciones, la validación y los pendientes. El apartado inicial de `docs/DESIGN.md` prevalece sobre las descripciones históricas de paginación, carrusel y pedestales. El contenido de proyectos y herramientas sigue siendo mock hasta que el autor proporcione sus datos reales.
+Lee `docs/HANDOFF.md` para el estado de la implementación elegida, las últimas correcciones, la validación y los pendientes. El apartado inicial de `docs/DESIGN.md` prevalece sobre las descripciones históricas de paginación, carrusel y pedestales. Desde el 2026-12-20 los proyectos, el Lab, el stack y el contacto son reales (datos del autor); el campo `isMock` se conserva por si se vuelve a necesitar un ejemplo. No se menciona Grupo Veloci ni sus proyectos.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
