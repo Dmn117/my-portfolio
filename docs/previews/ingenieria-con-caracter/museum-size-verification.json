@@ -1,0 +1,142 @@
+{
+  "url": "https://landscapes-task-substantially-exchange.trycloudflare.com",
+  "before": false,
+  "profiles": [
+    {
+      "width": 375,
+      "errors": [],
+      "glb": 0,
+      "readings": [
+        {
+          "id": "museum-trex",
+          "stageWidth": 327,
+          "stageHeight": 218,
+          "dinosaurWidth": 343,
+          "dinosaurHeight": 182.27520161290323,
+          "edgeMargin": 8,
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "stageWidth": 327,
+          "stageHeight": 218,
+          "dinosaurWidth": 343,
+          "dinosaurHeight": 151.22832661290323,
+          "edgeMargin": 8,
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "stageWidth": 327,
+          "stageHeight": 218,
+          "dinosaurWidth": 343,
+          "dinosaurHeight": 84.12701612903226,
+          "edgeMargin": 8,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "errors": [],
+      "glb": 0,
+      "readings": [
+        {
+          "id": "museum-trex",
+          "stageWidth": 720,
+          "stageHeight": 480,
+          "dinosaurWidth": 687,
+          "dinosaurHeight": 364.9084360665138,
+          "edgeMargin": 16,
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "stageWidth": 720,
+          "stageHeight": 480,
+          "dinosaurWidth": 688,
+          "dinosaurHeight": 301.92424025229354,
+          "edgeMargin": 16,
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "stageWidth": 720,
+          "stageHeight": 480,
+          "dinosaurWidth": 689,
+          "dinosaurHeight": 166.95810636467888,
+          "edgeMargin": 15,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "errors": [],
+      "glb": 6,
+      "readings": [
+        {
+          "id": "museum-trex",
+          "stageWidth": 524.359375,
+          "stageHeight": 349.5625,
+          "dinosaurWidth": 342.23455391221376,
+          "dinosaurHeight": 172.78375,
+          "edgeMargin": 77,
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "stageWidth": 524.375,
+          "stageHeight": 349.578125,
+          "dinosaurWidth": 328.2347328244275,
+          "dinosaurHeight": 139.83125,
+          "edgeMargin": 74,
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "stageWidth": 524.359375,
+          "stageHeight": 349.5625,
+          "dinosaurWidth": 282.1934041030534,
+          "dinosaurHeight": 64.91875,
+          "edgeMargin": 111,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "errors": [],
+      "glb": 6,
+      "readings": [
+        {
+          "id": "museum-trex",
+          "stageWidth": 524.359375,
+          "stageHeight": 349.5625,
+          "dinosaurWidth": 342.23455391221376,
+          "dinosaurHeight": 172.78375,
+          "edgeMargin": 77,
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "stageWidth": 524.375,
+          "stageHeight": 349.578125,
+          "dinosaurWidth": 328.2347328244275,
+          "dinosaurHeight": 139.83125,
+          "edgeMargin": 74,
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "stageWidth": 524.359375,
+          "stageHeight": 349.5625,
+          "dinosaurWidth": 282.1934041030534,
+          "dinosaurHeight": 64.91875,
+          "edgeMargin": 111,
+          "overflow": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "url": "https://landscapes-task-substantially-exchange.trycloudflare.com",
+  "profiles": [
+    {
+      "profile": "mobile",
+      "width": 375,
+      "errors": [],
+      "glb": 0,
+      "readings": [
+        {
+          "name": "hero",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            114,
+            114
+          ]
+        },
+        {
+          "name": "projects",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            97,
+            166,
+            252
+          ]
+        },
+        {
+          "name": "approach",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            70,
+            220,
+            126
+          ]
+        },
+        {
+          "name": "museum-trex",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            109,
+            109
+          ]
+        },
+        {
+          "name": "museum-raptor",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            94,
+            164,
+            250
+          ]
+        },
+        {
+          "name": "museum-apatosaurus",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            71,
+            220,
+            126
+          ]
+        },
+        {
+          "name": "contact",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            250,
+            109,
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "mobile-paused",
+      "width": 375,
+      "errors": [],
+      "glb": 0,
+      "readings": [
+        {
+          "name": "hero",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            114,
+            114
+          ]
+        },
+        {
+          "name": "projects",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            97,
+            166,
+            252
+          ]
+        },
+        {
+          "name": "approach",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            70,
+            220,
+            127
+          ]
+        },
+        {
+          "name": "museum-trex",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            109,
+            109
+          ]
+        },
+        {
+          "name": "museum-raptor",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            94,
+            164,
+            250
+          ]
+        },
+        {
+          "name": "museum-apatosaurus",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            70,
+            220,
+            127
+          ]
+        },
+        {
+          "name": "contact",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            109,
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "mobile-reduced",
+      "width": 375,
+      "errors": [],
+      "glb": 0,
+      "readings": [
+        {
+          "name": "hero",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            114,
+            114
+          ]
+        },
+        {
+          "name": "projects",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            97,
+            166,
+            252
+          ]
+        },
+        {
+          "name": "approach",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            70,
+            220,
+            127
+          ]
+        },
+        {
+          "name": "museum-trex",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            250,
+            109,
+            109
+          ]
+        },
+        {
+          "name": "museum-raptor",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            94,
+            164,
+            250
+          ]
+        },
+        {
+          "name": "museum-apatosaurus",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            70,
+            220,
+            127
+          ]
+        },
+        {
+          "name": "contact",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            250,
+            109,
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "tablet",
+      "width": 768,
+      "errors": [],
+      "glb": 0,
+      "readings": [
+        {
+          "name": "hero",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            114,
+            114
+          ]
+        },
+        {
+          "name": "projects",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            97,
+            165,
+            251
+          ]
+        },
+        {
+          "name": "approach",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            70,
+            220,
+            127
+          ]
+        },
+        {
+          "name": "museum-trex",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            250,
+            108,
+            108
+          ]
+        },
+        {
+          "name": "museum-raptor",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            93,
+            163,
+            250
+          ]
+        },
+        {
+          "name": "museum-apatosaurus",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            70,
+            220,
+            127
+          ]
+        },
+        {
+          "name": "contact",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            250,
+            108,
+            108
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "readings": [
+        {
+          "name": "hero",
+          "expected": "red",
+          "accent": "red",
+          "color": "rgb(248, 113, 113)",
+          "labelColor": "rgb(248, 113, 113)",
+          "network": "red",
+          "networkRgb": [
+            249,
+            114,
+            114
+          ]
+        },
+        {
+          "name": "projects",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            97,
+            166,
+            252
+          ]
+        },
+        {
+          "name": "approach",
+          "expected": "green",
+          "accent": "green",
+          "color": "rgb(74, 222, 128)",
+          "labelColor": "rgb(74, 222, 128)",
+          "network": "green",
+          "networkRgb": [
+            71,
+            220,
+            127
+          ]
+        },
+        {
+          "name": "museum-raptor",
+          "expected": "blue",
+          "accent": "blue",
+          "color": "rgb(96, 165, 250)",
+          "labelColor": "rgb(96, 165, 250)",
+          "network": "blue",
+          "networkRgb": [
+            94,
+            164,
+            249
+          ]
+        }
+      ]
+    }
+  ]
+}

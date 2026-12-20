@@ -1,0 +1,786 @@
+{
+  "viewports": [
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 10458,
+      "h1": 1,
+      "glb": [],
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "idle"
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        },
+        {
+          "model": "trex",
+          "state": "idle"
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        }
+      ],
+      "invalidAnchors": [],
+      "accessibility": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 8581,
+      "h1": 1,
+      "glb": [],
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "idle"
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        },
+        {
+          "model": "trex",
+          "state": "idle"
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        }
+      ],
+      "invalidAnchors": [],
+      "accessibility": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "height": 7342,
+      "h1": 1,
+      "glb": [
+        "http://127.0.0.1:3000/models/trex.glb",
+        "http://127.0.0.1:3000/models/velociraptor.glb"
+      ],
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "ready"
+        },
+        {
+          "model": "velociraptor",
+          "state": "ready"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        },
+        {
+          "model": "trex",
+          "state": "idle"
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        }
+      ],
+      "invalidAnchors": [],
+      "accessibility": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 7189,
+      "h1": 1,
+      "glb": [
+        "http://127.0.0.1:3000/models/velociraptor.glb",
+        "http://127.0.0.1:3000/models/trex.glb"
+      ],
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "ready"
+        },
+        {
+          "model": "velociraptor",
+          "state": "ready"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        },
+        {
+          "model": "trex",
+          "state": "idle"
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle"
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle"
+        }
+      ],
+      "invalidAnchors": [],
+      "accessibility": [],
+      "errors": []
+    }
+  ],
+  "interactions": {
+    "mobileNavigation": true,
+    "sidePlacement1024": [
+      {
+        "id": "proyectos",
+        "distance": 109.1199951171875,
+        "samples": [
+          {
+            "x": 536.7999877929688,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 536.7999877929688,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 536.7999877929688,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 536.7999877929688,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 536.7191772460938,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 513.1668090820312,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 470.2303466796875,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 435.57147216796875,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 427.67999267578125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 427.67999267578125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 427.67999267578125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 427.67999267578125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 427.67999267578125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 427.67999267578125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 427.67999267578125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 429.3059387207031,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 458.4557800292969,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 501.4139404296875,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 532.95947265625,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 536.7999877929688,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          }
+        ]
+      },
+      {
+        "id": "filosofia",
+        "distance": 53.9755859375,
+        "samples": [
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 502.1440124511719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 501.62518310546875,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 495.22210693359375,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 487.1834411621094,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 479.144775390625,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 471.1061096191406,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 462.62261962890625,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 454.5839538574219,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 448.9733581542969,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 448.1684265136719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 448.1684265136719,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          }
+        ]
+      }
+    ],
+    "sidePlacement1440": [
+      {
+        "id": "proyectos",
+        "distance": 191.93548583984375,
+        "samples": [
+          {
+            "x": 808.3030395507812,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 835,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 835,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 835,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 835,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 835,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 835,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 835,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 834.6474609375,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 805.4431762695312,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 748.8009033203125,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 695.1032104492188,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 650.9837036132812,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 643.0645141601562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 643.0645141601562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 643.0645141601562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 643.0645141601562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 643.0645141601562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 643.0645141601562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 643.0645141601562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          }
+        ]
+      },
+      {
+        "id": "filosofia",
+        "distance": 91.53216552734375,
+        "samples": [
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 778,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "idle"
+          },
+          {
+            "x": 777.5166015625,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 769.7280883789062,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 759.465576171875,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 749.1996459960938,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 738.3622436523438,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 728.0996704101562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 717.830322265625,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 707.5678100585938,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 696.7338256835938,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          },
+          {
+            "x": 686.4678344726562,
+            "besideText": true,
+            "collisions": 0,
+            "behavior": "walking"
+          }
+        ]
+      }
+    ],
+    "heroWalk": {
+      "distance": 140,
+      "samples": [
+        {
+          "left": 854,
+          "top": 146.1428985595703,
+          "behavior": "walking"
+        },
+        {
+          "left": 837.3477783203125,
+          "top": 146.1428985595703,
+          "behavior": "walking"
+        },
+        {
+          "left": 787.2190551757812,
+          "top": 146.1428985595703,
+          "behavior": "walking"
+        },
+        {
+          "left": 737.0628662109375,
+          "top": 146.14288330078125,
+          "behavior": "walking"
+        },
+        {
+          "left": 714.500732421875,
+          "top": 146.14285278320312,
+          "behavior": "walking"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "idle"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "looking"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "looking"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "looking"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "looking"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "looking"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "looking"
+        },
+        {
+          "left": 714,
+          "top": 146.14285278320312,
+          "behavior": "looking"
+        }
+      ]
+    },
+    "motionPause": true,
+    "museumKeyboardRotation": true,
+    "museumDrag": true,
+    "pausePersistence": true,
+    "projectsWithoutJavaScript": true,
+    "reducedMotion": true
+  }
+}

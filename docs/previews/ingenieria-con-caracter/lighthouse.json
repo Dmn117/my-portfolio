@@ -1,0 +1,49 @@
+{
+  "context": "Build de producción local, Chromium headless con SwiftShader, Lighthouse 13.9.1. Una ejecución por perfil; sin grabación ni otras auditorías concurrentes. Datos de laboratorio, no de campo.",
+  "profiles": {
+    "mobile": {
+      "fetchTime": "2026-12-20T17:51:39.260Z",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 1997.824375,
+          "display": "2.0 s"
+        },
+        "total-blocking-time": {
+          "value": 132,
+          "display": "130 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        }
+      },
+      "warnings": []
+    },
+    "desktop": {
+      "fetchTime": "2026-12-20T17:51:46.454Z",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 283.125,
+          "display": "0.3 s"
+        },
+        "total-blocking-time": {
+          "value": 0.5,
+          "display": "0 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        }
+      },
+      "warnings": []
+    }
+  }
+}

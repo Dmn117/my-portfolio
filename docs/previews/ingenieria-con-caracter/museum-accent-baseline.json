@@ -1,0 +1,759 @@
+{
+  "url": "https://landscapes-task-substantially-exchange.trycloudflare.com",
+  "baseline": true,
+  "profiles": [
+    {
+      "width": 393,
+      "height": 850,
+      "mode": "normal",
+      "readings": [
+        {
+          "id": "museum-trex",
+          "fraction": 0.1,
+          "top": 6734.09375,
+          "accent": "red",
+          "nav": "rgb(248, 113, 113)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(248, 113, 113)",
+              "trivia": "rgb(248, 113, 113)",
+              "triviaBorder": "oklab(0.710632 0.15384 0.0628371 / 0.3)",
+              "download": "rgb(248, 113, 113)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-trex",
+          "fraction": 0.5,
+          "top": 7118.53125,
+          "accent": "red",
+          "nav": "rgb(248, 113, 113)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(248, 113, 113)",
+              "trivia": "rgb(248, 113, 113)",
+              "triviaBorder": "oklab(0.710632 0.15384 0.0628371 / 0.3)",
+              "download": "rgb(248, 113, 113)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-trex",
+          "fraction": 0.8,
+          "top": 7406.859375,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-trex",
+          "fraction": 0.99,
+          "top": 7589.4671875,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.1,
+          "top": 7759.1875,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.5,
+          "top": 8143.625,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.8,
+          "top": 8431.953125,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.99,
+          "top": 8614.5609375,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.1,
+          "top": 8784.28125,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.5,
+          "top": 9168.71875,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.8,
+          "top": 9457.046875,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.99,
+          "top": 9639.6546875,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.99,
+          "top": 9639.6546875,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.8,
+          "top": 9457.046875,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.5,
+          "top": 9168.71875,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-apatosaurus",
+          "fraction": 0.1,
+          "top": 8784.28125,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.99,
+          "top": 8614.5609375,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.8,
+          "top": 8431.953125,
+          "accent": "green",
+          "nav": "rgb(74, 222, 128)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.5,
+          "top": 8143.625,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-velociraptor",
+          "fraction": 0.1,
+          "top": 7759.1875,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-trex",
+          "fraction": 0.99,
+          "top": 7589.4671875,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-trex",
+          "fraction": 0.8,
+          "top": 7406.859375,
+          "accent": "blue",
+          "nav": "rgb(96, 165, 250)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-trex",
+          "fraction": 0.5,
+          "top": 7118.53125,
+          "accent": "red",
+          "nav": "rgb(248, 113, 113)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(248, 113, 113)",
+              "trivia": "rgb(248, 113, 113)",
+              "triviaBorder": "oklab(0.710632 0.15384 0.0628371 / 0.3)",
+              "download": "rgb(248, 113, 113)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        },
+        {
+          "id": "museum-trex",
+          "fraction": 0.1,
+          "top": 6734.09375,
+          "accent": "red",
+          "nav": "rgb(248, 113, 113)",
+          "exhibits": [
+            {
+              "id": "museum-trex",
+              "scientificName": "rgb(248, 113, 113)",
+              "trivia": "rgb(248, 113, 113)",
+              "triviaBorder": "oklab(0.710632 0.15384 0.0628371 / 0.3)",
+              "download": "rgb(248, 113, 113)"
+            },
+            {
+              "id": "museum-velociraptor",
+              "scientificName": "rgb(96, 165, 250)",
+              "trivia": "rgb(96, 165, 250)",
+              "triviaBorder": "oklab(0.713726 -0.0379879 -0.138233 / 0.3)",
+              "download": "rgb(96, 165, 250)"
+            },
+            {
+              "id": "museum-apatosaurus",
+              "scientificName": "rgb(74, 222, 128)",
+              "trivia": "rgb(74, 222, 128)",
+              "triviaBorder": "oklab(0.800343 -0.160276 0.0862908 / 0.3)",
+              "download": "rgb(74, 222, 128)"
+            }
+          ],
+          "overflow": false
+        }
+      ],
+      "glb": 0,
+      "errors": []
+    }
+  ]
+}
