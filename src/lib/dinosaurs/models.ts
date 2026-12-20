@@ -1,0 +1,81 @@
+import type {
+  DinosaurJoint,
+  DinosaurModel,
+  DinosaurPose,
+} from "@/content/types";
+
+interface DinosaurDefinition {
+  url: string;
+  clips: Record<DinosaurPose, string>;
+  joints: Record<DinosaurJoint, string>;
+  /** Planted feet used to sync walking speed with the clip. */
+  feet: string[];
+  /** Tail bones from the hips outwards, for follow-through when turning. */
+  tail: string[];
+  /** Upper-body bone that banks into turns without lifting the feet. */
+  torso: string;
+}
+
+// The Quaternius pack shares one skeleton layout across species.
+const sharedJoints = {
+  head: "Head",
+  neck: "Neck",
+  tail: "Tail1",
+  hips: "Hips",
+  leftArm: "FrontUpLegL",
+  rightArm: "FrontUpLegR",
+  leftThigh: "BackUpLegL",
+  rightThigh: "BackUpLegR",
+  leftKnee: "BackLowLegL",
+  rightKnee: "BackLowLegR",
+} satisfies Record<DinosaurJoint, string>;
+
+const sharedFeet = ["BackFootL", "BackFootR"];
+const sharedTail = ["Tail1", "Tail2", "Tail3", "Tail4"];
+
+export const dinosaurModels = {
+  trex: {
+    url: "/models/trex.glb",
+    clips: {
+      idle: "Armature|TRex_Idle",
+      attack: "Armature|TRex_Attack",
+      walk: "Armature|TRex_Walk",
+      run: "Armature|TRex_Run",
+      jump: "Armature|TRex_Jump",
+    },
+    joints: sharedJoints,
+    feet: sharedFeet,
+    tail: sharedTail,
+    torso: "Torso",
+  },
+  velociraptor: {
+    url: "/models/velociraptor.glb",
+    clips: {
+      idle: "Velociraptor_Idle",
+      attack: "Velociraptor_Attack",
+      walk: "Velociraptor_Walk",
+      run: "Velociraptor_Run",
+      jump: "Velociraptor_Jump",
+    },
+    joints: sharedJoints,
+    feet: sharedFeet,
+    tail: sharedTail,
+    torso: "Torso",
+  },
+  apatosaurus: {
+    url: "/models/apatosaurus.glb",
+    clips: {
+      idle: "Apatosaurus_Idle",
+      // A 20 t sauropod cannot leave the ground, so its threat is the
+      // tail-whip proposed for diplodocids, not the pack's jump clip.
+      attack: "Apatosaurus_Attack",
+      walk: "Apatosaurus_Walk",
+      run: "Apatosaurus_Run",
+      jump: "Apatosaurus_Jump",
+    },
+    joints: sharedJoints,
+    feet: sharedFeet,
+    tail: sharedTail,
+    torso: "Torso",
+  },
+} satisfies Record<DinosaurModel, DinosaurDefinition>;
