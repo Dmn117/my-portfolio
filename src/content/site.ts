@@ -115,7 +115,7 @@ export const siteContent: SiteContent = {
         title: "ftp2sftp",
         status: "beta",
         description:
-          "Gateway que expone un servidor FTP compatible con Microsoft Dynamics AX 2012 y traduce sus operaciones a SFTP sobre SSH hacia un servidor remoto. Un ERP que solo habla FTP en texto plano entrega sus archivos cifrados sin cambiar una línea.",
+          "Gateway de protocolo: expone un servidor FTP y traduce cada operación a SFTP sobre SSH hacia un servidor remoto. Cualquier sistema que solo habla FTP en texto plano entrega sus archivos por un canal cifrado sin cambiar una línea. Nació para un ERP legado (Dynamics AX 2012), pero sirve para cualquier cliente FTP.",
         architecture: "Monolito modular en Go",
         tech: ["Go", "FTP", "SFTP / SSH", "Docker"],
         decisions: [
@@ -124,7 +124,7 @@ export const siteContent: SiteContent = {
           "Pruebas unitarias, de integración y de protocolo extremo a extremo",
         ],
         flow: {
-          entry: "AX 2012 · FTP",
+          entry: "Cliente FTP",
           core: "ftp2sftp",
           outputs: ["Servidor remoto · SFTP"],
           caption: "Texto plano de un lado, canal cifrado del otro.",
