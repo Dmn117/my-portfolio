@@ -61,7 +61,7 @@ export const dinosaurModels = {
     parts: { LightYellow: "teeth", Red: "mouth", Black: "claws", LightGreen: "belly", Eye: "eye" },
   },
   velociraptor: {
-    url: "/models/velociraptor.glb?v=3",
+    url: "/models/velociraptor.glb?v=4",
     previewUrl: "/models/previews/velociraptor.svg",
     museumPreviewUrl: "/models/previews/velociraptor-museum.svg",
     clips: {

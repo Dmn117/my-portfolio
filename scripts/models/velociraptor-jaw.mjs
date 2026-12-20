@@ -1,7 +1,7 @@
 // Opens the mouth of the Quaternius Velociraptor (CC0) without remeshing it.
 // The lower jaw is already its own material (LightBrown) along the lip line,
 // so moving those vertices to a new Jaw bone parts the lips. The script then
-// adds a palate, a mouth floor, teeth, solid eyes, a jaw track for every clip
+// adds a palate, a mouth floor, teeth, filled eye sockets, a jaw track for every clip
 // and a Roar clip built on top of Idle. Everything else stays byte-identical.
 //
 // Run once on the pristine file:
@@ -103,7 +103,6 @@ const skinOf = ({ surface, v }) => ({
   joints: Array.from(surface.joints.subarray(v * 4, v * 4 + 4)),
   weights: Array.from(surface.weights.subarray(v * 4, v * 4 + 4)),
 });
-const bindTo = (joint) => ({ joints: [joint, 0, 0, 0], weights: [1, 0, 0, 0] });
 function vertex(name, position, binding) {
   const part = partOf(name);
   part.positions.push(...position);
@@ -167,17 +166,24 @@ for (const sign of [1, -1]) {
   }
 }
 
-// Eye: large, round and lateral, as in the skull of Velociraptor, set in the
-// existing socket. A slightly domed disc that the renderer fills with colour.
-for (const sign of [1, -1]) {
-  const center = [0.405 * sign, 5.19, 4.37];
-  const binding = bindTo(HEAD);
-  const outside = [sign * 5, center[1], center[2]];
-  const rim = Array.from({ length: 8 }, (_, i) => vertex('Eye', [center[0] + 0.012 * sign,
-    center[1] + 0.056 * Math.cos(Math.PI * i / 4), center[2] + 0.056 * Math.sin(Math.PI * i / 4)], binding));
-  const middle = vertex('Eye', [center[0] + 0.022 * sign, center[1], center[2]], binding);
-  // Winding faces outwards: away from a point deep inside the head.
-  rim.forEach((a, i) => triangle('Eye', a, rim[(i + 1) % rim.length], middle, [-outside[0], outside[1], outside[2]]));
+// Eye: the model already has a shallow socket on each cheek, seven faces of
+// the Brown hide. They move to an `Eye` primitive that shares Brown's
+// vertices, so the renderer can fill the hollow without new geometry.
+const hide = surfaces.find((surface) => surface.name === 'Brown');
+const hideIndices = read(hide.primitive.indices);
+const faceMiddle = (face) => [0, 1, 2].reduce((sum, k) => sum.add(
+  new Vector3().fromArray(hide.position, hideIndices[face * 3 + k] * 3)), new Vector3()).divideScalar(3);
+const SOCKET = [340, 341, 342, 343, 344, 345, 346];
+const sockets = new Set(SOCKET);
+for (const face of SOCKET) {
+  const mirror = faceMiddle(face).multiply(new Vector3(-1, 1, 1));
+  let best = -1, distance = Infinity;
+  for (let other = 0; other < hideIndices.length / 3; other++) {
+    const d = faceMiddle(other).distanceTo(mirror);
+    if (d < distance) { distance = d; best = other; }
+  }
+  if (distance > 1e-4) throw new Error(`No mirror for socket face ${face}`);
+  sockets.add(best);
 }
 
 // ------------------------------------------------------- write geometry ----
@@ -192,7 +198,7 @@ for (const surface of surfaces) {
     accessor.max[c] = Math.max(...values);
   }
 }
-const colors = { Gum: [0.36, 0.05, 0.06, 1], Enamel: [0.92, 0.86, 0.7, 1], Eye: [0.95, 0.62, 0.1, 1] };
+const colors = { Gum: [0.36, 0.05, 0.06, 1], Enamel: [0.92, 0.86, 0.7, 1] };
 for (const [name, part] of parts) {
   const normals = new Float32Array(part.positions.length);
   for (let i = 0; i < part.indices.length; i += 3) {
@@ -218,6 +224,20 @@ for (const [name, part] of parts) {
       WEIGHTS_0: add(new Float32Array(part.weights), 'VEC4', 34962),
     },
   });
+}
+
+{
+  const kept = [], eyes = [];
+  for (let face = 0; face < hideIndices.length / 3; face++) {
+    (sockets.has(face) ? eyes : kept).push(...hideIndices.subarray(face * 3, face * 3 + 3));
+  }
+  hide.primitive.indices = add(new Uint16Array(kept), 'SCALAR', 34963);
+  const material = gltf.materials.push({
+    name: 'Eye',
+    pbrMetallicRoughness: { baseColorFactor: [0.95, 0.62, 0.1, 1], metallicFactor: 0, roughnessFactor: 0.6 },
+  }) - 1;
+  mesh.primitives.push({ ...hide.primitive, material, indices: add(new Uint16Array(eyes), 'SCALAR', 34963) });
+  parts.set('Eye', { indices: eyes });
 }
 
 // ------------------------------------------------------------- the bone ----

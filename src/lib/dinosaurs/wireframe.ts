@@ -58,9 +58,10 @@ interface PartStyle {
   dots: number;
   /**
    * Solid fill for an enclosed zone (the eye socket). Every other part stays
-   * hollow, so the page shows through the body.
+   * hollow, so the page shows through the body. `alert` is the tone reached
+   * at full activity: the socket burns hotter when the animal reacts.
    */
-  fill?: { tone: number; opacity: number };
+  fill?: { tone: number; alert: number; opacity: number };
 }
 
 // Teeth and claws read as bone: lighter, denser and wider than the hide,
@@ -71,8 +72,9 @@ const PART_STYLES: Record<DinosaurPart, PartStyle> = {
   mouth: { tone: 0.18, opacity: 0.78, width: 1.25, flare: 0.2, dots: 8 },
   teeth: { tone: 0.7, opacity: 0.95, width: 1.6, flare: 0.07, dots: 14 },
   claws: { tone: 0.62, opacity: 0.92, width: 1.5, flare: 0.08, dots: 14 },
-  // The socket is filled in the species colour, a step brighter than the hide.
-  eye: { tone: 0.5, opacity: 0.96, width: 1.4, flare: 0.02, dots: 4, fill: { tone: 0.3, opacity: 0.95 } },
+  // The hollow socket glows in the species colour, well above the hide: a
+  // possessed stare rather than a drawn eye.
+  eye: { tone: 0.55, opacity: 0.98, width: 1.5, flare: 0, dots: 4, fill: { tone: 0.38, alert: 0.62, opacity: 1 } },
 };
 
 const MAX_DOTS = 150;
@@ -224,7 +226,7 @@ export function createDinosaurWireframe(
     if (!fill) {
       fill = new MeshBasicMaterial({
         color: toneOf(color, foreground, background, style.tone),
-        transparent: true,
+        transparent: style.opacity < 1,
         opacity: style.opacity,
         // The T. rex sockets face inwards in the source mesh: fill both sides.
         side: DoubleSide,
@@ -331,6 +333,10 @@ export function createDinosaurWireframe(
       for (const [part, wire] of wires) {
         const style = PART_STYLES[part];
         wire.opacity = Math.min(0.98, style.opacity + value * style.flare);
+      }
+      for (const [part, fill] of fills) {
+        const style = PART_STYLES[part].fill;
+        if (style) fill.color.copy(toneOf(color, foreground, background, style.tone + value * (style.alert - style.tone)));
       }
       dots.opacity = 0.72 + value * 0.2;
       dots.size = 1.9 + value * 0.5;
