@@ -13,7 +13,7 @@ const PART_TONES = {
   mouth: { tone: 0.18, opacity: 0.85, width: 0.9 },
   teeth: { tone: 0.7, opacity: 0.95, width: 1 },
   claws: { tone: 0.62, opacity: 0.95, width: 1 },
-  eye: { tone: 0.5, opacity: 1, width: 1, fill: { tone: 0.3, opacity: 0.95 } },
+  eye: { tone: 0.55, opacity: 1, width: 1, fill: { tone: 0.38, opacity: 1 } },
 };
 const PARTS = {
   trex: { LightYellow: 'teeth', Red: 'mouth', Black: 'claws', LightGreen: 'belly', Eye: 'eye' },
