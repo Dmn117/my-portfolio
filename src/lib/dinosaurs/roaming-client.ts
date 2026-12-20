@@ -161,14 +161,16 @@ export function createDinosaurRoamingStage(
         if (item.width && item.height) obstacles.push({ x: item.left - rect.left, y: item.top - rect.top, width: item.width, height: item.height });
       }
     }
-    let scale = Math.min(1, rect.width * 0.45 / config.width, rect.height * 0.4 / config.height);
+    let scale = Math.min(1, rect.width * (config.widthRatio ?? 0.45) / config.width, rect.height * (config.heightRatio ?? 0.4) / config.height);
     let placed: RoamingPoint | null = null;
     for (let attempt = 0; attempt < 5 && !placed; attempt++) {
       width = config.width * scale;
       height = config.height * scale;
       // The camera keeps every pose inside 90% of the canvas, including turns.
-      area = createRoamingArea({ width: rect.width, height: rect.height, bodyWidth: width * 0.9, bodyHeight: height * 0.9, padding: config.padding, obstacles });
+      area = createRoamingArea({ width: rect.width, height: rect.height, bodyWidth: width * 0.9, bodyHeight: height * 0.9, padding: config.padding, obstacles, groundPreference: config.groundPreference });
       placed = area.place(preferred);
+      // Fitting one pose is not enough: leave room for an actual walking lap.
+      if (placed && area.travelSpan(placed) < 48) placed = null;
       if (!placed) scale *= 0.8;
     }
     actor.style.width = `${width}px`;

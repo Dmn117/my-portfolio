@@ -58,6 +58,8 @@ export function DinosaurScene(props: DinosaurSceneProps) {
         void import("./DinosaurSceneRuntime").then((module) => {
           // Swap only once the code is here, so the box never disappears.
           if (!disposed) setRuntime(() => module.DinosaurSceneRuntime);
+        }).catch(() => {
+          if (!disposed && host) host.dataset.dinosaurState = "error";
         });
       });
     }

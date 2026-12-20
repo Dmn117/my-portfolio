@@ -316,19 +316,24 @@ test(`${key}: all animated poses stay inside the camera at every supported canva
   const envelope = measureAnimationBounds(model, gltf.animations.filter(clip => Object.values(definition.clips).includes(clip.name)), []);
   const framing = new Box3();
   const matrix = new Matrix4();
-  for (let degrees = -90; degrees <= 90; degrees += 10) {
+  for (let degrees = -180; degrees <= 180; degrees += 10) {
     matrix.makeRotationFromEuler(new Euler(0, degrees * Math.PI / 180, 0));
     framing.union(envelope.clone().applyMatrix4(matrix));
   }
   framing.expandByScalar(5);
-  for (const aspect of [560 / 240, 432 / 352, 544 / 368, 0.7, 2.4]) {
-    for (const camera of [new PerspectiveCamera(32, aspect, 0.1, 1000), new OrthographicCamera(-1, 1, 1, -1, 0.1, 1000)]) {
-    fitDinosaurCamera(camera, framing, aspect);
+  for (const aspect of [560 / 240, 432 / 352, 544 / 368, 1.5, 0.7, 2.4]) {
+    for (const [camera, padding] of [
+      [new PerspectiveCamera(32, aspect, 0.1, 1000), 1.12],
+      [new OrthographicCamera(-1, 1, 1, -1, 0.1, 1000), 1.12],
+      [new OrthographicCamera(-1, 1, 1, -1, 0.1, 1000), 1.06],
+    ]) {
+    fitDinosaurCamera(camera, framing, aspect, false, padding);
     for (const x of [framing.min.x, framing.max.x]) {
       for (const y of [framing.min.y, framing.max.y]) {
         for (const z of [framing.min.z, framing.max.z]) {
           const point = new Vector3(x, y, z).project(camera);
-          assert.ok(Math.abs(point.x) < 0.9 && Math.abs(point.y) < 0.9, `${aspect}: ${point.toArray()}`);
+          const limit = padding === 1.06 ? 0.95 : 0.9;
+          assert.ok(Math.abs(point.x) < limit && Math.abs(point.y) < limit, `${aspect} / ${padding}: ${point.toArray()}`);
           assert.ok(point.z > -1 && point.z < 1);
         }
       }
@@ -364,7 +369,7 @@ test("museum technical sheets match the downloadable models", () => {
 
 test("every section dinosaur uses a registered model and a color token", async () => {
   const css = await readFile(new URL("../design/tokens.css", import.meta.url), "utf8");
-  const tokens = { red: "--accent", green: "--accent-green", blue: "--accent-blue", orange: "--accent-orange" };
+  const tokens = { red: "--accent-red", green: "--accent-green", blue: "--accent-blue", orange: "--accent-orange" };
   for (const config of [...Object.values(siteContent.decor.dinosaurs), ...siteContent.museum.exhibits.map((exhibit) => exhibit.dinosaur)]) {
     assert.ok(dinosaurModels[config.model], config.model);
     assert.match(css, new RegExp(`${tokens[config.color]}:\\s*#`));

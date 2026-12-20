@@ -8,40 +8,43 @@ export const siteContent: SiteContent = {
   },
   brand: { logo: "JR", open: "<", close: "/>" },
   nav: [
-    { label: "Skills", href: "#skills" },
     { label: "Proyectos", href: "#proyectos" },
-    { label: "Filosofía", href: "#filosofia" },
+    { label: "Enfoque", href: "#filosofia" },
     { label: "Lab", href: "#lab" },
-    { label: "Contacto", href: "#contacto" },
     { label: "Museo", href: "#museo" },
+    { label: "Hablemos", href: "#contacto" },
   ],
   hero: {
     prompt: "~/portfolio",
     name: "Juan Manuel Romero Proa",
+    nameLines: ["Juan Manuel", "Romero Proa"],
     punctuation: ".",
     tagline: [
-      { text: "Construyo " },
-      { text: "APIs", highlight: true },
-      { text: ", diseño " },
-      { text: "arquitecturas", highlight: true },
-      { text: " y resuelvo problemas complejos" },
+      { text: "Backend claro." },
+      { text: "Sistemas que evolucionan.", highlight: true },
     ],
     chips: [
-      "NodeJs",
-      "BunJs",
-      "React",
-      "Angular",
-      "TypeScript",
-      "Docker",
-      "Cloudflare",
-      "SQL",
-      "No SQL",
+      "Node.js + TypeScript",
+      "APIs e integraciones",
+      "Arquitectura backend",
     ],
     availability: "Disponible para proyectos",
+    role: "Desarrollador backend",
+    description:
+      "Me gusta entender el problema, simplificarlo y dejar código con el que dé gusto trabajar. La curiosidad viene incluida.",
+    primaryAction: { label: "Ver proyectos", href: "#proyectos" },
+    secondaryAction: { label: "Conversemos", href: "#contacto" },
+    resident: {
+      name: "T. rex / residente",
+      note: "Sí, también me gustan los dinosaurios. Este tiene su carácter.",
+      link: "Conoce a los residentes",
+      href: "#museo",
+    },
   },
   stack: {
     label: "system.modules",
-    title: "Stack Técnico",
+    title: "Las piezas del sistema.",
+    intro: "Tecnologías, arquitectura e infraestructura. Cada capa tiene su lugar.",
     groups: [
       {
         title: "Core",
@@ -77,12 +80,13 @@ export const siteContent: SiteContent = {
   },
   projects: {
     label: "case_studies",
-    title: "Proyectos",
+    title: "El trabajo, por dentro.",
     intro:
-      "Sistemas diseñados para resolver problemas reales, con foco en escalabilidad y mantenibilidad.",
+      "Una mirada al contexto, la arquitectura y las decisiones detrás de cada sistema.",
     items: [
       {
         title: "API Gateway Enterprise",
+        isMock: true,
         status: "production",
         description:
           "Sistema de enrutamiento y balanceo de carga para microservicios con alta demanda de tráfico",
@@ -96,6 +100,9 @@ export const siteContent: SiteContent = {
       },
       {
         title: "Logistics Framework",
+        isMock: true,
+        featured: true,
+        headline: "Varios carriers. Una sola integración.",
         status: "production",
         description:
           "Integración unificada con múltiples carriers de mensajería (Fedex, DHL, UPS, locales)",
@@ -106,9 +113,16 @@ export const siteContent: SiteContent = {
           "Cola de procesamiento para tracking asíncrono",
           "Webhook normalizado para actualizaciones",
         ],
+        flow: {
+          entry: "Aplicación",
+          core: "Contrato común",
+          outputs: ["FedEx", "DHL", "UPS"],
+          caption: "El proveedor cambia. La interfaz permanece.",
+        },
       },
       {
         title: "Real-time Analytics Engine",
+        isMock: true,
         status: "active",
         description:
           "Procesamiento de eventos en tiempo real para dashboards de métricas de negocio",
@@ -124,7 +138,8 @@ export const siteContent: SiteContent = {
   },
   philosophy: {
     label: "philosophy.md",
-    title: "Forma de Trabajar",
+    title: "Rigor para construir. Curiosidad para seguir.",
+    intro: "Entender el problema, compartir las decisiones y dejar espacio para aprender con el equipo.",
     quotes: [
       {
         text: "“Prefiero sistemas simples que escalen, no complejos que fallen”",
@@ -146,12 +161,13 @@ export const siteContent: SiteContent = {
   },
   lab: {
     label: "R&D / Lab",
-    title: "Herramientas Propias",
+    title: "Desde el laboratorio.",
     intro:
-      "Proyectos internos y herramientas que construyo para resolver problemas recurrentes.",
+      "Un espacio para probar ideas y construir herramientas. Las piezas de esta versión son ejemplos de presentación.",
     items: [
       {
         title: "Backend Framework",
+        isMock: true,
         icon: "package",
         description:
           "Framework propio para desarrollo rápido de APIs con arquitectura modular y plugin system",
@@ -160,6 +176,7 @@ export const siteContent: SiteContent = {
       },
       {
         title: "Logistics Guide Generator",
+        isMock: true,
         icon: "wrench",
         description:
           "Sistema de generación de guías de envío compatible con múltiples proveedores de mensajería",
@@ -168,6 +185,7 @@ export const siteContent: SiteContent = {
       },
       {
         title: "Multi-provider Tracking",
+        isMock: true,
         icon: "rocket",
         description:
           "Agregador de tracking que unifica estados de múltiples carriers en un solo formato",
@@ -178,9 +196,9 @@ export const siteContent: SiteContent = {
   },
   contact: {
     label: "connect()",
-    title: "¿Trabajamos juntos?",
+    title: "¿Qué estás construyendo?",
     accent: "red",
-    text: "Siempre abierto a discutir proyectos interesantes, colaboraciones técnicas o simplemente hablar sobre arquitectura de software.",
+    text: "Cuéntame el problema. Podemos empezar por ahí. Siempre hay espacio para una buena conversación, de arquitectura o de la próxima idea.",
     links: [
       { kind: "github", href: null, label: "GitHub" },
       { kind: "linkedin", href: null, label: "LinkedIn" },
@@ -189,9 +207,9 @@ export const siteContent: SiteContent = {
   },
   museum: {
     label: "exhibits/",
-    title: "Museo Wireframe",
+    title: "Los otros habitantes.",
     intro:
-      "Los dinosaurios que recorren este portafolio, en exhibición. Cada pieza es un modelo GLB con esqueleto y seis animaciones, de dominio público: descárgalo y úsalo libremente.",
+      "Se pasean por aquí, miran con curiosidad y a veces se inquietan. Acércate, gira cada ejemplar y descubre lo que hay detrás de su silueta.",
     labels: {
       specimen: "Espécimen",
       facts: "Ficha técnica",
@@ -206,6 +224,12 @@ export const siteContent: SiteContent = {
       download: "Descargar .glb",
       dragHint: "Arrastra para girar",
       downloadAria: "Descargar el modelo 3D de",
+      rotateLeft: "Girar a la izquierda",
+      rotateRight: "Girar a la derecha",
+      resetView: "Restablecer vista",
+      viewer: "Vista interactiva de",
+      staticView: "Vista estática",
+      collection: "Explorar la colección",
     },
     exhibits: [
       {
@@ -321,7 +345,12 @@ export const siteContent: SiteContent = {
       },
     ],
   },
-  footer: { prompt: ">", text: "Built with precision • 2026" },
+  footer: {
+    prompt: ">",
+    text: "Juan Manuel Romero Proa · 2026",
+    note: "Backend, curiosidad y dinosaurios.",
+    top: "Volver al inicio",
+  },
   statuses: {
     production: { project: "production", lab: "Production" },
     active: { project: "active", lab: "Activo" },
@@ -332,19 +361,19 @@ export const siteContent: SiteContent = {
     skipLink: "Saltar al contenido",
     navigation: "Navegación principal",
     home: "Ir al inicio",
-    explore: "Explorar el stack técnico",
     architecture: "Arquitectura",
     decisions: "Decisiones clave",
     labBadge: "LAB",
     terminalPrompt: "$",
     contactPending: "Enlace pendiente de configurar",
     locale: "es_MX",
-    carousel: {
-      label: "Proyectos destacados",
-      previous: "Proyecto anterior",
-      next: "Proyecto siguiente",
-      goTo: "Ir al proyecto",
-      of: "de",
+    menu: "Abrir navegación",
+    mockBadge: "Ejemplo",
+    mockNote: "Contenido de muestra: los proyectos y las herramientas de esta versión son mocks, no trabajos reales del autor.",
+    motion: {
+      pause: "Pausar animaciones",
+      resume: "Reanudar animaciones",
+      reduced: "Movimiento reducido activado en tu sistema",
     },
   },
   decor: {
@@ -359,7 +388,7 @@ export const siteContent: SiteContent = {
         phase: 0.35,
         animate: true,
         behavior: { idleInterval: 3, walkSeconds: 12, agitationThreshold: 3, recoverySeconds: 6, cursorRadius: 105 },
-        roaming: { width: 640, height: 300, tempo: 1, padding: 16 },
+        roaming: { width: 600, height: 360, tempo: 1, padding: 16, start: [0.76, 0.46], widthRatio: 0.65, heightRatio: 0.75, groundPreference: 3 },
       },
       projects: {
         model: "velociraptor",
@@ -371,7 +400,7 @@ export const siteContent: SiteContent = {
         phase: 0.1,
         animate: true,
         behavior: { idleInterval: 2, walkSeconds: 9, agitationThreshold: 2.4, recoverySeconds: 4, cursorRadius: 110 },
-        roaming: { width: 560, height: 290, tempo: 1.35, padding: 16 },
+        roaming: { width: 620, height: 300, tempo: 1.35, padding: 16, start: [0.78, 0.52], widthRatio: 0.65, heightRatio: 0.95, groundPreference: 3 },
       },
       philosophy: {
         model: "apatosaurus",
@@ -383,7 +412,7 @@ export const siteContent: SiteContent = {
         phase: 0.5,
         animate: true,
         behavior: { idleInterval: 4, walkSeconds: 16, agitationThreshold: 4, recoverySeconds: 8, cursorRadius: 120 },
-        roaming: { width: 760, height: 330, tempo: 1.4, padding: 16 },
+        roaming: { width: 680, height: 300, tempo: 1.4, padding: 16, start: [0.78, 0.52], widthRatio: 0.65, heightRatio: 0.95, groundPreference: 3 },
       },
     },
   },

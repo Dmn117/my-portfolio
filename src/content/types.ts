@@ -4,7 +4,7 @@ export type Accent = "primary" | "blue" | "orange";
 export type Status = "production" | "active" | "beta" | "development";
 
 export type DinosaurModel = "trex" | "velociraptor" | "apatosaurus";
-/** Each maps to a token: red is the page accent, green is `--accent-green`. */
+/** Each maps to its fixed species token, e.g. `--accent-red` for the T. rex. */
 export type DinosaurColor = "red" | "green" | "blue" | "orange";
 export type DinosaurPose = "idle" | "attack" | "walk" | "run" | "jump";
 export type DinosaurJoint =
@@ -36,6 +36,9 @@ export interface DinosaurRoamingConfig {
   padding: number;
   /** Punto inicial preferido como fracción del área (0–1). */
   start?: [number, number];
+  widthRatio?: number;
+  heightRatio?: number;
+  groundPreference?: number;
 }
 
 export interface DinosaurConfig {
@@ -77,6 +80,15 @@ export interface ProjectItem {
   architecture: string;
   tech: string[];
   decisions: string[];
+  isMock?: boolean;
+  featured?: boolean;
+  headline?: string;
+  flow?: {
+    entry: string;
+    core: string;
+    outputs: string[];
+    caption: string;
+  };
 }
 
 export interface PhilosophyQuote {
@@ -90,6 +102,7 @@ export interface LabItem {
   description: string;
   status: Status;
   tags: string[];
+  isMock?: boolean;
 }
 
 export interface ContactLink {
@@ -132,10 +145,16 @@ export interface SiteContent {
   hero: {
     prompt: string;
     name: string;
+    nameLines: string[];
     punctuation: string;
     tagline: { text: string; highlight?: boolean }[];
     chips: string[];
     availability: string;
+    role: string;
+    description: string;
+    primaryAction: { label: string; href: string };
+    secondaryAction: { label: string; href: string };
+    resident: { name: string; note: string; link: string; href: string };
   };
   stack: SectionContent & { groups: StackGroup[] };
   projects: SectionContent & { items: ProjectItem[] };
@@ -162,28 +181,30 @@ export interface SiteContent {
       download: string;
       dragHint: string;
       downloadAria: string;
+      rotateLeft: string;
+      rotateRight: string;
+      resetView: string;
+      viewer: string;
+      staticView: string;
+      collection: string;
     };
   };
-  footer: { prompt: string; text: string };
+  footer: { prompt: string; text: string; note: string; top: string };
   statuses: Record<Status, { project: string; lab: string }>;
   ui: {
     skipLink: string;
     navigation: string;
     home: string;
-    explore: string;
     architecture: string;
     decisions: string;
     labBadge: string;
     terminalPrompt: string;
     contactPending: string;
     locale: string;
-    carousel: {
-      label: string;
-      previous: string;
-      next: string;
-      goTo: string;
-      of: string;
-    };
+    menu: string;
+    mockBadge: string;
+    mockNote: string;
+    motion: { pause: string; resume: string; reduced: string };
   };
   decor: {
     dinosaurs: {

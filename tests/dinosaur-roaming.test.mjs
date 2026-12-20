@@ -69,11 +69,34 @@ test('a fully occupied or undersized stage has no invalid fallback route',()=>{
  }
 });
 
+test('a valid pose in a narrow lane exposes too little travel for a walking lap',()=>{
+ const stage=createRoamingArea({width:360,height:240,bodyWidth:320,bodyHeight:180,padding:16,obstacles:[]});
+ const point=stage.place({x:180,y:120});
+ assert.ok(point);
+ assert.equal(stage.travelSpan(point),8);
+ const wide=createRoamingArea({width:800,height:240,bodyWidth:320,bodyHeight:180,padding:16,obstacles:[]});
+ assert.equal(wide.travelSpan(wide.place({x:400,y:120})),448);
+ const occupied=createRoamingArea({...area,obstacles:[{x:0,y:0,width:1800,height:1000}]});
+ assert.equal(occupied.travelSpan({x:400,y:120}),0);
+});
+
 test('the ground line favors a long free row near the preferred point',()=>{
  const stage=createRoamingArea(area,()=>0.5);
  const point=stage.place({x:1600,y:500});
  // The row at y=500 is cut by the obstacle; a full-width row is preferred.
  assert.ok(point.y<250-100||point.y>650+100,`${point.y}`);
+});
+
+test('the hero can prefer a free ground line beside its introduction without crossing it',()=>{
+ const hero={width:1440,height:720,bodyWidth:500,bodyHeight:280,padding:16,groundPreference:3,obstacles:[{x:296,y:80,width:400,height:500}]};
+ const stage=createRoamingArea(hero,()=>0.5);
+ const point=stage.place({x:1100,y:300});
+ assert.ok(point);
+ assert.ok(Math.abs(point.y-300)<30,'the resident stays beside the introduction');
+ const lap=stage.route(point);
+ assert.ok(lap.length>0);
+ let previous=point;
+ for(const destination of lap){assert.ok(stage.canTravel(previous,destination));previous=destination;}
 });
 
 test('turn deltas take the shortest way around',()=>{

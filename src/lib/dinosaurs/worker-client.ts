@@ -112,6 +112,9 @@ export async function createDinosaurRenderer(
     release(degrees) {
       send({ type: "release", id, degrees });
     },
+    rotate(degrees) {
+      send({ type: "rotate", id, degrees });
+    },
     arrive(value) {
       send({ type: "arrive", id, value });
     },

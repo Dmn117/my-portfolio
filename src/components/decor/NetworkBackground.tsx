@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isMotionPaused, subscribeMotion } from "@/lib/motion";
 
 interface NetworkNode {
   x: number;
@@ -81,7 +82,7 @@ export function NetworkBackground() {
       previous = 0;
       if (document.hidden) return;
       draw();
-      if (!motion.matches) frame = requestAnimationFrame(tick);
+      if (!motion.matches && !isMotionPaused()) frame = requestAnimationFrame(tick);
     }
 
     function resize() {
@@ -121,8 +122,10 @@ export function NetworkBackground() {
       accentObserver.observe(document.body, { attributes: true, attributeFilter: ["data-accent"] });
       document.addEventListener("visibilitychange", syncAnimation);
       motion.addEventListener("change", syncAnimation);
+      unsubscribeMotion = subscribeMotion(syncAnimation);
     }
-    const accentObserver = new MutationObserver(() => { if (motion.matches) draw(); });
+    let unsubscribeMotion: (() => void) | undefined;
+    const accentObserver = new MutationObserver(() => { if (motion.matches || isMotionPaused()) draw(); });
     let cancelStart: () => void;
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(start, { timeout: 1200 });
@@ -138,6 +141,7 @@ export function NetworkBackground() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", syncAnimation);
       motion.removeEventListener("change", syncAnimation);
+      unsubscribeMotion?.();
     };
   }, []);
 

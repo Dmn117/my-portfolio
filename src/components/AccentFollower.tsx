@@ -30,8 +30,9 @@ export function AccentFollower() {
         }
       }
       for (const host of document.querySelectorAll<HTMLElement>("[data-dinosaur-color]")) {
-        // Hidden below lg: a dinosaur that is not shown does not tint the page.
-        if (!host.offsetWidth) continue;
+        // Follow the visible representation, including mobile stills. Museum
+        // fallbacks keep their dimensions when the ready 3D scene hides them.
+        if (!host.offsetWidth || getComputedStyle(host).visibility !== "visible") continue;
         const rect = host.getBoundingClientRect();
         // Zero while the dinosaur's area spans the centre of the screen.
         const distance = Math.max(rect.top - centre, centre - rect.bottom, 0);

@@ -6,6 +6,8 @@ import type {
 
 interface DinosaurDefinition {
   url: string;
+  previewUrl: string;
+  museumPreviewUrl: string;
   clips: Record<DinosaurPose, string>;
   joints: Record<DinosaurJoint, string>;
   /** Planted feet used to sync walking speed with the clip. */
@@ -36,6 +38,8 @@ const sharedTail = ["Tail1", "Tail2", "Tail3", "Tail4"];
 export const dinosaurModels = {
   trex: {
     url: "/models/trex.glb",
+    previewUrl: "/models/previews/trex.svg",
+    museumPreviewUrl: "/models/previews/trex-museum.svg",
     clips: {
       idle: "Armature|TRex_Idle",
       attack: "Armature|TRex_Attack",
@@ -50,6 +54,8 @@ export const dinosaurModels = {
   },
   velociraptor: {
     url: "/models/velociraptor.glb",
+    previewUrl: "/models/previews/velociraptor.svg",
+    museumPreviewUrl: "/models/previews/velociraptor-museum.svg",
     clips: {
       idle: "Velociraptor_Idle",
       attack: "Velociraptor_Attack",
@@ -64,6 +70,8 @@ export const dinosaurModels = {
   },
   apatosaurus: {
     url: "/models/apatosaurus.glb",
+    previewUrl: "/models/previews/apatosaurus.svg",
+    museumPreviewUrl: "/models/previews/apatosaurus-museum.svg",
     clips: {
       idle: "Apatosaurus_Idle",
       // A 20 t sauropod cannot leave the ground, so its threat is the

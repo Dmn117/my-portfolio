@@ -182,7 +182,9 @@ export async function createDinosaurScene(
     viewport = nextViewport;
     const { width, height } = viewport;
     if (!width || !height || disposed) return;
-    fitDinosaurCamera(camera, framing, width / height, !config.roaming);
+    // Museum models float without pedestals; centre their full animation
+    // envelope and reserve a smaller margin than the roaming actors need.
+    fitDinosaurCamera(camera, framing, width / height, !config.roaming && !config.interactive, config.interactive ? 1.06 : 1.12);
     const ratio = Math.min(viewport.pixelRatio, 1.5);
     pixelWidth = Math.round(width * ratio);
     pixelHeight = Math.round(height * ratio);
@@ -429,6 +431,17 @@ export async function createDinosaurScene(
       baseHeading = desiredHeading;
       paceTime = 0;
       spin = MathUtils.clamp(MathUtils.degToRad(degreesPerSecond), -9, 9);
+    },
+    rotate(degrees) {
+      if (!config.interactive || !visible) return;
+      dragging = false;
+      spin = 0;
+      turnVelocity = 0;
+      actor.rotation.y = degrees === null ? MathUtils.degToRad(config.rotation[1]) : actor.rotation.y + MathUtils.degToRad(degrees);
+      baseHeading = actor.rotation.y;
+      desiredHeading = baseHeading;
+      paceTime = 0;
+      render();
     },
     dispose() {
       disposed = true;

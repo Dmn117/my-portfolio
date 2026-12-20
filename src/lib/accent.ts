@@ -52,10 +52,10 @@ interface DinosaurAccentClasses {
 
 export const dinosaurAccentClasses = {
   red: {
-    text: "text-accent",
-    border: "border-accent/30",
-    glow: "bg-accent/40",
-    button: "border-accent/40 text-accent hover:bg-accent/10",
+    text: "text-accent-red",
+    border: "border-accent-red/30",
+    glow: "bg-accent-red/40",
+    button: "border-accent-red/40 text-accent-red hover:bg-accent-red/10",
   },
   green: {
     text: "text-accent-green",

@@ -14,7 +14,7 @@ export function LabCard({ item }: LabCardProps) {
   return (
     <article
       data-reveal
-      className="relative flex flex-col rounded-lg border border-dashed border-accent/30 bg-accent/5 p-6 transition-colors duration-200 hover:border-accent/60"
+      className="relative flex flex-col rounded-lg border border-dashed border-accent/30 bg-surface/90 p-6 transition-colors duration-200 hover:border-accent/60"
     >
       <span className="absolute -top-2.5 left-4 rounded-sm border border-accent/30 bg-background px-2 font-mono text-[10px] leading-5 text-accent">
         {siteContent.ui.labBadge}
@@ -34,7 +34,7 @@ export function LabCard({ item }: LabCardProps) {
             statusClasses[item.status].dot,
           )}
         />
-        {siteContent.statuses[item.status].lab}
+        {item.isMock ? siteContent.ui.mockBadge : siteContent.statuses[item.status].lab}
       </p>
       <ul className="mt-5 space-y-2 font-mono text-xs leading-relaxed text-muted">
         {item.tags.map((tag) => (

@@ -27,3 +27,9 @@ Los tres modelos comparten la misma jerarquía de huesos, así que el registro r
 Se usa la triangulación original (1820 triángulos en el T. rex) para conservar los dientes, brazos y pesos del rig. En ejecución se generan coordenadas baricéntricas para dibujar aristas con antialiasing y puntos unidos a los vértices deformados. Un pase de profundidad invisible oculta las líneas traseras; las caras no tienen relleno visible. Los colores proceden de los tokens CSS.
 
 Las imágenes de referencia aportadas por el autor solo guían el estilo; no se distribuyen como recursos del proyecto.
+
+## Vistas estáticas para móvil
+
+`previews/` contiene proyecciones vectoriales de los mismos modelos GLB locales. Se generan con `pnpm generate:previews`, tomando los colores de `design/tokens.css`. Conservan la licencia de origen de los modelos y no sustituyen el render 3D articulado de escritorio.
+
+Los archivos `*-museum.svg` usan un encuadre más ajustado a la silueta y dimensiones intrínsecas 740×448 para aprovechar el espacio del museo. Los SVG generales de 740×400 mantienen el encuadre de las otras secciones. Todos se regeneran con el mismo comando.

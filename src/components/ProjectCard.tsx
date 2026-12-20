@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitBranch, Layers, Server } from "lucide-react";
+import { ArrowDown, ChevronDown, GitBranch, Layers } from "lucide-react";
 import SkillBatch from "@/components/skill-batch/skill-batch";
 import { siteContent } from "@/content/site";
 import type { ProjectItem } from "@/content/types";
@@ -12,71 +12,47 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const { ui, statuses } = siteContent;
-
   return (
-    <article className="h-full rounded-lg border border-border bg-background/60 p-6 transition-colors duration-200 hover:border-accent/40 md:p-8">
-      {/* Two columns on lg keep the card short enough to share the screen with the dinosaur. */}
-      <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-        <div>
-          <div className="flex items-start gap-4">
-            <span className="hidden size-11 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-accent sm:flex">
-              <Server aria-hidden="true" className="size-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <h3 className="text-xl font-semibold">{project.title}</h3>
-                <span
-                  className={cn(
-                    "rounded-md px-2 py-0.5 font-mono text-xs",
-                    statusClasses[project.status].badge,
-                  )}
-                >
-                  {statuses[project.status].project}
-                </span>
-              </div>
-              <p className="mt-3 leading-relaxed text-muted">
-                {project.description}
-              </p>
-            </div>
-            <span aria-hidden="true" className="font-mono text-xs text-muted">
-              {String(index + 1).padStart(2, "0")}
+    <details data-dinosaur-obstacle="box" className="project-disclosure group rounded-lg border border-border bg-surface/95 transition-colors open:border-border-strong hover:border-accent/40" open={project.featured || undefined}>
+      <summary className="flex min-h-20 list-none items-center gap-4 px-5 py-5 md:px-7">
+        <span aria-hidden="true" className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 className="text-base font-medium tracking-tight md:text-lg">{project.title}</h3>
+            <span className={cn("rounded-sm px-2 py-0.5 font-mono text-[10px]", project.isMock ? "bg-surface-2 text-muted" : statusClasses[project.status].badge)}>
+              {project.isMock ? ui.mockBadge : statuses[project.status].project}
             </span>
           </div>
-          <div className="mt-6 rounded-md border border-border bg-surface/60 p-4">
-            <p className="mb-2 flex items-center gap-2 font-mono text-xs text-muted">
-              <Layers aria-hidden="true" className="size-4" />
-              {ui.architecture}
-            </p>
-            <p className="text-sm font-semibold leading-relaxed">
-              {project.architecture}
-            </p>
-          </div>
+          <p className="mt-1 text-xs leading-relaxed text-muted group-open:hidden">{project.architecture}</p>
         </div>
+        <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="grid gap-7 border-t border-border px-5 py-6 md:px-7 lg:grid-cols-2 lg:gap-10">
         <div>
-          <ul className="flex flex-wrap gap-2">
-            {project.tech.map((tech) => (
-              <li key={tech}>
-                <SkillBatch skill={tech} />
-              </li>
-            ))}
+          {project.headline && <p className="max-w-sm text-2xl font-medium leading-tight tracking-tight md:text-3xl">{project.headline}</p>}
+          <p className={cn("text-sm leading-relaxed text-muted", project.headline && "mt-4")}>{project.description}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {project.tech.map((tech) => <li key={tech}><SkillBatch skill={tech} /></li>)}
           </ul>
-          <p className="mb-3 mt-6 flex items-center gap-2 font-mono text-xs text-muted">
-            <GitBranch aria-hidden="true" className="size-4" />
-            {ui.decisions}
-          </p>
-          <ul className="space-y-2 text-sm leading-relaxed text-muted">
-            {project.decisions.map((decision) => (
-              <li key={decision} className="flex items-start gap-2">
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="mt-1 size-3 shrink-0 text-accent"
-                />
-                {decision}
-              </li>
-            ))}
+          <p className="mt-6 flex items-center gap-2 font-mono text-xs text-muted"><GitBranch aria-hidden="true" className="size-3.5" />{ui.decisions}</p>
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+            {project.decisions.map((decision) => <li key={decision} className="flex gap-2"><span aria-hidden="true" className="text-accent">↗</span>{decision}</li>)}
           </ul>
+        </div>
+        <div className="flex flex-col justify-center">
+          <p className="mb-3 flex items-center gap-2 font-mono text-xs text-muted"><Layers aria-hidden="true" className="size-3.5" />{ui.architecture}</p>
+          {project.flow ? (
+            <figure className="architecture-flow">
+              <div className="flow-node">{project.flow.entry}</div>
+              <ArrowDown aria-hidden="true" className="mx-auto my-3 size-4 text-muted" />
+              <div className="flow-node flow-node-core text-accent">{project.flow.core}</div>
+              <ArrowDown aria-hidden="true" className="mx-auto my-3 size-4 text-muted" />
+              <ul className="flex flex-wrap gap-2">{project.flow.outputs.map((output) => <li key={output} className="flow-node min-w-0 flex-1">{output}</li>)}</ul>
+              <figcaption className="mt-4 font-mono text-[11px] leading-relaxed text-muted">{project.flow.caption}</figcaption>
+            </figure>
+          ) : <p className="rounded-md border border-border bg-background p-5 text-sm font-medium leading-relaxed">{project.architecture}</p>}
         </div>
       </div>
-    </article>
+    </details>
   );
 }

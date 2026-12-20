@@ -5,9 +5,10 @@ import type { DinosaurConfig } from "@/content/types";
 import type { DinosaurSceneController } from "@/lib/dinosaurs/types";
 import type { DinosaurRoamingStage } from "@/lib/dinosaurs/roaming-client";
 import { dinosaurSceneClassName, type DinosaurSceneProps } from "./dinosaur-scene-shared";
+import { isMotionPaused, subscribeMotion } from "@/lib/motion";
 
 const colorTokens = {
-  red: "--accent",
+  red: "--accent-red",
   green: "--accent-green",
   blue: "--accent-blue",
   orange: "--accent-orange",
@@ -90,10 +91,10 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
         }
         controller = result;
         container.dataset.dinosaurState = result ? "ready" : "unsupported";
-        result?.setReducedMotion(motion.matches);
+        result?.setReducedMotion(motion.matches || isMotionPaused());
         result?.resize(viewport());
         result?.setVisible(intersecting && !document.hidden);
-        stage?.setReducedMotion(motion.matches);
+        stage?.setReducedMotion(motion.matches || isMotionPaused());
         stage?.setVisible(intersecting && !document.hidden);
       } catch (error: unknown) {
         if (active) {
@@ -119,9 +120,10 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
         container.dataset.dinosaurBehavior = "idle";
         return;
       }
-      controller?.setReducedMotion(motion.matches);
+      const paused = motion.matches || isMotionPaused();
+      controller?.setReducedMotion(paused);
       controller?.setVisible(intersecting && !document.hidden);
-      roaming?.setReducedMotion(motion.matches);
+      roaming?.setReducedMotion(paused);
       roaming?.setVisible(intersecting && !document.hidden);
       if (!document.hidden) void initialize();
     }
@@ -132,7 +134,7 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
     }
 
     function onPointerMove(event: PointerEvent) {
-      if (!controller || !intersecting || !desktop.matches || motion.matches || document.hidden || event.pointerType === "touch") return;
+      if (!controller || !intersecting || !desktop.matches || motion.matches || isMotionPaused() || document.hidden || event.pointerType === "touch") return;
       const now = performance.now();
       if (now - lastPointerTime < 1000 / 30) return;
       lastPointerTime = now;
@@ -147,7 +149,7 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
     // Museum pedestals: click-and-drag spins the model; a flick keeps it turning.
     let drag: { id: number; x: number; time: number; velocity: number } | null = null;
     function onDragStart(event: PointerEvent) {
-      if (!controller || !config.interactive || motion.matches || event.button !== 0) return;
+      if (!controller || !config.interactive || motion.matches || isMotionPaused() || event.button !== 0) return;
       drag = { id: event.pointerId, x: event.clientX, time: event.timeStamp, velocity: 0 };
       // Capture keeps the drag alive outside the canvas; it is best effort.
       try { container.setPointerCapture(event.pointerId); } catch { /* pointer already gone */ }
@@ -170,11 +172,18 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
       drag = null;
       delete container.dataset.dragging;
     }
+    function onRotate(event: Event) {
+      if (!(event instanceof CustomEvent) || !config.interactive) return;
+      const degrees: unknown = event.detail;
+      if (degrees !== null && (typeof degrees !== "number" || !Number.isFinite(degrees))) return;
+      controller?.rotate(degrees);
+    }
     if (config.interactive) {
       host.addEventListener("pointerdown", onDragStart);
       host.addEventListener("pointermove", onDragMove);
       host.addEventListener("pointerup", onDragEnd);
       host.addEventListener("pointercancel", onDragEnd);
+      host.addEventListener("dinosaur:rotate", onRotate);
     }
 
     const observer = new IntersectionObserver(
@@ -210,6 +219,7 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
     }
     desktop.addEventListener("change", sync);
     motion.addEventListener("change", sync);
+    const unsubscribeMotion = subscribeMotion(sync);
     document.addEventListener("visibilitychange", sync);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("pointerleave", clearPointer);
@@ -223,6 +233,7 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
       resizeObserver.disconnect();
       desktop.removeEventListener("change", sync);
       motion.removeEventListener("change", sync);
+      unsubscribeMotion();
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerleave", clearPointer);
@@ -231,6 +242,7 @@ export function DinosaurSceneRuntime({ config, className }: DinosaurSceneProps) 
       host.removeEventListener("pointermove", onDragMove);
       host.removeEventListener("pointerup", onDragEnd);
       host.removeEventListener("pointercancel", onDragEnd);
+      host.removeEventListener("dinosaur:rotate", onRotate);
       controller?.dispose();
       roaming?.dispose();
       container.replaceChildren();

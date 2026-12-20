@@ -47,6 +47,7 @@ export function fitDinosaurCamera(
   aspect = camera instanceof OrthographicCamera ? 1 : camera.aspect,
   /** Rest the feet near the bottom edge instead of centering vertically. */
   anchorBottom = false,
+  padding = 1.12,
 ) {
   const target = bounds.getCenter(new Vector3());
   const direction = new Vector3(0, 0.1, 1).normalize();
@@ -57,7 +58,7 @@ export function fitDinosaurCamera(
     const viewBounds = bounds.clone().translate(target.clone().negate());
     viewBounds.applyMatrix4(new Matrix4().makeRotationFromQuaternion(inverse));
     const size = viewBounds.getSize(new Vector3());
-    const halfHeight = Math.max(size.y / 2, size.x / (2 * aspect)) * 1.12;
+    const halfHeight = Math.max(size.y / 2, size.x / (2 * aspect)) * padding;
     camera.left = -halfHeight * aspect;
     camera.right = halfHeight * aspect;
     camera.top = halfHeight;
@@ -86,8 +87,8 @@ export function fitDinosaurCamera(
         corner.set(x, y, z).sub(target).applyQuaternion(inverse);
         distance = Math.max(
           distance,
-          corner.z + Math.abs(corner.x) * 1.12 / tangentX,
-          corner.z + Math.abs(corner.y) * 1.12 / tangentY,
+          corner.z + Math.abs(corner.x) * padding / tangentX,
+          corner.z + Math.abs(corner.y) * padding / tangentY,
           corner.z + camera.near,
         );
       }

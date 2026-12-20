@@ -37,6 +37,8 @@ export interface DinosaurSceneController {
   drag: (degrees: number) => void;
   /** Ends a drag, leaving the given spin (degrees per second) to coast. */
   release: (degreesPerSecond: number) => void;
+  /** An explicit step remains available with automatic motion paused. */
+  rotate: (degrees: number | null) => void;
   /** The roaming stage reached a waypoint; `final` closes the lap. */
   arrive: (final: boolean) => void;
   dispose: () => void;
@@ -54,6 +56,7 @@ export type DinosaurWorkerRequest =
   | { type: "resize"; id: string; viewport: DinosaurViewport }
   | { type: "pointer"; id: string; pointer: DinosaurPointer | null }
   | { type: "heading" | "drag" | "release"; id: string; degrees: number }
+  | { type: "rotate"; id: string; degrees: number | null }
   | { type: "visibility" | "motion" | "arrive"; id: string; value: boolean }
   | { type: "dispose"; id: string };
 

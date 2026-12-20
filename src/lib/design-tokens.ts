@@ -13,7 +13,7 @@ export async function readDesignTokens() {
   return {
     background: token("background"),
     foreground: token("foreground"),
-    accent: token("accent"),
+    accent: token("accent-red"),
     muted: token("muted"),
     border: token("border"),
   };

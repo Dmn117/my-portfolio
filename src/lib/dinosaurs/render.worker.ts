@@ -65,6 +65,9 @@ port.onmessage = async ({ data }) => {
     case "release":
       controller?.release(data.degrees);
       break;
+    case "rotate":
+      controller?.rotate(data.degrees);
+      break;
     case "arrive":
       controller?.arrive(data.value);
       break;

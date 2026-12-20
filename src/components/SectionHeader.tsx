@@ -19,10 +19,10 @@ export function SectionHeader({
   const Icon = icon === "flask" ? FlaskConical : Terminal;
 
   return (
-    <div data-reveal data-dinosaur-obstacle className={cn("mb-14 lg:mb-8", centered && "text-center")}>
+    <div data-reveal data-dinosaur-obstacle="box" className={cn("mb-9", centered && "text-center")}>
       <p
         className={cn(
-          "mb-5 flex items-center gap-3 font-mono text-sm text-accent",
+          "mb-3 flex items-center gap-3 font-mono text-xs text-accent",
           centered && "justify-center",
         )}
       >
@@ -35,7 +35,7 @@ export function SectionHeader({
       </p>
       <h2
         id={id}
-        className="text-3xl font-bold tracking-tight text-foreground md:text-4xl"
+        className="max-w-2xl text-3xl font-medium leading-tight tracking-tight text-foreground md:text-4xl"
       >
         {title}
       </h2>

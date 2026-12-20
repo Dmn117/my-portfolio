@@ -15,6 +15,7 @@ export interface RoamingArea {
   bodyHeight: number;
   padding: number;
   obstacles: RoamingRect[];
+  groundPreference?: number;
 }
 
 function crossesRectangle(from: RoamingPoint, to: RoamingPoint, rect: RoamingRect) {
@@ -91,6 +92,13 @@ export function createRoamingArea(area: RoamingArea, random = Math.random) {
 
   return {
     canTravel,
+    /** Usable distance on the current ground line, before choosing a direction. */
+    travelSpan(from: RoamingPoint) {
+      const start = nearest(from);
+      if (start < 0 || Math.abs(nodes[start]!.y - from.y) > 1) return 0;
+      const { first, last } = run(start);
+      return nodes[last]!.x - nodes[first]!.x;
+    },
     /**
      * Picks a ground line: a long free row near the preferred point, so the
      * creature can walk side to side instead of drifting up or down the page.
@@ -106,7 +114,7 @@ export function createRoamingArea(area: RoamingArea, random = Math.random) {
         const length = nodes[last]!.x - nodes[first]!.x;
         const x = Math.min(Math.max(preferred.x, nodes[first]!.x), nodes[last]!.x);
         const candidate = nodes[nearest({ x, y: node.y })]!;
-        const next = length - Math.abs(node.y - preferred.y) * 0.5 - Math.abs(candidate.x - preferred.x) * 0.1;
+        const next = length - Math.abs(node.y - preferred.y) * (area.groundPreference ?? 0.5) - Math.abs(candidate.x - preferred.x) * 0.1;
         if (next > score) { score = next; best = candidate; }
       });
       return best;

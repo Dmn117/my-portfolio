@@ -26,7 +26,8 @@
   --muted-2: #5c5c5c;
 
   /* Acentos */
-  --accent: #f87171; /* red-400 — acento principal y color del T. rex */
+  --accent-red: #f87171; /* red-400 — color propio del T. rex */
+  --accent: var(--accent-red); /* acento de página, variable con el dinosaurio cercano */
   --accent-green: #4ade80; /* green-400 — antiguo acento; color del Apatosaurus */
   --accent-blue: #60a5fa; /* blue-400 — categoría Advanced / estado Beta, active; color del Velociraptor */
   --accent-orange: #fb923c; /* orange-400 — categoría Infrastructure / estado En desarrollo */
@@ -51,6 +52,7 @@
   --color-muted: var(--muted);
   --color-muted-2: var(--muted-2);
   --color-accent: var(--accent);
+  --color-accent-red: var(--accent-red);
   --color-accent-blue: var(--accent-blue);
   --color-accent-orange: var(--accent-orange);
   --color-accent-green: var(--accent-green);

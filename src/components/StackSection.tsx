@@ -10,9 +10,8 @@ export function StackSection() {
   return (
     <section
       id="skills"
-      data-segment
       aria-labelledby="skills-title"
-      className="segment py-24 md:py-32"
+      className="section-space"
     >
       <Container>
         <SectionHeader id="skills-title" {...stack} />
