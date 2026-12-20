@@ -1,0 +1,566 @@
+{
+  "date": "2026-12-20",
+  "context": "Production build served at 127.0.0.1:3100; Chromium headless with SwiftShader; single run per profile, Lighthouse simulated throttling. Local lab data, not field metrics.",
+  "runs": {
+    "mobile": {
+      "version": "13.9.1",
+      "fetchTime": "2026-12-20T17:00:51.698Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2276,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "categories": {
+        "performance": 98,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 1054.7571,
+          "display": "1.1 s"
+        },
+        "largest-contentful-paint": {
+          "value": 1054.7571,
+          "display": "1.1 s"
+        },
+        "total-blocking-time": {
+          "value": 150,
+          "display": "150 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 1132.2322652447015,
+          "display": "1.1 s"
+        },
+        "total-byte-weight": {
+          "value": 263875,
+          "display": "Total size was 258 KiB"
+        }
+      },
+      "failedAccessibility": [
+        {
+          "id": "target-size",
+          "title": "Touch targets do not have sufficient size or spacing.",
+          "details": {
+            "type": "table",
+            "headings": [
+              {
+                "key": "node",
+                "valueType": "node",
+                "subItemsHeading": {
+                  "key": "relatedNode",
+                  "valueType": "node"
+                },
+                "label": "Failing Elements"
+              }
+            ],
+            "items": [
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "2-0-BUTTON",
+                  "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,0,LI,0,BUTTON",
+                  "selector": "div.mt-4 > ol.flex > li > button.block",
+                  "boundingRect": {
+                    "top": 2611,
+                    "bottom": 2617,
+                    "left": 300,
+                    "right": 324,
+                    "width": 24,
+                    "height": 6
+                  },
+                  "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 1\" aria-current=\"true\" class=\"block h-1.5 rounded-full transition-all duration-300 w-6 bg-accent\">",
+                  "nodeLabel": "Ir al proyecto 1",
+                  "explanation": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-1-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,1,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2611,
+                          "bottom": 2617,
+                          "left": 332,
+                          "right": 338,
+                          "width": 6,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 2\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                        "nodeLabel": "Ir al proyecto 2"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "2-1-BUTTON",
+                  "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,1,LI,0,BUTTON",
+                  "selector": "div.mt-4 > ol.flex > li > button.block",
+                  "boundingRect": {
+                    "top": 2611,
+                    "bottom": 2617,
+                    "left": 332,
+                    "right": 338,
+                    "width": 6,
+                    "height": 6
+                  },
+                  "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 2\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                  "nodeLabel": "Ir al proyecto 2",
+                  "explanation": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-0-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,0,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2611,
+                          "bottom": 2617,
+                          "left": 300,
+                          "right": 324,
+                          "width": 24,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 1\" aria-current=\"true\" class=\"block h-1.5 rounded-full transition-all duration-300 w-6 bg-accent\">",
+                        "nodeLabel": "Ir al proyecto 1"
+                      }
+                    },
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-2-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,2,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2611,
+                          "bottom": 2617,
+                          "left": 346,
+                          "right": 352,
+                          "width": 6,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 3\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                        "nodeLabel": "Ir al proyecto 3"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "2-2-BUTTON",
+                  "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,2,LI,0,BUTTON",
+                  "selector": "div.mt-4 > ol.flex > li > button.block",
+                  "boundingRect": {
+                    "top": 2611,
+                    "bottom": 2617,
+                    "left": 346,
+                    "right": 352,
+                    "width": 6,
+                    "height": 6
+                  },
+                  "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 3\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                  "nodeLabel": "Ir al proyecto 3",
+                  "explanation": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-1-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,1,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2611,
+                          "bottom": 2617,
+                          "left": 332,
+                          "right": 338,
+                          "width": 6,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 2\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                        "nodeLabel": "Ir al proyecto 2"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "debugData": {
+              "type": "debugdata",
+              "impact": "serious",
+              "tags": [
+                "cat.sensory-and-visual-cues",
+                "wcag22aa",
+                "wcag258",
+                "EN-301-549v4",
+                "EN-9.2.5.8"
+              ]
+            }
+          }
+        }
+      ],
+      "warnings": []
+    },
+    "desktop": {
+      "version": "13.9.1",
+      "fetchTime": "2026-12-20T17:04:13.407Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+        "benchmarkIndex": 2269,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "categories": {
+        "performance": 100,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 283.5574,
+          "display": "0.3 s"
+        },
+        "largest-contentful-paint": {
+          "value": 283.5574,
+          "display": "0.3 s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 361.80630004310103,
+          "display": "0.4 s"
+        },
+        "total-byte-weight": {
+          "value": 660277,
+          "display": "Total size was 645 KiB"
+        }
+      },
+      "failedAccessibility": [
+        {
+          "id": "target-size",
+          "title": "Touch targets do not have sufficient size or spacing.",
+          "details": {
+            "type": "table",
+            "headings": [
+              {
+                "key": "node",
+                "valueType": "node",
+                "subItemsHeading": {
+                  "key": "relatedNode",
+                  "valueType": "node"
+                },
+                "label": "Failing Elements"
+              }
+            ],
+            "items": [
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "2-0-BUTTON",
+                  "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,0,LI,0,BUTTON",
+                  "selector": "div.mt-4 > ol.flex > li > button.block",
+                  "boundingRect": {
+                    "top": 2391,
+                    "bottom": 2397,
+                    "left": 652,
+                    "right": 676,
+                    "width": 24,
+                    "height": 6
+                  },
+                  "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 1\" aria-current=\"true\" class=\"block h-1.5 rounded-full transition-all duration-300 w-6 bg-accent\">",
+                  "nodeLabel": "Ir al proyecto 1",
+                  "explanation": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-1-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,1,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2391,
+                          "bottom": 2397,
+                          "left": 684,
+                          "right": 690,
+                          "width": 6,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 2\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                        "nodeLabel": "Ir al proyecto 2"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "2-1-BUTTON",
+                  "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,1,LI,0,BUTTON",
+                  "selector": "div.mt-4 > ol.flex > li > button.block",
+                  "boundingRect": {
+                    "top": 2391,
+                    "bottom": 2397,
+                    "left": 684,
+                    "right": 690,
+                    "width": 6,
+                    "height": 6
+                  },
+                  "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 2\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                  "nodeLabel": "Ir al proyecto 2",
+                  "explanation": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-0-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,0,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2391,
+                          "bottom": 2397,
+                          "left": 652,
+                          "right": 676,
+                          "width": 24,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 1\" aria-current=\"true\" class=\"block h-1.5 rounded-full transition-all duration-300 w-6 bg-accent\">",
+                        "nodeLabel": "Ir al proyecto 1"
+                      }
+                    },
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-2-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,2,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2391,
+                          "bottom": 2397,
+                          "left": 698,
+                          "right": 704,
+                          "width": 6,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 3\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                        "nodeLabel": "Ir al proyecto 3"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "2-2-BUTTON",
+                  "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,2,LI,0,BUTTON",
+                  "selector": "div.mt-4 > ol.flex > li > button.block",
+                  "boundingRect": {
+                    "top": 2391,
+                    "bottom": 2397,
+                    "left": 698,
+                    "right": 704,
+                    "width": 6,
+                    "height": 6
+                  },
+                  "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 3\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                  "nodeLabel": "Ir al proyecto 3",
+                  "explanation": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+                },
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "relatedNode": {
+                        "type": "node",
+                        "lhId": "2-1-BUTTON",
+                        "path": "1,HTML,1,BODY,4,MAIN,2,SECTION,0,DIV,1,DIV,1,DIV,1,OL,1,LI,0,BUTTON",
+                        "selector": "div.mt-4 > ol.flex > li > button.block",
+                        "boundingRect": {
+                          "top": 2391,
+                          "bottom": 2397,
+                          "left": 684,
+                          "right": 690,
+                          "width": 6,
+                          "height": 6
+                        },
+                        "snippet": "<button type=\"button\" aria-label=\"Ir al proyecto 2\" class=\"block h-1.5 rounded-full transition-all duration-300 w-1.5 bg-border-stron…\">",
+                        "nodeLabel": "Ir al proyecto 2"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "debugData": {
+              "type": "debugdata",
+              "impact": "serious",
+              "tags": [
+                "cat.sensory-and-visual-cues",
+                "wcag22aa",
+                "wcag258",
+                "EN-301-549v4",
+                "EN-9.2.5.8"
+              ]
+            }
+          }
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

@@ -1,0 +1,1094 @@
+{
+  "date": "2026-12-20",
+  "url": "http://127.0.0.1:3100",
+  "viewports": [
+    {
+      "width": 375,
+      "documentWidth": 375,
+      "height": 9427,
+      "h1": {
+        "x": 24,
+        "y": 269.5,
+        "width": 327,
+        "height": 96,
+        "top": 269.5,
+        "right": 351,
+        "bottom": 365.5,
+        "left": 24
+      },
+      "accents": {
+        "root": "rgb(248, 113, 113)",
+        "body": "rgb(248, 113, 113)"
+      },
+      "nav": {
+        "clientWidth": 253,
+        "scrollWidth": 385
+      },
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "trex",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ],
+      "resources": [
+        {
+          "name": "/_next/static/media/586e57b3d60ee73a-s.p.woff2",
+          "transfer": 48560,
+          "size": 48260,
+          "duration": 10
+        },
+        {
+          "name": "/_next/static/media/bb3ef058b751a6ad-s.p.woff2",
+          "transfer": 40780,
+          "size": 40480,
+          "duration": 11
+        },
+        {
+          "name": "/_next/static/css/70c4c20a62b87837.css",
+          "transfer": 754,
+          "size": 454,
+          "duration": 10
+        },
+        {
+          "name": "/_next/static/css/5d0faf9d216a78b2.css",
+          "transfer": 8315,
+          "size": 39098,
+          "duration": 13
+        },
+        {
+          "name": "/_next/static/chunks/webpack-794a990d69fad755.js",
+          "transfer": 2220,
+          "size": 3610,
+          "duration": 14
+        },
+        {
+          "name": "/_next/static/chunks/e00d5560-76ac5901c59dc57c.js",
+          "transfer": 64600,
+          "size": 204653,
+          "duration": 21
+        },
+        {
+          "name": "/_next/static/chunks/220-81e87fcd7b52dc92.js",
+          "transfer": 67422,
+          "size": 244443,
+          "duration": 20
+        },
+        {
+          "name": "/_next/static/chunks/main-app-d78ffd2be1815367.js",
+          "transfer": 813,
+          "size": 513,
+          "duration": 15
+        },
+        {
+          "name": "/_next/static/chunks/app/layout-d7d41ad5191d8448.js",
+          "transfer": 1969,
+          "size": 3683,
+          "duration": 17
+        },
+        {
+          "name": "/_next/static/chunks/app/page-e3faf0a94e686148.js",
+          "transfer": 5138,
+          "size": 11839,
+          "duration": 17
+        },
+        {
+          "name": "/icon?488ae97f4781acd8",
+          "transfer": 1846,
+          "size": 1546,
+          "duration": 16
+        }
+      ],
+      "metrics": {
+        "lcp": 380,
+        "cls": 0,
+        "longTasks": []
+      },
+      "projects": [
+        {
+          "inert": false,
+          "hidden": "false",
+          "title": "API Gateway Enterprise"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Logistics Framework"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Real-time Analytics Engine"
+        }
+      ],
+      "contacts": 3,
+      "accessibility": {
+        "violations": [
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".carousel-track"
+                ],
+                "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+              }
+            ]
+          },
+          {
+            "id": "target-size",
+            "impact": "serious",
+            "description": "Ensure touch targets have sufficient size and space",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".w-6"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 2\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 3\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 5
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "width": 768,
+      "documentWidth": 768,
+      "height": 8005,
+      "h1": {
+        "x": 24,
+        "y": 293.75,
+        "width": 720,
+        "height": 144,
+        "top": 293.75,
+        "right": 744,
+        "bottom": 437.75,
+        "left": 24
+      },
+      "accents": {
+        "root": "rgb(248, 113, 113)",
+        "body": "rgb(248, 113, 113)"
+      },
+      "nav": {
+        "clientWidth": 425,
+        "scrollWidth": 425
+      },
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "trex",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ],
+      "resources": [
+        {
+          "name": "/_next/static/media/586e57b3d60ee73a-s.p.woff2",
+          "transfer": 48560,
+          "size": 48260,
+          "duration": 9
+        },
+        {
+          "name": "/_next/static/css/5d0faf9d216a78b2.css",
+          "transfer": 8315,
+          "size": 39098,
+          "duration": 11
+        },
+        {
+          "name": "/_next/static/media/bb3ef058b751a6ad-s.p.woff2",
+          "transfer": 40780,
+          "size": 40480,
+          "duration": 10
+        },
+        {
+          "name": "/_next/static/css/70c4c20a62b87837.css",
+          "transfer": 754,
+          "size": 454,
+          "duration": 9
+        },
+        {
+          "name": "/_next/static/chunks/webpack-794a990d69fad755.js",
+          "transfer": 2220,
+          "size": 3610,
+          "duration": 11
+        },
+        {
+          "name": "/_next/static/chunks/main-app-d78ffd2be1815367.js",
+          "transfer": 813,
+          "size": 513,
+          "duration": 12
+        },
+        {
+          "name": "/_next/static/chunks/e00d5560-76ac5901c59dc57c.js",
+          "transfer": 64600,
+          "size": 204653,
+          "duration": 17
+        },
+        {
+          "name": "/_next/static/chunks/220-81e87fcd7b52dc92.js",
+          "transfer": 67422,
+          "size": 244443,
+          "duration": 18
+        },
+        {
+          "name": "/_next/static/chunks/app/layout-d7d41ad5191d8448.js",
+          "transfer": 1969,
+          "size": 3683,
+          "duration": 12
+        },
+        {
+          "name": "/_next/static/chunks/app/page-e3faf0a94e686148.js",
+          "transfer": 5138,
+          "size": 11839,
+          "duration": 12
+        },
+        {
+          "name": "/icon?488ae97f4781acd8",
+          "transfer": 1846,
+          "size": 1546,
+          "duration": 3
+        }
+      ],
+      "metrics": {
+        "lcp": 76,
+        "cls": 0,
+        "longTasks": []
+      },
+      "projects": [
+        {
+          "inert": false,
+          "hidden": "false",
+          "title": "API Gateway Enterprise"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Logistics Framework"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Real-time Analytics Engine"
+        }
+      ],
+      "contacts": 3,
+      "accessibility": {
+        "violations": [
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".carousel-track"
+                ],
+                "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+              }
+            ]
+          },
+          {
+            "id": "target-size",
+            "impact": "serious",
+            "description": "Ensure touch targets have sufficient size and space",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".w-6"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 2\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 3\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              }
+            ]
+          }
+        ],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "nodes": 2
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "documentWidth": 1024,
+      "height": 8637,
+      "h1": {
+        "x": 88,
+        "y": 157,
+        "width": 768,
+        "height": 144,
+        "top": 157,
+        "right": 856,
+        "bottom": 301,
+        "left": 88
+      },
+      "accents": {
+        "root": "rgb(248, 113, 113)",
+        "body": "rgb(248, 113, 113)"
+      },
+      "nav": {
+        "clientWidth": 425,
+        "scrollWidth": 425
+      },
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "ready",
+          "box": {
+            "x": 0,
+            "y": 65,
+            "width": 1024,
+            "height": 770.5,
+            "top": 65,
+            "right": 1024,
+            "bottom": 835.5,
+            "left": 0
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 1739.5,
+            "width": 1024,
+            "height": 836,
+            "top": 1739.5,
+            "right": 1024,
+            "bottom": 2575.5,
+            "left": 0
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 2575.5,
+            "width": 1024,
+            "height": 836,
+            "top": 2575.5,
+            "right": 1024,
+            "bottom": 3411.5,
+            "left": 0
+          }
+        },
+        {
+          "model": "trex",
+          "state": "idle",
+          "box": {
+            "x": 88,
+            "y": 5963.5,
+            "width": 848,
+            "height": 377.84375,
+            "top": 5963.5,
+            "right": 936,
+            "bottom": 6341.34375,
+            "left": 88
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 88,
+            "y": 6799.5,
+            "width": 848,
+            "height": 377.84375,
+            "top": 6799.5,
+            "right": 936,
+            "bottom": 7177.34375,
+            "left": 88
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 88,
+            "y": 7635.5,
+            "width": 848,
+            "height": 397.09375,
+            "top": 7635.5,
+            "right": 936,
+            "bottom": 8032.59375,
+            "left": 88
+          }
+        }
+      ],
+      "resources": [
+        {
+          "name": "/_next/static/media/586e57b3d60ee73a-s.p.woff2",
+          "transfer": 48560,
+          "size": 48260,
+          "duration": 10
+        },
+        {
+          "name": "/_next/static/css/5d0faf9d216a78b2.css",
+          "transfer": 8315,
+          "size": 39098,
+          "duration": 11
+        },
+        {
+          "name": "/_next/static/media/bb3ef058b751a6ad-s.p.woff2",
+          "transfer": 40780,
+          "size": 40480,
+          "duration": 10
+        },
+        {
+          "name": "/_next/static/css/70c4c20a62b87837.css",
+          "transfer": 754,
+          "size": 454,
+          "duration": 9
+        },
+        {
+          "name": "/_next/static/chunks/webpack-794a990d69fad755.js",
+          "transfer": 2220,
+          "size": 3610,
+          "duration": 10
+        },
+        {
+          "name": "/_next/static/chunks/e00d5560-76ac5901c59dc57c.js",
+          "transfer": 64600,
+          "size": 204653,
+          "duration": 16
+        },
+        {
+          "name": "/_next/static/chunks/main-app-d78ffd2be1815367.js",
+          "transfer": 813,
+          "size": 513,
+          "duration": 12
+        },
+        {
+          "name": "/_next/static/chunks/220-81e87fcd7b52dc92.js",
+          "transfer": 67422,
+          "size": 244443,
+          "duration": 17
+        },
+        {
+          "name": "/_next/static/chunks/app/layout-d7d41ad5191d8448.js",
+          "transfer": 1969,
+          "size": 3683,
+          "duration": 12
+        },
+        {
+          "name": "/_next/static/chunks/app/page-e3faf0a94e686148.js",
+          "transfer": 5138,
+          "size": 11839,
+          "duration": 12
+        },
+        {
+          "name": "/icon?488ae97f4781acd8",
+          "transfer": 1846,
+          "size": 1546,
+          "duration": 4
+        },
+        {
+          "name": "/models/trex.glb",
+          "transfer": 123127,
+          "size": 327056,
+          "duration": 9
+        },
+        {
+          "name": "/_next/static/chunks/999.aa256cb7872ed411.js",
+          "transfer": 2296,
+          "size": 4915,
+          "duration": 4
+        },
+        {
+          "name": "/models/velociraptor.glb",
+          "transfer": 95519,
+          "size": 335788,
+          "duration": 8
+        },
+        {
+          "name": "/_next/static/chunks/838.1b9e7c917067fa1e.js",
+          "transfer": 1095,
+          "size": 1675,
+          "duration": 3
+        },
+        {
+          "name": "/_next/static/chunks/289.0c5d731b10c01507.js",
+          "transfer": 2740,
+          "size": 4871,
+          "duration": 3
+        },
+        {
+          "name": "/_next/static/chunks/portfolio-dinosaurs.c798cc245e712c47.js",
+          "transfer": 1997,
+          "size": 3550,
+          "duration": -4
+        }
+      ],
+      "metrics": {
+        "lcp": 92,
+        "cls": 0,
+        "longTasks": []
+      },
+      "projects": [
+        {
+          "inert": false,
+          "hidden": "false",
+          "title": "API Gateway Enterprise"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Logistics Framework"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Real-time Analytics Engine"
+        }
+      ],
+      "contacts": 3,
+      "accessibility": {
+        "violations": [
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".carousel-track"
+                ],
+                "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+              }
+            ]
+          },
+          {
+            "id": "target-size",
+            "impact": "serious",
+            "description": "Ensure touch targets have sufficient size and space",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".w-6"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 2\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 3\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              }
+            ]
+          }
+        ],
+        "incomplete": []
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "documentWidth": 1440,
+      "height": 8637,
+      "h1": {
+        "x": 296,
+        "y": 157,
+        "width": 768,
+        "height": 144,
+        "top": 157,
+        "right": 1064,
+        "bottom": 301,
+        "left": 296
+      },
+      "accents": {
+        "root": "rgb(248, 113, 113)",
+        "body": "rgb(248, 113, 113)"
+      },
+      "nav": {
+        "clientWidth": 425,
+        "scrollWidth": 425
+      },
+      "scenes": [
+        {
+          "model": "trex",
+          "state": "ready",
+          "box": {
+            "x": 0,
+            "y": 65,
+            "width": 1440,
+            "height": 770.5,
+            "top": 65,
+            "right": 1440,
+            "bottom": 835.5,
+            "left": 0
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 1739.5,
+            "width": 1440,
+            "height": 836,
+            "top": 1739.5,
+            "right": 1440,
+            "bottom": 2575.5,
+            "left": 0
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 0,
+            "y": 2575.5,
+            "width": 1440,
+            "height": 836,
+            "top": 2575.5,
+            "right": 1440,
+            "bottom": 3411.5,
+            "left": 0
+          }
+        },
+        {
+          "model": "trex",
+          "state": "idle",
+          "box": {
+            "x": 296,
+            "y": 5963.5,
+            "width": 848,
+            "height": 377.84375,
+            "top": 5963.5,
+            "right": 1144,
+            "bottom": 6341.34375,
+            "left": 296
+          }
+        },
+        {
+          "model": "velociraptor",
+          "state": "idle",
+          "box": {
+            "x": 296,
+            "y": 6799.5,
+            "width": 848,
+            "height": 377.84375,
+            "top": 6799.5,
+            "right": 1144,
+            "bottom": 7177.34375,
+            "left": 296
+          }
+        },
+        {
+          "model": "apatosaurus",
+          "state": "idle",
+          "box": {
+            "x": 296,
+            "y": 7635.5,
+            "width": 848,
+            "height": 397.09375,
+            "top": 7635.5,
+            "right": 1144,
+            "bottom": 8032.59375,
+            "left": 296
+          }
+        }
+      ],
+      "resources": [
+        {
+          "name": "/_next/static/media/586e57b3d60ee73a-s.p.woff2",
+          "transfer": 48560,
+          "size": 48260,
+          "duration": 7
+        },
+        {
+          "name": "/_next/static/media/bb3ef058b751a6ad-s.p.woff2",
+          "transfer": 40780,
+          "size": 40480,
+          "duration": 7
+        },
+        {
+          "name": "/_next/static/css/70c4c20a62b87837.css",
+          "transfer": 754,
+          "size": 454,
+          "duration": 12
+        },
+        {
+          "name": "/_next/static/css/5d0faf9d216a78b2.css",
+          "transfer": 8315,
+          "size": 39098,
+          "duration": 13
+        },
+        {
+          "name": "/_next/static/chunks/webpack-794a990d69fad755.js",
+          "transfer": 2220,
+          "size": 3610,
+          "duration": 13
+        },
+        {
+          "name": "/_next/static/chunks/220-81e87fcd7b52dc92.js",
+          "transfer": 67422,
+          "size": 244443,
+          "duration": 19
+        },
+        {
+          "name": "/_next/static/chunks/e00d5560-76ac5901c59dc57c.js",
+          "transfer": 64600,
+          "size": 204653,
+          "duration": 19
+        },
+        {
+          "name": "/_next/static/chunks/main-app-d78ffd2be1815367.js",
+          "transfer": 813,
+          "size": 513,
+          "duration": 12
+        },
+        {
+          "name": "/_next/static/chunks/app/layout-d7d41ad5191d8448.js",
+          "transfer": 1969,
+          "size": 3683,
+          "duration": 14
+        },
+        {
+          "name": "/_next/static/chunks/app/page-e3faf0a94e686148.js",
+          "transfer": 5138,
+          "size": 11839,
+          "duration": 15
+        },
+        {
+          "name": "/icon?488ae97f4781acd8",
+          "transfer": 1846,
+          "size": 1546,
+          "duration": 5
+        },
+        {
+          "name": "/models/velociraptor.glb",
+          "transfer": 95519,
+          "size": 335788,
+          "duration": 11
+        },
+        {
+          "name": "/_next/static/chunks/999.aa256cb7872ed411.js",
+          "transfer": 2296,
+          "size": 4915,
+          "duration": 2
+        },
+        {
+          "name": "/models/trex.glb",
+          "transfer": 123127,
+          "size": 327056,
+          "duration": 12
+        },
+        {
+          "name": "/_next/static/chunks/838.1b9e7c917067fa1e.js",
+          "transfer": 1095,
+          "size": 1675,
+          "duration": 4
+        },
+        {
+          "name": "/_next/static/chunks/289.0c5d731b10c01507.js",
+          "transfer": 2740,
+          "size": 4871,
+          "duration": 4
+        },
+        {
+          "name": "/_next/static/chunks/portfolio-dinosaurs.c798cc245e712c47.js",
+          "transfer": 1997,
+          "size": 3550,
+          "duration": -2
+        }
+      ],
+      "metrics": {
+        "lcp": 68,
+        "cls": 0,
+        "longTasks": []
+      },
+      "projects": [
+        {
+          "inert": false,
+          "hidden": "false",
+          "title": "API Gateway Enterprise"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Logistics Framework"
+        },
+        {
+          "inert": true,
+          "hidden": "true",
+          "title": "Real-time Analytics Engine"
+        }
+      ],
+      "contacts": 3,
+      "carouselNext": "Logistics Framework",
+      "wheel50": {
+        "start": 1,
+        "end": 840
+      },
+      "accessibility": {
+        "violations": [
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".carousel-track"
+                ],
+                "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+              }
+            ]
+          },
+          {
+            "id": "target-size",
+            "impact": "serious",
+            "description": "Ensure touch targets have sufficient size and space",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=axeAPI",
+            "nodes": [
+              {
+                "target": [
+                  ".w-6"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (24px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 2\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              },
+              {
+                "target": [
+                  "button[aria-label=\"Ir al proyecto 3\"]"
+                ],
+                "summary": "Fix any of the following:\n  Target has insufficient size (6px by 6px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 4px instead of at least 24px."
+              }
+            ]
+          }
+        ],
+        "incomplete": []
+      },
+      "errors": []
+    }
+  ],
+  "withoutJavaScript": [
+    {
+      "title": "API Gateway Enterprise",
+      "inert": false,
+      "hidden": "false"
+    },
+    {
+      "title": "Logistics Framework",
+      "inert": true,
+      "hidden": "true"
+    },
+    {
+      "title": "Real-time Analytics Engine",
+      "inert": true,
+      "hidden": "true"
+    }
+  ]
+}

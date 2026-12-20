@@ -1,0 +1,116 @@
+{
+  "errors": [],
+  "pauseWorks": true,
+  "detailsWorks": true,
+  "carouselWorks": true,
+  "layouts": [
+    {
+      "variant": "Ingeniería con carácter",
+      "requestedWidth": 320,
+      "actualWidth": 320,
+      "scrollWidth": 320,
+      "viewportWidth": 320,
+      "height": 2248.703125,
+      "overflowing": []
+    },
+    {
+      "variant": "Ingeniería con carácter",
+      "requestedWidth": 375,
+      "actualWidth": 375,
+      "scrollWidth": 375,
+      "viewportWidth": 375,
+      "height": 2135.671875,
+      "overflowing": []
+    },
+    {
+      "variant": "Ingeniería con carácter",
+      "requestedWidth": 768,
+      "actualWidth": 768,
+      "scrollWidth": 768,
+      "viewportWidth": 768,
+      "height": 1606.65625,
+      "overflowing": []
+    },
+    {
+      "variant": "Ingeniería con carácter",
+      "requestedWidth": 1024,
+      "actualWidth": 1024,
+      "scrollWidth": 1024,
+      "viewportWidth": 1024,
+      "height": 1629,
+      "overflowing": []
+    },
+    {
+      "variant": "Cuaderno de campo",
+      "requestedWidth": 320,
+      "actualWidth": 320,
+      "scrollWidth": 320,
+      "viewportWidth": 320,
+      "height": 2698.875,
+      "overflowing": []
+    },
+    {
+      "variant": "Cuaderno de campo",
+      "requestedWidth": 375,
+      "actualWidth": 375,
+      "scrollWidth": 375,
+      "viewportWidth": 375,
+      "height": 2522.484375,
+      "overflowing": []
+    },
+    {
+      "variant": "Cuaderno de campo",
+      "requestedWidth": 768,
+      "actualWidth": 768,
+      "scrollWidth": 768,
+      "viewportWidth": 768,
+      "height": 1645.4375,
+      "overflowing": []
+    },
+    {
+      "variant": "Cuaderno de campo",
+      "requestedWidth": 1024,
+      "actualWidth": 1024,
+      "scrollWidth": 1024,
+      "viewportWidth": 1024,
+      "height": 1676.78125,
+      "overflowing": []
+    },
+    {
+      "variant": "Móvil con identidad",
+      "requestedWidth": 320,
+      "actualWidth": 320,
+      "scrollWidth": 320,
+      "viewportWidth": 320,
+      "height": 1850,
+      "overflowing": []
+    },
+    {
+      "variant": "Móvil con identidad",
+      "requestedWidth": 375,
+      "actualWidth": 375,
+      "scrollWidth": 375,
+      "viewportWidth": 375,
+      "height": 1850,
+      "overflowing": []
+    },
+    {
+      "variant": "Móvil con identidad",
+      "requestedWidth": 768,
+      "actualWidth": 420,
+      "scrollWidth": 768,
+      "viewportWidth": 768,
+      "height": 1740.640625,
+      "overflowing": []
+    },
+    {
+      "variant": "Móvil con identidad",
+      "requestedWidth": 1024,
+      "actualWidth": 420,
+      "scrollWidth": 1024,
+      "viewportWidth": 1024,
+      "height": 1740.640625,
+      "overflowing": []
+    }
+  ]
+}
