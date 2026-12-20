@@ -1,0 +1,195 @@
+/** `primary` is the page accent (red); blue and orange mark categories and states. */
+export type Accent = "primary" | "blue" | "orange";
+
+export type Status = "production" | "active" | "beta" | "development";
+
+export type DinosaurModel = "trex" | "velociraptor" | "apatosaurus";
+/** Each maps to a token: red is the page accent, green is `--accent-green`. */
+export type DinosaurColor = "red" | "green" | "blue" | "orange";
+export type DinosaurPose = "idle" | "attack" | "walk" | "run" | "jump";
+export type DinosaurJoint =
+  | "head"
+  | "neck"
+  | "tail"
+  | "hips"
+  | "leftArm"
+  | "rightArm"
+  | "leftThigh"
+  | "rightThigh"
+  | "leftKnee"
+  | "rightKnee";
+export type Vector3Tuple = [number, number, number];
+
+export interface DinosaurBehaviorConfig {
+  idleInterval: number;
+  walkSeconds?: number;
+  agitationThreshold: number;
+  recoverySeconds: number;
+  cursorRadius: number;
+}
+
+export interface DinosaurRoamingConfig {
+  width: number;
+  height: number;
+  /** Walk-cycle playback rate; ground speed follows from the measured stride. */
+  tempo: number;
+  padding: number;
+  /** Punto inicial preferido como fracción del área (0–1). */
+  start?: [number, number];
+}
+
+export interface DinosaurConfig {
+  model: DinosaurModel;
+  color: DinosaurColor;
+  pose: DinosaurPose;
+  rotation: Vector3Tuple;
+  position: Vector3Tuple;
+  scale: number;
+  phase: number;
+  animate: boolean;
+  behavior?: DinosaurBehaviorConfig;
+  roaming?: DinosaurRoamingConfig;
+  /** Lets visitors spin the model by dragging (museum pedestals). */
+  interactive?: boolean;
+  joints?: Partial<Record<DinosaurJoint, Vector3Tuple>>;
+}
+
+export type IconName =
+  "box" | "layers" | "server" | "package" | "wrench" | "rocket";
+
+export interface SectionContent {
+  label: string;
+  title: string;
+  intro?: string;
+}
+
+export interface StackGroup {
+  title: string;
+  icon: IconName;
+  accent: Accent;
+  items: string[];
+}
+
+export interface ProjectItem {
+  title: string;
+  status: Status;
+  description: string;
+  architecture: string;
+  tech: string[];
+  decisions: string[];
+}
+
+export interface PhilosophyQuote {
+  text: string;
+  note: string;
+}
+
+export interface LabItem {
+  title: string;
+  icon: IconName;
+  description: string;
+  status: Status;
+  tags: string[];
+}
+
+export interface ContactLink {
+  kind: "github" | "linkedin" | "mail";
+  href: string | null;
+  label: string;
+}
+
+export interface MuseumFact {
+  label: string;
+  value: string;
+}
+
+export interface MuseumExhibit {
+  id: string;
+  name: string;
+  scientificName: string;
+  epithet: string;
+  facts: MuseumFact[];
+  trivia: string;
+  model: {
+    file: string;
+    downloadName: string;
+    triangles: number;
+    bones: number;
+    animations: number;
+    sizeKb: number;
+    license: string;
+  };
+  dinosaur: DinosaurConfig;
+}
+
+export interface SiteContent {
+  metadata: {
+    title: string;
+    description: string;
+  };
+  brand: { logo: string; open: string; close: string };
+  nav: { label: string; href: string }[];
+  hero: {
+    prompt: string;
+    name: string;
+    punctuation: string;
+    tagline: { text: string; highlight?: boolean }[];
+    chips: string[];
+    availability: string;
+  };
+  stack: SectionContent & { groups: StackGroup[] };
+  projects: SectionContent & { items: ProjectItem[] };
+  philosophy: SectionContent & {
+    quotes: PhilosophyQuote[];
+    terminal: { command: string; output: string };
+  };
+  lab: SectionContent & { items: LabItem[] };
+  /** `accent` pins the page accent while Contact is on screen, whatever dinosaur is nearest. */
+  contact: SectionContent & { text: string; links: ContactLink[]; accent?: DinosaurColor };
+  museum: SectionContent & {
+    exhibits: MuseumExhibit[];
+    labels: {
+      specimen: string;
+      facts: string;
+      trivia: string;
+      model: string;
+      triangles: string;
+      bones: string;
+      animations: string;
+      size: string;
+      sizeUnit: string;
+      license: string;
+      download: string;
+      dragHint: string;
+      downloadAria: string;
+    };
+  };
+  footer: { prompt: string; text: string };
+  statuses: Record<Status, { project: string; lab: string }>;
+  ui: {
+    skipLink: string;
+    navigation: string;
+    home: string;
+    explore: string;
+    architecture: string;
+    decisions: string;
+    labBadge: string;
+    terminalPrompt: string;
+    contactPending: string;
+    locale: string;
+    carousel: {
+      label: string;
+      previous: string;
+      next: string;
+      goTo: string;
+      of: string;
+    };
+  };
+  decor: {
+    dinosaurs: {
+      hero: DinosaurConfig;
+      projects: DinosaurConfig;
+      philosophy: DinosaurConfig;
+    };
+  };
+}
