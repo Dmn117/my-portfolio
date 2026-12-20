@@ -286,12 +286,12 @@ export const siteContent: SiteContent = {
         trivia:
           "Los raptores del cine tomaron el tamaño de Deinonychus: el Velociraptor real medía como un pavo y estaba cubierto de plumas.",
         model: {
-          file: "/models/velociraptor.glb",
+          file: "/models/velociraptor.glb?v=2",
           downloadName: "velociraptor-wireframe.glb",
-          triangles: 1248,
-          bones: 29,
-          animations: 6,
-          sizeKb: 328,
+          triangles: 1518,
+          bones: 30,
+          animations: 7,
+          sizeKb: 390,
           license: "CC0 · Quaternius",
         },
         dinosaur: {

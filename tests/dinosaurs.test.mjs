@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { AnimationMixer, Box3, Color, Euler, Matrix4, OrthographicCamera, PerspectiveCamera, Vector3 } from "three";
+import { AnimationMixer, Box3, Color, Euler, Matrix4, OrthographicCamera, PerspectiveCamera, Quaternion, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 import ts from "typescript";
@@ -432,4 +432,35 @@ test("pedestal framing rests the model on the bottom edge without cropping it", 
     }
     assert.ok(lowest < -0.8, `${aspect}: bottom at ${lowest}`);
   }
+});
+
+test("velociraptor: the jaw opens to roar and bite while the feet stay planted", () => {
+  const raptor = species.find((item) => item.key === "velociraptor");
+  const materials = new Set();
+  raptor.gltf.scene.traverse((node) => { if (node.isSkinnedMesh) materials.add(node.material.name); });
+  for (const name of ["Gum", "Enamel", "Eye"]) {
+    assert.ok(materials.has(name), name);
+    assert.ok(raptor.definition.parts[name], name);
+  }
+  const model = clone(raptor.gltf.scene);
+  const mixer = new AnimationMixer(model);
+  const jaw = model.getObjectByName("Jaw");
+  const foot = model.getObjectByName("BackFootL");
+  const sample = (name, phase) => {
+    const clip = raptor.gltf.animations.find((item) => item.name === raptor.definition.clips[name]);
+    mixer.stopAllAction();
+    mixer.clipAction(clip).play();
+    mixer.setTime(phase * clip.duration);
+    model.updateMatrixWorld(true);
+    return { gape: jaw.quaternion.angleTo(new Quaternion()), foot: foot.getWorldPosition(new Vector3()) };
+  };
+  const rest = sample("idle", 0);
+  assert.ok(rest.gape < 0.1);
+  // Open wide while drawing back, shut on contact.
+  assert.ok(sample("attack", 0.38).gape > 0.6 && sample("attack", 0.5).gape < 0.15);
+  assert.ok(sample("roar", 0.55).gape > 0.7);
+  for (let step = 0; step <= 40; step++) {
+    assert.ok(sample("roar", step / 40).foot.distanceTo(rest.foot) < 0.005);
+  }
+  assert.ok(sample("roar", 1).gape < 0.1);
 });
