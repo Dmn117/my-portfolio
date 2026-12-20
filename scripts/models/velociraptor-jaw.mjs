@@ -166,14 +166,15 @@ for (const sign of [1, -1]) {
   }
 }
 
-// Eye: the model already has a shallow socket on each cheek, seven faces of
-// the Brown hide. They move to an `Eye` primitive that shares Brown's
+// Eye: the model already has a shallow socket on each cheek, five faces of
+// the Brown hide (its floor and back wall; the long slivers around the rim
+// stay hide, or the glow would streak out of the socket). They move to an `Eye` primitive that shares Brown's
 // vertices, so the renderer can fill the hollow without new geometry.
 const hide = surfaces.find((surface) => surface.name === 'Brown');
 const hideIndices = read(hide.primitive.indices);
 const faceMiddle = (face) => [0, 1, 2].reduce((sum, k) => sum.add(
   new Vector3().fromArray(hide.position, hideIndices[face * 3 + k] * 3)), new Vector3()).divideScalar(3);
-const SOCKET = [340, 341, 342, 343, 344, 345, 346];
+const SOCKET = [340, 341, 343, 344, 345];
 const sockets = new Set(SOCKET);
 for (const face of SOCKET) {
   const mirror = faceMiddle(face).multiply(new Vector3(-1, 1, 1));
